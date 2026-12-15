@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-lint-no-i18n>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Design system — components</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<!-- Catalogue of every component and state. Developer page: English only, no i18n.
+     Rules for using these: GUIDE.md. Reference pages: ../reference/ -->
+<body data-theme="gray">
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="logo" href="../index.html" aria-label="Design system home">
+        <svg class="logo__mark" viewBox="0 0 36 36" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.5 29H8.5A3.5 3.5 0 0 1 5 25.5v-15A3.5 3.5 0 0 1 8.5 7h17A3.5 3.5 0 0 1 29 10.5V17"/>
+            <path d="M5 13.5h24M11 4.5v5M23 4.5v5"/>
+          </g>
+          <g fill="currentColor">
+            <rect x="9" y="17" width="3" height="3" rx="0.8"/><rect x="15" y="17" width="3" height="3" rx="0.8"/>
+            <rect x="9" y="22.5" width="3" height="3" rx="0.8"/><rect x="15" y="22.5" width="3" height="3" rx="0.8"/>
+          </g>
+          <circle cx="26" cy="26" r="7.5" fill="currentColor"/>
+          <path d="M22.6 26.2l2.3 2.3 4.4-4.6" fill="none" stroke="var(--c-topbar)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <div class="topbar__tools">
+        <span class="tool tool--currency">€</span>
+        <button class="tool" type="button" aria-label="Help">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.85.85c0 1.7-2.45 2.1-2.45 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="16.9" r="0.95" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="gallery">
+    <section class="gallery__intro">
+      <h1 class="gallery__title">Guest site components</h1>
+      <p class="gallery__lead">Every component the guest pages are built from, in each state. Pick a theme to see the palette change; structure, sizes and spacing stay the same.</p>
+      <div class="segmented gallery__themes" role="radiogroup" aria-label="Theme">
+        <label><input type="radio" name="theme" value="gray" checked><span>Gray</span></label>
+        <label><input type="radio" name="theme" value="direct"><span>Direct</span></label>
+        <label><input type="radio" name="theme" value="reserve"><span>Reserve</span></label>
+      </div>
+    </section>
+
+    <!-- ===================== Tokens ===================== -->
+    <section class="gallery__group">
+      <h2 class="gallery__h">Colour tokens</h2>
+      <p class="gallery__note">Theme roles change per theme; structure and state colours are the same in all three. Only use these through var(--…).</p>
+      <div class="swatches" id="swatches"></div>
+    </section>
+
+    <section class="gallery__group">
+      <h2 class="gallery__h">Type</h2>
+      <p class="gallery__note">Onest for interface text, Cormorant Garamond only for display: page title, property name, big dates and the booking number.</p>
+      <div class="typescale" id="typescale"></div>
+    </section>
+
+    <section class="gallery__group">
+      <h2 class="gallery__h">Spacing and radius</h2>
+      <div class="gallery__grid">
+        <div class="spaces" id="spaces"></div>
+        <div class="radii" id="radii"></div>
+      </div>
+    </section>
+
+    <!-- ===================== Buttons ===================== -->
+    <section class="gallery__group">
+      <h2 class="gallery__h">Buttons</h2>
+      <p class="gallery__note">One primary button per view. Secondary for the other real choice, quiet and danger-quiet for rare paths under it.</p>
+      <div class="gallery__row">
+        <button class="btn btn--primary" type="button">Continue to payment</button>
+        <button class="btn btn--secondary" type="button">Request changes</button>
+        <button class="btn btn--quiet" type="button">Not now</button>
+        <button class="btn btn--danger-quiet" type="button">Cancel reservation</button>
+        <button class="btn btn--danger" type="button">Yes, cancel</button>
+      </div>
+      <div class="gallery__row">
+        <button class="btn btn--primary btn--small" type="button">Small primary</button>
+        <button class="btn btn--secondary btn--small" type="button">Small secondary</button>
+        <button class="btn btn--primary" type="button" disabled><span class="btn__spinner" aria-hidden="true"></span>Checking…</button>
+        <button class="btn-text" type="button">Text button</button>
+        <a class="link" href="#buttons">Text link</a>
+        <button class="icon-btn" type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ===================== Status ===================== -->
+    <section class="gallery__group">
+      <h2 class="gallery__h">Status pills and alerts</h2>
+      <div class="gallery__row">
+        <span class="pill pill--wait">Awaiting confirmation</span>
+        <span class="pill pill--ok">Confirmed</span>
+        <span class="pill pill--info">Request sent</span>
+        <span class="pill pill--danger">Cancelled</span>
+      </div>
+      <div class="gallery__grid">
+        <p class="pay-alert" role="alert">The payment was interrupted. You can choose another method or try again.</p>
+        <p class="pay-alert pay-alert--note">A deposit of €50.00 is held on your card until check-out.</p>
+      </div>
+    </section>
+
+    <!-- ===================== Card, rows, summary ===================== -->
+    <section class="gallery__group">
+      <h2 class="gallery__h">Card, rows, summary</h2>
+      <div class="gallery__grid">
+        <article class="card">
+          <section class="card__section">
+            <h3 class="card__title">Reservation</h3>
+            <div class="rows">
+              <div class="row"><span class="row__label">Room</span><span class="row__value"><span class="row__text">Double, sea view</span></span></div>
+              <div class="row"><span class="row__label">Guests</span><span class="row__value"><span class="row__text">2 adults</span></span></div>
+              <div class="row"><span class="row__label">Board</span><span class="row__value"><span class="row__empty">Not set</span></span></div>
+            </div>
+          </section>
+          <section class="card__section">
+            <dl class="summary">
+              <dt>Name</dt><dd>Elena Marquez</dd>
+              <dt>Dates</dt><dd><s>12–14 Jan</s> <b>13–15 Jan</b></dd>
+            </dl>
+          </section>
+        </article>
+        <div class="card panel">
+          <div class="total">
+            <span class="total__label">Deposit</span>
+            <span class="total__value">€80.00</span>
+            <span class="total__note">Deducted from your bill at the restaurant.</span>
+          </div>
+          <div class="method">
+            <span class="method__icon"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 6.5h13" stroke="currentColor" stroke-width="1.4"/></svg></span>
+            Paid by card
+          </div>
+          <div class="actions">
+            <button class="btn btn--primary" type="button">Next step</button>
+            <button class="btn btn--secondary" type="button">Request changes</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Forms ===================== -->
+    <section class="gallery__group">
+      <h2 class="gallery__h">Form fields</h2>
+      <p class="gallery__note">Label above, error under the field, both slide in and out. Required: red asterisk; optional: a muted word in the label.</p>
+      <form class="guest-form gallery__grid" novalidate>
+        <label class="field">
+          <span class="field__label">Email</span>
+          <input class="input" type="email" value="elena.marquez@example.com">
+        </label>
+        <label class="field">
+          <span class="field__label">Last name <span class="req" aria-hidden="true">*</span></span>
+          <input class="input" aria-invalid="true" aria-describedby="g-err">
+          <span class="field-error" id="g-err">Enter your last name.</span>
+        </label>
+        <label class="field">
+          <span class="field__label">Country</span>
+          <select class="input"><option>Spain</option><option>Portugal</option></select>
+        </label>
+        <div class="field">
+          <label class="field__label" for="g-phone">Phone</label>
+          <div class="phone">
+            <button class="phone__code" type="button" aria-label="Dial code">+34</button>
+            <input class="input" id="g-phone" type="tel" value="612 345 678">
+          </div>
+        </div>
+        <label class="field">
+          <span class="field__label">Requests <span class="optional">(optional)</span></span>
+          <textarea class="input input--area" rows="3"></textarea>
+        </label>
+        <label class="field">
+          <span class="field__label">Disabled</span>
+          <input class="input" value="Read only" disabled>
+        </label>
+        <fieldset class="field fieldset">
+          <legend class="field__label">Who is the reservation for?</legend>
+          <div class="choices">
+            <label class="radio"><input type="radio" name="g-who" checked><span>I'm the main guest</span></label>
+            <label class="radio"><input type="radio" name="g-who"><span>Someone else</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <span class="field__label">Segmented</span>
+          <div class="segmented">
+            <label><input type="radio" name="g-seg" checked><span>One way</span></label>
+            <label><input type="radio" name="g-seg"><span>Other way</span></label>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================== Choices ===================== -->
+    <section class="gallery__group">
+      <h2 class="gallery__h">Options and tiles</h2>
+      <div class="gallery__grid">
+        <fieldset class="gateway">
+          <legend class="gateway__label">Pay with</legend>
+          <div class="options">
+            <label class="option"><input type="radio" name="g-gw" checked><span class="option__text"><span class="option__head"><span class="option__name">International</span><span class="option__badge">Recommended</span></span><span class="option__hint">Cards issued anywhere in the world.</span></span></label>
+            <label class="option"><input type="radio" name="g-gw"><span class="option__text"><span class="option__head"><span class="option__name">Alternative</span></span><span class="option__hint">Use this if another option did not work.</span></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="paymethod">
+          <legend class="gateway__label">How do you want to pay?</legend>
+          <div class="tiles">
+            <label class="tile"><input type="radio" name="g-pm" checked><span class="tile__face"><span class="tile__check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.3l3 3L12.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><svg class="tile__card" viewBox="0 0 28 20" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M1.5 7h25" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="tile__name">Card</span></label>
+            <label class="tile"><input type="radio" name="g-pm"><span class="tile__face"><span class="tile__check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.3l3 3L12.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tile__brand" aria-hidden="true">Pay</span></span><span class="tile__name">Wallet</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <!-- ===================== Pickers ===================== -->
+    <section class="gallery__group">
+      <h2 class="gallery__h">Chips and stepper</h2>
+      <div class="gallery__grid">
+        <div class="picker__chips">
+          <button class="chip" type="button" aria-pressed="false">19:00</button>
+          <button class="chip" type="button" aria-pressed="true">19:30</button>
+          <button class="chip" type="button" aria-pressed="false">20:00</button>
+          <button class="chip" type="button" aria-pressed="false" disabled>20:30</button>
+        </div>
+        <div class="stepper stepper--lg">
+          <button class="stepper__btn" type="button" aria-label="Fewer">−</button>
+          <input class="input stepper__value" type="number" value="2" aria-label="Guests">
+          <button class="stepper__btn" type="button" aria-label="More">+</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Overlays ===================== -->
+    <section class="gallery__group">
+      <h2 class="gallery__h">Dialog, menu, toast, support chat</h2>
+      <p class="gallery__note">Dialogs and the chat fade and rise in; with reduced motion they only fade. The toast and chat are shown in place here; on a page they float.</p>
+      <div class="gallery__row">
+        <button class="btn btn--secondary" type="button" id="g-open-dialog">Open dialog</button>
+        <button class="btn btn--secondary" type="button" popovertarget="g-menu">Open menu</button>
+        <button class="btn btn--secondary" type="button" id="g-toast-btn">Show toast</button>
+        <span class="toast toast--inline">Booking number copied</span>
+      </div>
+      <div class="menu" id="g-menu" popover role="menu">
+        <button class="menu__item" type="button" role="menuitemradio" aria-checked="true">Euro <span class="menu__hint">EUR</span></button>
+        <button class="menu__item" type="button" role="menuitemradio" aria-checked="false">Pound <span class="menu__hint">GBP</span></button>
+      </div>
+      <div class="gallery__grid">
+        <div class="support support--inline">
+          <div class="support__head">
+            <span class="support__avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 20a8 8 0 0 1 16 0z"/></svg></span>
+            <div class="support__who"><div class="support__title">Support</div><div class="support__sub">Usually replies in a few minutes</div></div>
+            <button class="support__close" type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </div>
+          <div class="chat">
+            <div class="msg msg--agent">Hello! How can we help with your booking?</div>
+            <div class="msg msg--me">Can I arrive after midnight?</div>
+            <div class="msg msg--agent msg--typing">Typing…</div>
+          </div>
+          <form class="composer" onsubmit="return false">
+            <input class="composer__input" placeholder="Write a message" aria-label="Message">
+            <button class="composer__btn composer__btn--send" type="submit" aria-label="Send"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10l14-7-5 15-2.5-6.5z" fill="currentColor"/></svg></button>
+          </form>
+        </div>
+        <div class="gallery__cell">
+          <span class="gallery__label">Phone: confirm bar</span>
+          <div class="sticky-cta sticky-cta--inline">
+            <div class="sticky-cta__total"><span class="sticky-cta__label">Deposit</span><span class="sticky-cta__value">€80.00</span></div>
+            <button class="btn btn--primary" type="button">Next</button>
+          </div>
+          <span class="gallery__label">Legal links</span>
+          <footer class="legal-links">
+            <button class="legal-links__btn" type="button">Privacy policy</button>
+            <button class="legal-links__btn" type="button">Terms of use</button>
+            <button class="legal-links__btn" type="button">Cookie policy</button>
+          </footer>
+        </div>
+      </div>
+      <dialog class="dialog" id="g-dialog" aria-labelledby="g-dialog-title">
+        <form method="dialog" class="dialog__body">
+          <h2 class="dialog__title" id="g-dialog-title">Cancel this reservation?</h2>
+          <p class="dialog__text">The restaurant keeps the deposit if you cancel less than 24 hours before.</p>
+          <div class="dialog__actions">
+            <button class="btn btn--secondary" type="submit" value="keep">Keep reservation</button>
+            <button class="btn btn--danger" type="submit" value="cancel">Cancel reservation</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+
+    <!-- ===================== Visitor check ===================== -->
+    <section class="gallery__group">
+      <h2 class="gallery__h">Visitor check</h2>
+      <div class="gate gate--inline">
+        <div class="gate__card">
+          <span class="gate__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.1-7 9.5-4.1-1.4-7-5.2-7-9.5V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3 class="gate__title">Verify your visit</h3>
+          <p class="gate__text">This keeps bots away from your booking. It takes a moment.</p>
+          <button class="btn btn--primary gate__btn" type="button">Continue</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="g-toast" role="status">Saved</div>
+
+  <script>
+    // Catalogue helpers: theme switch, token swatches, demos. Not part of the design system.
+    const css = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
+    const COLORS = [
+      ['Theme', ['--c-page', '--c-topbar', '--c-accent', '--c-accent-hover', '--c-accent-2', '--c-status', '--c-ink', '--c-ink-2', '--c-theme-line', '--c-info', '--c-select']],
+      ['Structure', ['--c-card', '--c-card-line', '--c-control-line', '--c-on-dark']],
+      ['State', ['--c-danger', '--c-danger-soft', '--c-note', '--c-note-soft', '--c-badge', '--c-focus']],
+    ];
+    function renderTokens() {
+      const sw = document.getElementById('swatches');
+      sw.replaceChildren(...COLORS.flatMap(([, names]) => names).filter((n) => css(n)).map((n) => {
+        const el = document.createElement('div');
+        el.className = 'swatch';
+        el.innerHTML = '<span class="swatch__chip"></span><span class="swatch__name"></span><span class="swatch__value"></span>';
+        el.firstChild.style.setProperty('--sw', `var(${n})`);
+        el.children[1].textContent = n;
+        el.children[2].textContent = css(n);
+        return el;
+      }));
+    }
+    const TYPE = ['--t-56', '--t-40', '--t-32', '--t-24', '--t-20', '--t-18', '--t-16', '--t-14', '--t-13', '--t-12'];
+    document.getElementById('typescale').replaceChildren(...TYPE.map((n) => {
+      const row = document.createElement('div');
+      row.className = 'typescale__row';
+      row.innerHTML = `<span class="gallery__code">${n}</span><span>Confirm your stay</span>`;
+      row.lastChild.style.setProperty('font-size', `var(${n})`);
+      if (['--t-56', '--t-40', '--t-32'].includes(n)) row.lastChild.style.setProperty('font-family', 'var(--f-display)');
+      return row;
+    }));
+    document.getElementById('spaces').replaceChildren(...['--s-1', '--s-2', '--s-3', '--s-4', '--s-5', '--s-6', '--s-8', '--s-10', '--s-12'].map((n) => {
+      const row = document.createElement('div');
+      row.className = 'spaces__row';
+      row.innerHTML = `<span class="gallery__code">${n}</span><span class="spaces__bar"></span>`;
+      row.lastChild.style.setProperty('--sp', `var(${n})`);
+      return row;
+    }));
+    document.getElementById('radii').replaceChildren(...['--r-xs', '--r-sm', '--r-md', '--r-control', '--r-bubble', '--r-card', '--r-pill'].map((n) => {
+      const el = document.createElement('div');
+      el.className = 'radius';
+      el.innerHTML = `<span class="radius__box"></span><span class="gallery__code">${n}</span>`;
+      el.firstChild.style.setProperty('--rb', `var(${n})`);
+      return el;
+    }));
+    document.querySelectorAll('[name="theme"]').forEach((r) => r.addEventListener('change', () => { document.body.dataset.theme = r.value; renderTokens(); }));
+    document.getElementById('g-open-dialog').addEventListener('click', () => document.getElementById('g-dialog').showModal());
+    document.getElementById('g-toast-btn').addEventListener('click', () => {
+      const t = document.getElementById('g-toast');
+      t.classList.add('is-visible');
+      setTimeout(() => t.classList.remove('is-visible'), 1800);
+    });
+    renderTokens();
+  </script>
+</body>
+</html>

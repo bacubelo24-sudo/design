@@ -1,0 +1,146 @@
+/* Design tokens — the only place for raw colours, sizes and timings.
+   Themes (Gray / Direct / Reserve): palettes of the approved reference.
+   Set the theme with data-theme on <body>. Everything else reads var(--…). */
+:root {
+  /* Neutral structure — same in every theme */
+  --c-card: #ffffff;
+  --c-card-line: #f0f0f0;
+  --c-row-line: #f0f0f0;
+  --c-control-line: #e2e2e2;
+  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.05);
+  --shadow-raised: 0 2px 4px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.08);
+  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --c-danger: #a3302a;
+  --c-danger-hover: #852520;
+  --c-danger-soft: #f7e4e2;
+  --c-focus: #2f7fd8;
+
+  /* Text and fills on dark surfaces (top bar, chat head, launcher, toast) */
+  --c-on-dark: #ffffff;
+  --c-on-dark-hover: rgba(255, 255, 255, 0.12);
+  --c-on-dark-soft: rgba(255, 255, 255, 0.18);
+
+  /* Informational note (orange): deposit held, payment split */
+  --c-note: #8a4b00;
+  --c-note-soft: #fcefd9;
+  --c-note-icon: #d9820f;
+  /* "Recommended" badge on an option */
+  --c-badge: #1e7e34;
+  /* Third-party marks keep their own colours */
+  --c-brand-apple: #000000;
+  --c-brand-google: #5f6368;
+
+  /* Overlays and depth */
+  --c-backdrop: rgba(0, 0, 0, 0.45);
+  --c-backdrop-soft: rgba(0, 0, 0, 0.32);
+  --ring-image: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-panel: 0 24px 48px rgba(0, 0, 0, 0.18);
+  --shadow-bar: 0 6px 20px rgba(0, 0, 0, 0.08);
+  --shadow-edge-top: 0 -14px 14px -14px rgba(0, 0, 0, 0.14);
+  --shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  /* Stacking: only these values */
+  --z-raise: 1;
+  --z-sticky: 4;
+  --z-launcher: 5;
+  --z-preview: 10;
+  --z-toast: 20;
+
+  /* Type */
+  --f-display: "Cormorant Garamond", Georgia, serif;
+  --f-ui: "Onest", system-ui, sans-serif;
+  --t-12: 0.75rem;
+  --t-13: 0.8125rem;
+  --t-14: 0.875rem;
+  --t-16: 1rem;
+  --t-18: 1.125rem;
+  --t-20: 1.25rem;
+  --t-24: 1.5rem;
+  --t-26: 1.625rem;
+  --t-32: 2rem;
+  --t-40: 2.5rem;
+  --t-56: 3.5rem;
+
+  /* Space (4px grid) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+
+  /* Shape */
+  --r-xs: 2px;      /* flags */
+  --r-sm: 4px;      /* small marks, chat bubble tail */
+  --r-badge: 6px;   /* score badge */
+  --r-md: 8px;      /* items inside a control or menu */
+  --r-control: 10px;
+  --r-bubble: 14px; /* chat bubble */
+  --r-card: 16px;
+  --r-pill: 999px;
+
+  /* Layout */
+  --w-page: 1200px;
+  --w-aside: 440px;
+  --h-control: 52px;
+  --h-control-small: 38px;
+  --h-photo: 300px;
+  --w-value: 320px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+}
+
+/* Gray */
+[data-theme="gray"] {
+  --c-page: #eaebec;
+  --c-topbar: #2e3a55;
+  --c-accent: #3b4a6b;
+  --c-accent-hover: #4a5a7a;
+  --c-accent-active: #2e3a55;
+  --c-on-accent: #ffffff;
+  --c-accent-2: #c7a672;
+  --c-status: #5a7268;
+  --c-ink: #2e3a55;
+  --c-ink-2: #5a5f68;
+  --c-theme-line: #d4d6d9;
+  --c-info: #f0f2f5;
+}
+
+/* Direct */
+[data-theme="direct"] {
+  --c-page: #efe9df;
+  --c-topbar: #4d4236;
+  --c-accent: #7a2f2f;
+  --c-accent-hover: #5a2222;
+  --c-accent-active: #3e1a1a;
+  --c-on-accent: #ffffff;
+  --c-accent-2: #c9a35a;
+  --c-status: #5a7050;
+  --c-ink: #2f2a24;
+  --c-ink-2: #4d4a45;
+  --c-theme-line: #ddd3c6;
+  --c-info: #f6f1ea;
+}
+
+/* Reserve. Text on gold is dark: white on #b9975b fails contrast. */
+[data-theme="reserve"] {
+  --c-page: #eef0e9;
+  --c-topbar: #14352c;
+  --c-accent: #b9975b;
+  --c-accent-hover: #a8843f;
+  --c-accent-active: #9a7b3f;
+  --c-on-accent: #14352c;
+  --c-accent-2: #c6a86a;
+  --c-status: #2d5a4a;
+  --c-ink: #14352c;
+  --c-ink-2: #3a3a35;
+  --c-theme-line: #dfe2d6;
+  --c-info: #eef3ef;
+  /* Selected options, tiles, dates: dark green, not gold */
+  --c-select: #1f4a3c;
+  --c-on-select: #ffffff;
+}

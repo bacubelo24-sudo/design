@@ -1,0 +1,17 @@
+{
+  "name": "design",
+  "owner": {
+    "name": "bacubelo24"
+  },
+  "metadata": {
+    "description": "Дизайн гостевого сайта Channel Manager: готовая дизайн-система и правила сборки экранов.",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "guest-ui-design",
+      "source": "./plugins/guest-ui-design",
+      "description": "Утверждённый дизайн гостевых страниц + установщик в проект + линтер, ревьюер и проверка перед push."
+    }
+  ]
+}

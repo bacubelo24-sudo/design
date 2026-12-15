@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loading</title>
+  <style>
+    /* Stand-in for the Stripe Checkout URL: just a loader.
+       In production the iframe loads the gateway's URL as-is and the status
+       changes through Stripe's webhook to the backend. */
+    body { margin: 0; display: grid; place-items: center; min-height: 100vh; background: #fff; }
+    /* One fixed arc that only rotates: the transform runs on the GPU, so no stutter */
+    .spinner { width: 56px; height: 56px; animation: spin 0.9s linear infinite; will-change: transform; }
+    .spinner circle { fill: none; stroke-width: 6; stroke-linecap: round; }
+    .spinner .track { stroke: #e6e8ec; }
+    .spinner .arc { stroke: #2e3a55; stroke-dasharray: 38 101; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <svg class="spinner" viewBox="0 0 56 56" role="status" aria-label="Loading">
+    <circle class="track" cx="28" cy="28" r="22"/>
+    <circle class="arc" cx="28" cy="28" r="22"/>
+  </svg>
+</body>
+</html>

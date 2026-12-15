@@ -1,0 +1,3 @@
+# Hook scripts run under sh: keep LF so the shebang works after checkout
+*.sh text eol=lf
+**/.githooks/* text eol=lf

@@ -1,0 +1,264 @@
+/* Booking confirmation pages only. Shared tokens, base and components:
+   ../design-system/ (tokens.css, base.css, components.css) — loaded before this file. */
+
+/* ==========================================================
+   Status header
+   ========================================================== */
+.status { display: grid; justify-items: start; gap: var(--s-3); margin-bottom: var(--s-8); }
+.status__title {
+  font-family: var(--f-display);
+  font-size: var(--t-40);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================
+   Property card
+   ========================================================== */
+.photo { height: var(--h-photo); background-size: cover; background-position: center; }
+
+.hotel { display: grid; gap: var(--s-2); }
+.hotel__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+  font-family: var(--f-display);
+  font-size: var(--t-40);
+  font-weight: 600;
+  line-height: 1.05;
+}
+.stars { color: var(--c-accent-2); font-family: var(--f-ui); font-size: var(--t-18); letter-spacing: 2px; }
+
+.rating { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); font-size: var(--t-14); }
+.rating__score { padding: 2px var(--s-2); border-radius: var(--r-badge); background: var(--c-ink); color: var(--c-on-dark); font-weight: 600; }
+.rating__reviews { color: var(--c-ink-2); }
+.address { color: var(--c-ink-2); font-size: var(--t-14); }
+.address .link { margin-left: var(--s-3); white-space: nowrap; color: var(--c-ink); }
+
+/* Stay — one continuous line between the dates */
+.stay { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-6); }
+.stay__date { display: grid; }
+.stay__date--end { text-align: right; }
+.stay__label { margin-bottom: var(--s-1); font-size: var(--t-14); font-weight: 500; }
+.stay__day {
+  font-family: var(--f-display);
+  font-size: var(--t-56);
+  font-weight: 600;
+  line-height: 0.95;
+  font-variant-numeric: lining-nums;
+}
+.stay__month { margin-top: var(--s-1); font-weight: 500; white-space: nowrap; }
+.stay__month .m-short { display: none; }
+.stay__weekday { color: var(--c-ink-2); font-size: var(--t-14); }
+.stay__track { display: grid; justify-items: center; gap: var(--s-2); }
+.stay__line { position: relative; width: 100%; height: 2px; border-radius: var(--r-xs); background: var(--c-accent); }
+.stay__line::before,
+.stay__line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  transform: translateY(-50%);
+}
+.stay__line::before { left: 0; }
+.stay__line::after { right: 0; }
+.stay__nights { font-size: var(--t-14); font-weight: 500; white-space: nowrap; }
+
+/* Table: date, time and guests in three equal columns */
+.stay--visit { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.stay__date--mid { text-align: center; }
+/* Table: a time or party size the booking came without, picked right here.
+   Empty: a dashed prompt. Chosen: the value at the size of the date, still a button. */
+/* :where() keeps these weaker than .input: in the change dialog the same button is a field */
+:where(.pick) {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  padding: 0; border: 0; background: none; color: var(--c-ink);
+  font: inherit; text-align: start; cursor: pointer;
+}
+.pick svg { flex: none; width: 16px; height: 16px; }
+.pick__chevron { color: var(--c-ink-2); transition: transform var(--dur) var(--ease); }
+.pick:hover .pick__chevron { transform: translateY(2px); }
+.visit__pick { justify-self: start; }
+.stay__date--mid .visit__pick { justify-self: center; }
+.stay__date--end .visit__pick { justify-self: end; }
+.visit__pick:not(.pick--empty) .pick__value {
+  font-family: var(--f-display); font-size: var(--t-56); font-weight: 600; line-height: 0.95;
+  font-variant-numeric: lining-nums; white-space: nowrap;
+}
+.visit__pick.pick--empty {
+  min-height: 44px; margin-block: var(--s-1);
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--c-control-line); border-radius: var(--r-pill);
+  background: var(--c-card);
+  justify-content: center; text-align: center; white-space: nowrap;
+  font-size: var(--t-14); font-weight: 600; line-height: 1.2;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+/* Mid widths: the columns are narrow, the prompt goes without its icon */
+@media (max-width: 860px) { .visit__pick.pick--empty svg:first-child { display: none; } }
+.visit__pick.pick--empty:hover { border-color: var(--c-ink-2); background: var(--c-info); }
+.visit__pick[aria-invalid="true"].pick--empty { border-color: var(--c-danger); color: var(--c-danger); }
+/* Change dialog: looks like the other fields */
+:where(.pick--field) { width: 100%; justify-content: space-between; padding: var(--s-3) var(--s-4); }
+.pick--field.pick--empty .pick__value { color: var(--c-ink-2); }
+.pick--field.pick--empty svg:first-child { display: none; }
+.visit__error { margin-top: var(--s-1); }
+.stay--visit .stay__day { white-space: nowrap; }
+.stay--visit .stay__month { color: var(--c-ink-2); font-weight: 400; font-size: var(--t-14); }
+.stay--visit .stay__date:first-child .stay__month { color: var(--c-ink); font-weight: 500; font-size: inherit; }
+
+@media (max-width: 560px) {
+  .stay--visit { gap: var(--s-3); }
+  .stay--visit .stay__day, .visit__pick:not(.pick--empty) .pick__value { font-size: var(--t-32); }
+  /* Narrow columns: only the icon and the arrow; the column label says what to pick,
+     the button's aria-label keeps the full prompt */
+  .visit__pick.pick--empty { min-width: 64px; padding-inline: var(--s-3); gap: var(--s-1); }
+  .visit__pick.pick--empty .pick__value { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .visit__pick.pick--empty svg { width: 18px; height: 18px; }
+  .visit__pick.pick--empty svg:first-child { display: block; }
+}
+
+/* ==========================================================
+   Guest details form — prefilled from the import, guest corrects
+   ========================================================== */
+.details-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-bottom: var(--s-5);
+}
+.details-head .card__title { margin: 0; }
+.booking-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--s-1) var(--s-2);
+  margin-right: calc(-1 * var(--s-2));
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--c-ink);
+  font: 600 var(--t-14) / 1.2 var(--f-ui);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.booking-id:hover { background: var(--c-info); }
+.booking-id svg { width: 16px; height: 16px; color: var(--c-ink-2); }
+
+.guest-form { display: grid; gap: var(--s-5); }
+
+/* ==========================================================
+   Booking pages: responsive
+   ========================================================== */
+@media (max-width: 560px) {
+  :root { --h-photo: 220px; }
+  .status__title, .hotel__name { font-size: var(--t-32); }
+  .stay { gap: var(--s-2); }
+  .stay__month .m-long { display: none; }
+  .stay__month .m-short { display: inline; }
+  .stay__day { font-size: var(--t-40); }
+}
+
+/* design-lint: off — preview panel is a dev tool, not part of the design */
+/* ==========================================================
+   Preview controls — reference only, not part of the design
+   ========================================================== */
+.preview {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: var(--z-preview);
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px dashed #9aa0a6;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #333;
+  font: 12px/1.3 system-ui, sans-serif;
+}
+.preview__title { font-weight: 700; color: #777; }
+.preview label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.preview select { font: inherit; }
+.preview__btn { font: inherit; padding: 4px 8px; border: 1px solid #c9ccd2; border-radius: 6px; background: #fff; cursor: pointer; }
+.preview:not([hidden]) ~ .launcher, body:has(.preview:not([hidden])) .launcher { bottom: 170px; }
+@media (max-width: 900px) { .preview { position: static; margin: 12px; } body:has(.preview:not([hidden])) .launcher { bottom: var(--s-4); } }
+/* design-lint: on */
+/* The sticky confirm bar still wins over the preview panel */
+@media (max-width: 900px) { body:has(.sticky-cta:not([hidden])) .launcher { bottom: 84px; } }
+
+/* Status pills row */
+.status__pills { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+/* Download PDF sits on the title's baseline row, right side */
+.status { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-4); }
+.status__pills, .status__title { grid-column: 1; }
+.status__id { grid-column: 2; grid-row: 2; align-self: end; }
+/* The ID matches the page title */
+.booking-id.status__id { font-family: var(--f-display); font-size: var(--t-32); font-weight: 600; line-height: 1.05; letter-spacing: -0.01em; font-variant-numeric: lining-nums; padding: 0 var(--s-2); }
+.booking-id.status__id:hover { background: transparent; }
+.btn--pdf { min-height: var(--h-control-small); padding-inline: var(--s-3); gap: var(--s-2); font-size: var(--t-14); }
+.btn--pdf svg { width: 18px; height: 18px; flex: none; }
+@media (max-width: 560px) {
+  .status { grid-template-columns: minmax(0, 1fr); }
+  .booking-id.status__id { font-size: var(--t-26); }
+  .status__id { grid-column: 1; grid-row: auto; justify-self: start; margin: 0 0 0 calc(-1 * var(--s-2)); }
+}
+
+/* ==========================================================
+   PDF: the page's own cards, drawn off-screen at A4 width
+   ========================================================== */
+.pdf {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  display: grid;
+  gap: var(--s-5);
+  width: 794px;
+  padding: var(--s-12);
+  background: var(--c-page);
+  color: var(--c-ink);
+}
+.pdf[hidden] { display: none; }
+/* Same figures in layout and on the canvas, or the words after numbers drift */
+.pdf, .pdf * { font-variant-numeric: lining-nums !important; }
+.pdf .status { margin-bottom: var(--s-2); }
+.pdf .card { box-shadow: none; }
+/* The renderer draws inset shadows as fills: outline the pills with a border instead */
+.pdf .pill--wait, .pdf .pill--info, .pdf .pill--applied { box-shadow: none; border: 1px solid var(--c-theme-line); }
+/* No masks or pseudo-elements in the PDF: the renderer can't draw them */
+.pdf .pill--applied::before { display: none; }
+.pdf .pill--applied svg { width: 12px; height: 12px; color: var(--c-status); }
+.pdf .stay__line { display: flex; justify-content: space-between; align-items: center; }
+.pdf .stay__line::before, .pdf .stay__line::after { display: none; }
+.pdf .stay__line i { width: 10px; height: 10px; border-radius: 50%; background: var(--c-accent); }
+.pdf .booking-id { cursor: default; }
+.pdf__comment { white-space: pre-wrap; }
+.pdf__foot { color: var(--c-ink-2); font-size: var(--t-14); }
+.pdf__canvas { position: fixed; top: 0; left: -10000px; font-variant-numeric: lining-nums; }
+
+/* Same as "Awaiting confirmation"; a check in place of the dot */
+.pill--applied { border: 0; background: var(--c-card); color: var(--c-ink); box-shadow: inset 0 0 0 1px var(--c-theme-line); font-family: inherit; line-height: inherit; cursor: pointer; }
+.pill--applied:hover { box-shadow: inset 0 0 0 1px var(--c-ink-2); }
+.pill--applied::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  background: var(--c-status);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3l2.6 2.6L10 3.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3l2.6 2.6L10 3.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ==========================================================
+   Change dialog
+   ========================================================== */
+#dlg-change { width: min(460px, calc(100vw - var(--s-6))); }
+.range__price { color: var(--c-ink-2); font-size: var(--t-14); }
+.range__price strong { color: var(--c-ink); font-weight: 600; }

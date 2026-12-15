@@ -1,0 +1,35 @@
+{
+  "extraKnownMarketplaces": {
+    "design": {
+      "source": {
+        "source": "github",
+        "repo": "bacubelo24-sudo/design"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "guest-ui-design@design": true,
+    "frontend-design@claude-plugins-official": false,
+    "modern-web-guidance@claude-plugins-official": false,
+    "playground@claude-plugins-official": false,
+    "telegram-bot-design@tg-bot-design": false
+  },
+  "skillOverrides": {
+    "dataviz": "off"
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/design-lint.js\" --hook",
+            "timeout": 30,
+            "statusMessage": "Design lint…"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -31,6 +31,26 @@ const RAW_OK = new Set([TOKENS]);
 // Data files and vendor-like files that are not UI code
 const SKIP_FILES = /(^|[\\/])(i18n|legal)\.js$|pay-demo\.html$/;
 
+/* Only guest-site UI files are checked. Backend code, bots and scripts are left alone:
+   - an .html page that loads the design system (links design-system/…);
+   - a .css or .js file that such a page in the same folder loads (href/src="<name>");
+   - anything inside design-system/. */
+const pageCache = new Map();
+function pagesIn(dir) {
+  if (!pageCache.has(dir)) {
+    const pages = fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => n.endsWith('.html')).map((n) => fs.readFileSync(path.join(dir, n), 'utf8')).filter((t) => t.includes('design-system/')) : [];
+    pageCache.set(dir, pages);
+  }
+  return pageCache.get(dir);
+}
+function isUiFile(file) {
+  if (file.startsWith(DS + path.sep)) return true;
+  const name = path.basename(file);
+  if (name.endsWith('.html')) return fs.readFileSync(file, 'utf8').includes('design-system/');
+  const attr = name.endsWith('.css') ? 'href' : 'src';
+  return pagesIn(path.dirname(file)).some((t) => t.includes(`${attr}="${name}"`));
+}
+
 /* ---------- helpers ---------- */
 const rel = (f) => path.relative(ROOT, f).split(path.sep).join('/');
 const lineOf = (text, index) => text.slice(0, index).split('\n').length;
@@ -40,7 +60,7 @@ function walk(dir, out = []) {
     if (e.name.startsWith('.') && e.name !== '.') continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) walk(p, out); }
-    else if (CHECKED.test(e.name) && !SKIP_FILES.test(p)) out.push(p);
+    else if (CHECKED.test(e.name) && !SKIP_FILES.test(p) && isUiFile(p)) out.push(p);
   }
   return out;
 }
@@ -255,7 +275,7 @@ function main() {
       try { const j = JSON.parse(raw); file = j.tool_input?.file_path || j.tool_input?.path; } catch { return process.exit(0); }
       if (!file || !CHECKED.test(file)) return process.exit(0);
       file = path.resolve(file);
-      if (!file.startsWith(ROOT) || SKIP_FILES.test(file) || [...SKIP_DIRS].some((d) => file.includes(path.sep + d + path.sep)) || !fs.existsSync(file)) return process.exit(0);
+      if (!file.startsWith(ROOT) || SKIP_FILES.test(file) || [...SKIP_DIRS].some((d) => file.includes(path.sep + d + path.sep)) || !fs.existsSync(file) || !isUiFile(file)) return process.exit(0);
       const issues = lintFile(file, props);
       const errors = issues.filter((i) => i.severity === 'error');
       if (!issues.length) return process.exit(0);

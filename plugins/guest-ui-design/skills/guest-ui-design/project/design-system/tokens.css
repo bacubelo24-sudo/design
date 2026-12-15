@@ -85,6 +85,8 @@
   /* Layout */
   --w-page: 1200px;
   --w-aside: 440px;
+  --w-solo: 520px;
+  --bw-accent: 4px;   /* accent strip on top of a compact card */
   --h-control: 52px;
   --h-control-small: 38px;
   --h-photo: 300px;

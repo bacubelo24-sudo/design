@@ -4,14 +4,7 @@
 /* ==========================================================
    Status header
    ========================================================== */
-.status { display: grid; justify-items: start; gap: var(--s-3); margin-bottom: var(--s-8); }
-.status__title {
-  font-family: var(--f-display);
-  font-size: var(--t-40);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-}
+/* .status and .status__title: design-system/components.css */
 
 /* ==========================================================
    Property card
@@ -159,7 +152,7 @@
    ========================================================== */
 @media (max-width: 560px) {
   :root { --h-photo: 220px; }
-  .status__title, .hotel__name { font-size: var(--t-32); }
+  .hotel__name { font-size: var(--t-32); }
   .stay { gap: var(--s-2); }
   .stay__month .m-long { display: none; }
   .stay__month .m-short { display: inline; }

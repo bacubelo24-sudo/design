@@ -147,6 +147,60 @@
       </div>
     </section>
 
+    <!-- ===================== Compact screen ===================== -->
+    <section class="gallery__group">
+      <h2 class="gallery__h">Compact screen (one card)</h2>
+      <div class="gallery__grid">
+        <div class="card solo">
+          <div class="solo__head">
+            <h3 class="solo__title">Find your booking</h3>
+            <p class="solo__text">Use the email or phone number you gave when you booked.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="g-solo-phone">Phone</label>
+            <div class="phone">
+              <button class="phone__code" type="button" aria-label="Dial code"><img class="flag" src="https://flagcdn.com/de.svg" alt="">+49</button>
+              <input class="input" id="g-solo-phone" type="tel">
+            </div>
+          </div>
+          <button class="btn btn--primary" type="button">Send code</button>
+          <div class="solo__links"><button class="btn-text" type="button">Contact support</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Booking list ===================== -->
+    <section class="gallery__group">
+      <h2 class="gallery__h">Booking list</h2>
+      <div class="gallery__grid">
+        <article class="card">
+          <section class="card__section">
+            <h3 class="card__title">Your bookings</h3>
+            <ul class="bookings">
+              <li><a class="booking-link" href="#">
+                <span class="booking-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18.5v-11M3 14h18v4.5M21 14v-2.5a3 3 0 0 0-3-3h-7V14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="10.8" r="1.9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+                <span class="booking-link__text"><span class="booking-link__title">Casa Alameda</span><span class="booking-link__meta">Stay · Booking 4821773109</span><span class="booking-link__meta">14 Jan – 18 Jan 2027</span></span>
+                <span class="pill pill--wait">Awaiting confirmation</span>
+                <svg class="booking-link__go" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a></li>
+              <li><a class="booking-link" href="#">
+                <span class="booking-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v7.5M5 3v4.5a2 2 0 0 0 4 0V3M7 10.5V21M17 21V3c-2 1.2-3 3.6-3 7v3h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="booking-link__text"><span class="booking-link__title">Mar de Fondo</span><span class="booking-link__meta">Table · Booking 7305128846</span><span class="booking-link__meta">Thu, 14 January 2027, 20:30</span></span>
+                <span class="pill pill--ok">Confirmed</span>
+                <svg class="booking-link__go" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a></li>
+              <li><div class="booking-link booking-link--off">
+                <span class="booking-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18.5v-11M3 14h18v4.5M21 14v-2.5a3 3 0 0 0-3-3h-7V14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="10.8" r="1.9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+                <span class="booking-link__text"><span class="booking-link__title">Not provided</span><span class="booking-link__meta">Stay · Booking 5517204381</span><span class="booking-link__meta">Open this booking from your confirmation message.</span></span>
+                <span class="pill pill--danger">Cancelled</span>
+                <svg class="booking-link__go" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div></li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </section>
+
     <!-- ===================== Forms ===================== -->
     <section class="gallery__group">
       <h2 class="gallery__h">Form fields</h2>
@@ -168,7 +222,7 @@
         <div class="field">
           <label class="field__label" for="g-phone">Phone</label>
           <div class="phone">
-            <button class="phone__code" type="button" aria-label="Dial code">+34</button>
+            <button class="phone__code" type="button" aria-label="Dial code"><img class="flag" src="https://flagcdn.com/es.svg" alt="">+34</button>
             <input class="input" id="g-phone" type="tel" value="612 345 678">
           </div>
         </div>

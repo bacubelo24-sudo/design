@@ -189,15 +189,41 @@ async function postBooking(path, extra) {
 // Tell the operator's live card what the guest did here (its «Лог действий») and that they are on the page (👁 Онлайн).
 // Best-effort: a failed beat never touches the guest's screen. act: 'next'|'cancel'|'change'|'restore'|'ping'.
 let supOpen = false; // whether the guest has the support window (Окно ТП) open right now — reported with every beat
+const agentMids = new Set(); // operator messages already shown (so the heartbeat never adds one twice)
 function logAct(code) {
   if (LINK) postBooking('/booking/act', { act: code, sup: supOpen }).catch(() => {});
+}
+
+// The two-way support sync (ТЗ 1185): the heartbeat reports which operator messages the page has (✅ Доставлено) and,
+// when the chat is open and on screen, which it has read (👁 Просмотрено); the answer brings new operator messages and
+// the «📲 Открыть чат» push.
+function chatVisible() {
+  return document.visibilityState === 'visible' && !!$('#support') && $('#support').matches(':popover-open');
+}
+async function pingSync() {
+  if (!LINK || document.visibilityState !== 'visible') return;
+  const got = [...agentMids];
+  const seen = chatVisible() ? got : [];
+  const { status, data } = await postBooking('/booking/act', { act: 'ping', sup: supOpen, got, seen }).catch(() => ({}));
+  if (status !== 200 || !data) return;
+  if (Array.isArray(data.agent)) {
+    let fresh = false;
+    data.agent.forEach((a) => {
+      if (!a || !a.mid || agentMids.has(a.mid)) return;
+      agentMids.add(a.mid);
+      fresh = true;
+      receive({ from: 'agent', text: a.text, mid: a.mid }, false); // already stored server-side; show, ring, open
+    });
+    if (fresh) pingSync(); // report delivery (and reading, if open) at once, don't wait for the next beat
+  }
+  if (data.open && $('#support') && !$('#support').matches(':popover-open')) $('#support').showPopover();
 }
 
 let heartbeat = false;
 function startHeartbeat() {
   if (!LINK || heartbeat) return;
   heartbeat = true;
-  const beat = () => { if (document.visibilityState === 'visible') logAct('ping'); };
+  const beat = () => { if (document.visibilityState === 'visible') pingSync(); };
   beat();
   setInterval(beat, 45000); // keeps 👁 Онлайн fresh while the page is open
   document.addEventListener('visibilitychange', beat);
@@ -225,7 +251,11 @@ function applyGuest() {
     booking.guest = { firstName, lastName: rest.join(' ') };
   }
   cancelledOnLoad = Boolean(g.cancelled);
-  if (Array.isArray(g.chat)) { chat.length = 0; chat.push(...g.chat); } // the support dialog, as it was left
+  if (Array.isArray(g.chat)) {
+    chat.length = 0;
+    chat.push(...g.chat); // the support dialog, as it was left
+    chat.forEach((m) => { if (m.from === 'agent' && m.mid) agentMids.add(m.mid); }); // already shown operator messages
+  }
 }
 
 /* Production: POST /booking/row { key, id, check }. The backend verifies the check and only then answers with the
@@ -997,10 +1027,10 @@ function persistMsg(m) {
   postBooking('/booking/change', { change: { chat_add: m.key ? { from: m.from, key: m.key } : { from: m.from, text: m.text || '' } } }).catch(() => {});
 }
 
-function receive(message) {
+function receive(message, persist = true) {
   const m = { from: 'agent', ...message };
   chat.push(m);
-  persistMsg(m);
+  if (persist) persistMsg(m); // operator messages pulled by the heartbeat are already stored — don't append them again
   renderChat();
   const watching = $('#support').matches(':popover-open') && document.visibilityState === 'visible';
   if (!watching) chime();
@@ -1047,7 +1077,7 @@ function bindChat() {
   $('#support').addEventListener('toggle', (e) => {
     supOpen = e.newState === 'open'; // the operator sees «💬 Окно ТП открыто» / «🚪 Окно ТП закрыто»
     if (supOpen) composer.message.focus();
-    logAct('ping'); // report the window state right away, not only on the next 45s beat
+    pingSync(); // report the window state + read the operator's messages (👁 Просмотрено) right away
   });
 }
 

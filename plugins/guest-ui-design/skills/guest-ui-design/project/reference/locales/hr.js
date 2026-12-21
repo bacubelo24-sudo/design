@@ -198,6 +198,8 @@ MESSAGES['hr'] = {
   "error.phoneLength": "Provjerite broj: treba imati od {min} do {max} znamenki.",
   "gate.title": "Potvrdite posjet",
   "gate.text": "Kratka provjera prije otvaranja rezervacije.",
+  'unavailable.title': "Stranica nije dostupna",
+  'unavailable.body': "Trenutačno provodimo planirano održavanje naših sustava. Naš tim radi na što bržem potpunom vraćanju usluge. Pokušajte ponovno za nekoliko minuta. Ispričavamo se zbog neugodnosti.",
   "gate.continue": "Nastavi",
   "gate.checking": "Provjera…",
   "gate.codeText": "Automatska provjera nije uspjela. Upišite brojeve sa slike.",

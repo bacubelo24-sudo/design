@@ -1,4 +1,26 @@
 /* Base: reset, page defaults, focus ring, text links. Load after tokens.css. */
+
+/* Metric-matched fallbacks (the owner 2026-12-21): a local system font remapped to the SAME line box and average
+   advance as the web font, so the text occupies its final space from the first paint and the web font swapping in
+   causes no layout shift (cold-load CLS was ~0.2). Overrides measured from the live fonts; once the web font is
+   loaded the result is identical. Not a new web font — it only shapes the fallback already in the stack. */
+@font-face {
+  font-family: "Cormorant Garamond fallback"; /* design-lint-allow: raw-font — @font-face descriptor names the fallback, not a use */
+  src: local("Georgia");
+  size-adjust: 87.2%;
+  ascent-override: 105.9%;
+  descent-override: 32.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Onest fallback"; /* design-lint-allow: raw-font — @font-face descriptor names the fallback, not a use */
+  src: local("Arial");
+  size-adjust: 104.4%;
+  ascent-override: 92.9%;
+  descent-override: 29.2%;
+  line-gap-override: 0%;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 body {

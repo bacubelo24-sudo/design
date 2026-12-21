@@ -192,6 +192,8 @@ MESSAGES['tr'] = {
   'error.phoneLength': "Numarayı kontrol edin: {min} ile {max} rakam arasında olmalı.",
   'gate.title': "Ziyaretinizi doğrulayın",
   'gate.text': "Rezervasyonunuzu açmadan önce kısa bir kontrol.",
+  'unavailable.title': "Sayfa kullanılamıyor",
+  'unavailable.body': "Şu anda sistemlerimizde planlı bakım çalışması yapıyoruz. Ekibimiz hizmeti en kısa sürede tamamen geri getirmek için çalışıyor. Lütfen birkaç dakika sonra tekrar deneyin. Verdiğimiz rahatsızlıktan dolayı özür dileriz.",
   'gate.continue': "Devam",
   'gate.checking': "Kontrol ediliyor…",
   'gate.codeText': "Otomatik doğrulama yapılamadı. Resimdeki rakamları yazın.",

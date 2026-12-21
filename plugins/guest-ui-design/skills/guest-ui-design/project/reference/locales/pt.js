@@ -198,6 +198,8 @@ MESSAGES['pt'] = {
   "error.phoneLength": "Verifique o número: deve ter de {min} a {max} algarismos.",
   "gate.title": "Verifique a sua visita",
   "gate.text": "Uma verificação rápida antes de abrirmos a sua reserva.",
+  'unavailable.title': "Página indisponível",
+  'unavailable.body': "Estamos a realizar manutenção programada nos nossos sistemas. A nossa equipa está a trabalhar para restabelecer o serviço completo o mais rapidamente possível. Tente novamente dentro de alguns minutos. Pedimos desculpa pelo incómodo.",
   "gate.continue": "Continuar",
   "gate.checking": "A verificar…",
   "gate.codeText": "Não foi possível verificá-lo automaticamente. Escreva os números da imagem.",

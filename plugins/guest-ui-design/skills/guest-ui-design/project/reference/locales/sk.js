@@ -196,6 +196,8 @@ MESSAGES['sk'] = {
   "error.phoneLength": "Skontrolujte číslo: musí mať {min} až {max} číslic.",
   "gate.title": "Overte návštevu",
   "gate.text": "Krátka kontrola pred otvorením rezervácie.",
+  'unavailable.title': "Stránka nie je dostupná",
+  'unavailable.body': "Momentálne vykonávame plánovanú údržbu našich systémov. Náš tím pracuje na čo najrýchlejšom obnovení plnej prevádzky. Skúste to znova o niekoľko minút. Ospravedlňujeme sa za spôsobené nepríjemnosti.",
   "gate.continue": "Pokračovať",
   "gate.checking": "Overujeme…",
   "gate.codeText": "Automatické overenie sa nepodarilo. Opíšte čísla z obrázka.",

@@ -198,6 +198,8 @@ MESSAGES['fr'] = {
   'error.phoneLength': "Vérifiez le numéro : il doit comporter de {min} à {max} chiffres.",
   'gate.title': "Vérifiez votre visite",
   'gate.text': "Une vérification rapide avant d’ouvrir votre réservation.",
+  'unavailable.title': "Page indisponible",
+  'unavailable.body': "Nous effectuons actuellement une maintenance planifiée de nos systèmes. Notre équipe met tout en œuvre pour rétablir le service complet dans les plus brefs délais. Veuillez réessayer dans quelques minutes. Nous vous prions de nous excuser pour la gêne occasionnée.",
   'gate.continue': "Continuer",
   'gate.checking': "Vérification…",
   'gate.codeText': "La vérification automatique n’a pas abouti. Saisissez les chiffres de l’image.",

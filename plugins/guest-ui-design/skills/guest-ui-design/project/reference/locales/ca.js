@@ -198,6 +198,8 @@ MESSAGES['ca'] = {
   'error.phoneLength': "Reviseu el número: ha de tenir de {min} a {max} xifres.",
   'gate.title': "Verifiqueu la visita",
   'gate.text': "Una comprovació ràpida abans d’obrir la reserva.",
+  'unavailable.title': "Pàgina no disponible",
+  'unavailable.body': "Actualment estem duent a terme tasques de manteniment programat als nostres sistemes. El nostre equip treballa per restablir el servei complet com més aviat millor. Torneu-ho a provar d'aquí a uns minuts. Disculpeu les molèsties.",
   'gate.continue': "Continua",
   'gate.checking': "S’està comprovant…",
   'gate.codeText': "No us hem pogut verificar automàticament. Escriviu els números de la imatge.",

@@ -192,6 +192,8 @@ MESSAGES['ms'] = {
   "error.phoneLength": "Semak nombor: ia mesti mempunyai {min} hingga {max} digit.",
   "gate.title": "Sahkan lawatan anda",
   "gate.text": "Semakan ringkas sebelum kami membuka tempahan anda.",
+  'unavailable.title': "Halaman tidak tersedia",
+  'unavailable.body': "Kami sedang menjalankan penyelenggaraan berjadual pada sistem kami. Pasukan kami sedang berusaha memulihkan perkhidmatan sepenuhnya secepat mungkin. Sila cuba lagi dalam beberapa minit. Kami memohon maaf atas sebarang kesulitan.",
   "gate.continue": "Teruskan",
   "gate.checking": "Menyemak…",
   "gate.codeText": "Kami tidak dapat mengesahkan anda secara automatik. Taip nombor dalam gambar.",

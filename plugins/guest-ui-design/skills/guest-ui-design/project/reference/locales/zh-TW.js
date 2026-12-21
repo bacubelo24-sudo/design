@@ -190,6 +190,8 @@ MESSAGES['zh-TW'] = {
   'error.phoneLength': "請檢查號碼：應為 {min} 到 {max} 位數字。",
   'gate.title': "驗證造訪",
   'gate.text': "開啟您的訂位前的快速檢查。",
+  'unavailable.title': "頁面無法使用",
+  'unavailable.body': "我們目前正在對系統進行例行維護。我們的團隊正在努力盡快恢復所有服務。請在幾分鐘後再試一次。造成不便，敬請見諒。",
   'gate.continue': "繼續",
   'gate.checking': "正在檢查…",
   'gate.codeText': "無法自動驗證您的身分。請輸入圖片中的數字。",

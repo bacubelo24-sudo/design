@@ -255,3 +255,37 @@
 #dlg-change { width: min(460px, calc(100vw - var(--s-6))); }
 .range__price { color: var(--c-ink-2); font-size: var(--t-14); }
 .range__price strong { color: var(--c-ink); font-weight: 600; }
+
+/* ==========================================================
+   Maintenance page — an invalid link shows this plain screen, outside the theme (the owner 2026-12-20):
+   a white page with centred black text, the same in every language.
+   ========================================================== */
+.maintenance {
+  min-height: 100vh;
+  min-height: 100dvh; /* dvh avoids the mobile address-bar jump; 100vh stays as the fallback */
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff; /* design-lint-allow: raw-color — deliberately plain white, not themed */
+}
+.maintenance__box {
+  max-width: var(--w-solo);
+  margin: 0 auto;
+  padding: var(--s-8);
+  text-align: center;
+  color: #000; /* design-lint-allow: raw-color — deliberately plain black text, not themed */
+}
+.maintenance__title {
+  /* off-theme page: the plain UI font (not the branded display serif), one family with the body */
+  font-family: var(--f-ui);
+  font-size: var(--t-32);
+  font-weight: 600;
+  margin: 0 0 var(--s-5);
+}
+.maintenance__text {
+  font-family: var(--f-ui);
+  font-size: var(--t-16);
+  line-height: 1.6;
+  margin: 0;
+}

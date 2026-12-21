@@ -751,6 +751,10 @@ select.input {
 .pay__close:hover { background: var(--c-card-line); }
 .pay__close svg { width: 16px; height: 16px; }
 .pay__frame { display: block; width: 100%; height: min(640px, calc(100dvh - 64px)); border: 0; background: var(--c-card); }
+/* A spinner over the frame while the provider page loads, so the guest never sees a blank/not-found frame */
+.pay__loading { position: absolute; inset: 0; display: grid; place-items: center; background: var(--c-card); }
+.pay__loading[hidden] { display: none; }
+.pay__spinner { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--c-card-line); border-top-color: var(--c-ink); animation: spin 700ms linear infinite; }
 
 /* Label / value list: guest details, cancel summary, what changed */
 .summary { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s-2) var(--s-6); margin: 0; }
@@ -888,9 +892,10 @@ select.input {
 /* ==========================================================
    Visitor check — shown before the booking opens
    ========================================================== */
-/* Until the guest is through, only the bar with the language and the check itself are on the page */
+/* Until the guest is through, only the bar with the language, the help button and the check itself are on the page.
+   Support stays reachable during the visitor check (the owner 2026-12-20): a guest who cannot pass can still ask. */
 body.gated > :not(.topbar, .gate, .legal-links, .preview, .toast, dialog, script, [popover]) { display: none; }
-body.gated .tool--currency, body.gated .topbar [popovertarget="support"] { display: none; }
+body.gated .tool--currency { display: none; }
 .gate { display: grid; place-items: center; min-height: calc(100dvh - 72px - 56px); padding: var(--s-6) var(--s-4); }
 .gate[hidden] { display: none; }
 .gate__card {
@@ -931,6 +936,10 @@ body.gated .tool--currency, body.gated .topbar [popovertarget="support"] { displ
    ========================================================== */
 /* Documents are shown on the visitor check only; once the guest is through, the page has no footer */
 body:not(.gated) > .legal-links { display: none; }
+/* The gate's legal footer belongs to the gate card: show it only while the gate is visible. During the silent
+   pre-check (gate hidden) and the first paint, the three links must not flash alone before the page or the gate
+   appears (the owner 2026-12-21). */
+body.gated:not(:has(> .gate:not([hidden]))) > .legal-links { display: none; }
 .legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-1) var(--s-5); padding: var(--s-4) var(--s-4) var(--s-6); }
 .legal-links__btn { position: relative; padding: var(--s-1) 0; border: 0; background: none; color: var(--c-ink-2); font: 400 var(--t-14) / 1.4 var(--f-ui); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); text-decoration-thickness: 1px; text-underline-offset: 5px; cursor: pointer; }
 /* Dot between links: out of flow, so it is not underlined or read aloud */

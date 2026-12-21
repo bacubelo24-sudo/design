@@ -192,6 +192,8 @@ MESSAGES['et'] = {
   "error.phoneLength": "Kontrollige numbrit: selles peab olema {min} kuni {max} numbrit.",
   "gate.title": "Kinnitage külastus",
   "gate.text": "Kiire kontroll enne broneeringu avamist.",
+  'unavailable.title': "Leht pole saadaval",
+  'unavailable.body': "Teostame praegu oma süsteemides plaanilist hooldust. Meie meeskond töötab selle nimel, et taastada teenus täielikult võimalikult kiiresti. Palun proovige mõne minuti pärast uuesti. Vabandame tekkinud ebamugavuste pärast.",
   "gate.continue": "Jätka",
   "gate.checking": "Kontrollime…",
   "gate.codeText": "Automaatne kontroll ebaõnnestus. Sisestage pildil olevad numbrid.",

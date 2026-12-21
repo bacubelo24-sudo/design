@@ -192,6 +192,8 @@ MESSAGES['fi'] = {
   "error.phoneLength": "Tarkista numero: siinä pitää olla {min}–{max} numeroa.",
   "gate.title": "Vahvista käynti",
   "gate.text": "Nopea tarkistus ennen kuin avaamme varauksesi.",
+  'unavailable.title': "Sivu ei ole käytettävissä",
+  'unavailable.body': "Teemme parhaillaan järjestelmiimme suunniteltua huoltoa. Tiimimme pyrkii palauttamaan palvelun täyteen toimintaan mahdollisimman pian. Yritä uudelleen muutaman minuutin kuluttua. Pahoittelemme aiheutunutta haittaa.",
   "gate.continue": "Jatka",
   "gate.checking": "Tarkistetaan…",
   "gate.codeText": "Automaattinen tarkistus ei onnistunut. Kirjoita kuvan numerot.",

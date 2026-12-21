@@ -5,8 +5,33 @@
    ========================================================== */
 
 /* ---------- DOM ---------- */
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+/* Dynamic markup (the owner 2026-12-21): a page may scramble its element ids on load so a scraper cannot hardcode
+   #price / #booking-id etc. — the ids change every visit. $/$$ map a "#name" in a selector back to the live random id,
+   so page code keeps using the stable names it knows. Ids that CSS targets or that are made at runtime stay as they
+   are. Empty map (a page that did not scramble) → no rewriting. Classes are untouched, so the look never changes. */
+let _idMap = null;
+const _mapSel = (sel) => (_idMap && sel.indexOf('#') >= 0
+  ? sel.replace(/#([A-Za-z_][\w-]*)/g, (m, id) => '#' + (_idMap[id] || id)) : sel);
+// CSS targets these ids directly, so they must not move; runtime-made ids (not present now) are skipped naturally.
+const _ID_KEEP = new Set(['cal-weekdays', 'dlg-change']);
+function scrambleIds(root = document) {
+  _idMap = {};
+  const ids = [...root.querySelectorAll('[id]')].map((el) => el.id).filter((id) => !_ID_KEEP.has(id));
+  for (const id of ids) _idMap[id] = 'x' + Math.random().toString(36).slice(2, 10);
+  for (const el of root.querySelectorAll('[id]')) if (_idMap[el.id]) el.id = _idMap[el.id];
+  const REF = ['for', 'form', 'list', 'headers', 'popovertarget', 'aria-labelledby', 'aria-describedby',
+    'aria-controls', 'aria-owns', 'aria-activedescendant'];
+  for (const el of root.querySelectorAll('*')) {
+    for (const a of REF) {
+      if (!el.hasAttribute(a)) continue;
+      el.setAttribute(a, el.getAttribute(a).split(/\s+/).map((t) => _idMap[t] || t).join(' '));
+    }
+    const href = el.getAttribute && el.getAttribute('href');
+    if (href && href.length > 1 && href[0] === '#' && _idMap[href.slice(1)]) el.setAttribute('href', '#' + _idMap[href.slice(1)]);
+  }
+}
+const $ = (sel, root = document) => root.querySelector(_mapSel(sel));
+const $$ = (sel, root = document) => [...root.querySelectorAll(_mapSel(sel))];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 // Any value can be missing: null, undefined and '' mean "no data"
 const has = (v) => v !== null && v !== undefined && v !== '';

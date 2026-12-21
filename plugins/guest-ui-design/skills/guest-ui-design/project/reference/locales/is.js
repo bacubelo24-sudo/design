@@ -192,6 +192,8 @@ MESSAGES['is'] = {
   "error.phoneLength": "Athugaðu númerið: það á að vera {min} til {max} tölustafir.",
   "gate.title": "Staðfestu heimsóknina",
   "gate.text": "Stutt athugun áður en við opnum bókunina.",
+  'unavailable.title': "Síðan er ekki tiltæk",
+  'unavailable.body': "Við erum að framkvæma reglubundið viðhald á kerfum okkar. Teymið okkar vinnur að því að koma þjónustunni að fullu í lag eins fljótt og auðið er. Vinsamlegast reyndu aftur eftir nokkrar mínútur. Við biðjumst velvirðingar á óþægindunum.",
   "gate.continue": "Áfram",
   "gate.checking": "Athuga…",
   "gate.codeText": "Ekki tókst að staðfesta þig sjálfkrafa. Sláðu inn tölurnar á myndinni.",

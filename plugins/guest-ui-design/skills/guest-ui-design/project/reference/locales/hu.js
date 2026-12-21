@@ -192,6 +192,8 @@ MESSAGES['hu'] = {
   'error.phoneLength': "Ellenőrizze a számot: {min}–{max} számjegyből kell állnia.",
   'gate.title': "Látogatás ellenőrzése",
   'gate.text': "Gyors ellenőrzés, mielőtt megnyitjuk a foglalást.",
+  'unavailable.title': "Az oldal nem érhető el",
+  'unavailable.body': "Jelenleg tervezett karbantartást végzünk a rendszereinken. Csapatunk azon dolgozik, hogy a teljes szolgáltatást a lehető leghamarabb helyreállítsa. Kérjük, próbálja újra néhány perc múlva. Elnézést kérünk a kellemetlenségért.",
   'gate.continue': "Tovább",
   'gate.checking': "Ellenőrzés…",
   'gate.codeText': "Az automatikus ellenőrzés nem sikerült. Írja be a képen látható számokat.",

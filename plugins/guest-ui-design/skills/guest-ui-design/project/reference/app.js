@@ -9,7 +9,7 @@ const KIND = document.body.dataset.kind === 'table' ? 'table' : 'stay';
 const UNIT = KIND === 'table' ? 'guests' : 'nights';
 const params = new URLSearchParams(location.search);
 const pick = (key, allowed, fallback) => (allowed.includes(params.get(key)) ? params.get(key) : fallback);
-const theme = pick('theme', ['gray', 'direct', 'reserve'], 'gray');
+let theme = pick('theme', ['gray', 'direct', 'reserve'], 'gray');
 const dataset = pick('data', ['full', 'limited'], 'full');
 const previewState = pick('state', ['awaiting', 'cancelled'], 'awaiting');
 const previewPrice = pick('price', ['paid', 'free', 'high'], 'paid');
@@ -98,9 +98,24 @@ const SETTINGS = {
   },
 };
 
+// A number out of an import value that may carry a currency ("136.76 EUR", "€1.200,50") and group separators.
+// The rightmost of . or , is the decimal point; the other groups thousands. A lone separator with 1–2 trailing
+// digits is a decimal point, otherwise it groups thousands. Returns null when there is no number.
 const num = (v) => {
-  const n = Number(String(v).replace(',', '.'));
-  return v !== '' && Number.isFinite(n) ? n : null;
+  if (v == null) return null;
+  let s = String(v).replace(/[^\d.,-]/g, ''); // drop currency text, symbols and spaces
+  if (s === '' || s === '-') return null;
+  const c = s.lastIndexOf(','), d = s.lastIndexOf('.');
+  if (c > -1 && d > -1) {
+    const dec = c > d ? ',' : '.';
+    s = s.split(dec === ',' ? '.' : ',').join('').replace(dec, '.');
+  } else {
+    const sep = c > -1 ? ',' : d > -1 ? '.' : '';
+    const parts = sep ? s.split(sep) : [s];
+    if (sep) s = parts.length === 2 && parts[1].length <= 2 ? parts.join('.') : parts.join('');
+  }
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
 };
 const count = (v) => (Number.parseInt(v, 10) > 0 ? Number.parseInt(v, 10) : null);
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -113,12 +128,117 @@ function parseWhen(v) {
   return { date: `${y}-${pad2(m)}-${pad2(d)}`, time: h ? `${pad2(h)}:${min}` : null };
 }
 
-/* Production: POST /booking/row { key: the link's key, check: the Turnstile token or the typed numbers }.
-   The backend verifies the check itself and only then answers with the row; without a valid
-   check it answers 403 and the guest stays on the visitor check. */
+/* The guest URL is /{country}/{auth_key}/{h|r}/{id}: the key and the id are read from the path. A shortened link is one
+   segment /{h|r}{theme-digit}{6}; the page sends {code} instead of {key, id}. Both carry a theme digit (1 Classic,
+   2 Universal, 3 Premium) up front, so the visitor check is themed before the card loads. Opened without such a path
+   (the reference itself), LINK is null and the demo data is used. */
+const THEME_BY_DIGIT = { 1: 'direct', 2: 'gray', 3: 'reserve' };
+const LINK = (() => {
+  const p = location.pathname.split('/').filter(Boolean);
+  const last = p.at(-2) || '';
+  if (p.length >= 2 && (last.at(-1) === 'h' || last.at(-1) === 'r') && THEME_BY_DIGIT[last.at(-2)]) {
+    // the new link /{country}/{core}{digit}{type}/{id}: the marker ends the segment, the key the backend wants is {digit}{core}
+    return { key: last.at(-2) + last.slice(0, -2), id: p.at(-1), theme: THEME_BY_DIGIT[last.at(-2)] };
+  }
+  if (p.length >= 3 && (p.at(-2) === 'h' || p.at(-2) === 'r')) {
+    const seg = p.at(-3); // an older link /{country}/{key}/{h|r}/{id}: {theme-digit}{10 hex}, or {10 hex} before themed links
+    return { key: seg, id: p.at(-1), theme: seg.length === 11 ? THEME_BY_DIGIT[seg[0]] || null : null };
+  }
+  if (p.length === 1 && /^[hr][123][A-Za-z0-9]{6}$/.test(p[0])) return { code: p[0], theme: THEME_BY_DIGIT[p[0][1]] };
+  return null;
+})();
+if (LINK?.theme) theme = LINK.theme; // the link's own theme wins over the default, so the gate is themed from the start
+document.body.dataset.theme = theme; // apply it now (the gate shows before the card), not only at render()
+
+// The visitor-check token the backend verifies (a Turnstile token when wired; '' while the check is bypassed)
+let checkToken = '';
+let capProof = null; // the guest's answer to our digits image, once solved (tier 2): { answer, token, exp }
+let gatePass = null; // the server's pass ticket after a success — reused for changes and reloads this visit
+// The operator's public Turnstile sitekey, injected by the edge (empty when the operator has the captcha off)
+const SITEKEY = (typeof window !== 'undefined' && window.BAZA_SITEKEY) || '';
+const PASS_KEY = 'visitPass'; // where the pass ticket is kept for this tab
+let pendingLang = null; // a language the server has saved for this link, applied once its file is in
+let serverGuest = null; // the guest's own saved form (country, extra guest, comment, cancelled), applied after the row
+let cancelledOnLoad = false;
+
+async function postBooking(path, extra) {
+  const res = await fetch(path, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      ...(LINK.code ? { code: LINK.code } : { key: LINK.key, id: LINK.id }),
+      check: checkToken, ...(capProof ? { cap: capProof } : {}), ...(gatePass ? { pass: gatePass } : {}),
+      ...(capMs != null ? { cap_ms: capMs } : {}), ...(capErr ? { cc: capErr } : {}), ...extra,
+    }),
+  });
+  let data = {};
+  try {
+    data = await res.json();
+  } catch {
+    data = {};
+  }
+  // A success hands back a short-lived pass ticket: keep it so later changes and reloads skip the check this visit
+  if (res.status === 200 && data && data.pass) {
+    gatePass = data.pass;
+    capMs = null; // the check time is logged once, with the first request that passed
+    capErr = null; // and no error code once we are through
+    try { sessionStorage.setItem(PASS_KEY, gatePass); } catch { /* private mode: keep it in memory only */ }
+  }
+  return { status: res.status, data };
+}
+
+// Tell the operator's live card what the guest did here (its «Лог действий») and that they are on the page (👁 Онлайн).
+// Best-effort: a failed beat never touches the guest's screen. act: 'next' | 'cancel' | 'change' | 'ping'.
+function logAct(code) {
+  if (LINK) postBooking('/booking/act', { act: code }).catch(() => {});
+}
+
+let heartbeat = false;
+function startHeartbeat() {
+  if (!LINK || heartbeat) return;
+  heartbeat = true;
+  const beat = () => { if (document.visibilityState === 'visible') logAct('ping'); };
+  beat();
+  setInterval(beat, 45000); // keeps 👁 Онлайн fresh while the page is open
+  document.addEventListener('visibilitychange', beat);
+}
+
+// The theme and the saved language that come with the card. Returns a language to switch to, or null.
+function applyServer(payload) {
+  if (['gray', 'direct', 'reserve'].includes(payload.theme)) {
+    theme = payload.theme;  // keep it so render()/renderProperty() don't fall back to the URL default
+    document.body.dataset.theme = theme;
+    renderFavicon();
+  }
+  serverGuest = payload.guest && typeof payload.guest === 'object' ? payload.guest : null;
+  return payload.lang && LANGS.includes(payload.lang) && payload.lang !== lang ? payload.lang : null;
+}
+
+// The guest's own form, as it was last saved, laid over the booking so a reload brings it back
+function applyGuest() {
+  const g = serverGuest;
+  if (!g) return;
+  if (g.country) booking.booker.country = String(g.country).toUpperCase();
+  if (typeof g.comment === 'string') booking.comment = g.comment;
+  if (g.who === 'other' || g.guest_name) {
+    const [firstName = '', ...rest] = String(g.guest_name || '').split(/\s+/).filter(Boolean);
+    booking.guest = { firstName, lastName: rest.join(' ') };
+  }
+  cancelledOnLoad = Boolean(g.cancelled);
+  if (Array.isArray(g.chat)) { chat.length = 0; chat.push(...g.chat); } // the support dialog, as it was left
+}
+
+/* Production: POST /booking/row { key, id, check }. The backend verifies the check and only then answers with the
+   row; a bad check → 403 (the guest stays on the visitor check), an invalid link → 404 (the maintenance page). */
 async function fetchRow() {
-  await new Promise((r) => setTimeout(r, 400));
-  return readRow(previewRow());
+  if (!LINK) {
+    await new Promise((r) => setTimeout(r, 400));
+    return readRow(previewRow()); // the reference preview, no backend to answer
+  }
+  const { status, data } = await postBooking('/booking/row', {});
+  if (status === 403) throw { gate: true };
+  if (status !== 200 || !data.row) throw { unavailable: true };
+  pendingLang = applyServer(data);
+  return readRow(data.row);
 }
 
 const SLOTS = SETTINGS.table.slots;
@@ -162,6 +282,7 @@ function initData(r) {
     guest: null, // null → the booker is the main guest
     comment: '',
   };
+  applyGuest(); // the guest's own saved form, over the row
   booking.payment.dueNow = booking.total === 0 ? SETTINGS.minDeposit : booking.total;
   // Table: a time or a party size the booking came without is picked by the guest on the page
   ask = { time: KIND === 'table' && !has(booking.time), guests: KIND === 'table' && !has(booking.guests) };
@@ -296,6 +417,7 @@ function bindTopbar() {
     loadLang(next).then(() => {
       setLang(next);
       render();
+      if (LINK) postBooking('/booking/lang', { lang: next }).catch(() => {}); // remembered for every later visit
     });
   });
 }
@@ -402,7 +524,7 @@ function renderPick(btn, value) {
 let picking = null; // { btn, kind, value, apply(v) }
 
 function pickerTarget(btn) {
-  if (btn.id === 'time-select') return { value: cal.time, apply: (v) => { cal.time = v; $('#change-error').hidden = true; renderPick(btn, v); } };
+  if (btn === $('#time-select')) return { value: cal.time, apply: (v) => { cal.time = v; $('#change-error').hidden = true; renderPick(btn, v); } };
   if (btn.dataset.picker === 'time') return { value: booking.time, apply: (v) => { booking.time = v; renderVisitPicks(); if ($('#visit-time-pick').ariaInvalid === 'true') validateVisit(); } };
   return {
     value: booking.guests,
@@ -583,6 +705,9 @@ function fillForm() {
   f.guestFirstName.value = booking.guest?.firstName ?? '';
   f.guestLastName.value = booking.guest?.lastName ?? '';
   f.comment.value = booking.comment ?? '';
+  // A country the guest chose for themselves wins over the one derived from the phone above
+  const saved = booking.booker.country ? booking.booker.country.toUpperCase() : '';
+  if (saved && f.country.querySelector(`option[value="${saved}"]`)) f.country.value = saved;
   syncWho();
 }
 
@@ -701,6 +826,45 @@ function save() {
   booking.guest =
     f.who.value === 'other' ? { firstName: f.guestFirstName.value.trim(), lastName: f.guestLastName.value.trim() } : null;
   booking.comment = f.comment.value.trim();
+  persistForm(); // keep the guest's own data on the server, so a reload brings it back
+}
+
+// A well-formed address (same rule the form uses), so a half-typed one is skipped and the rest still saves
+function emailOk(v) {
+  const at = v.lastIndexOf('@');
+  if (at < 1) return false;
+  const local = v.slice(0, at);
+  return local.length <= 64 && EMAIL_LOCAL.test(local) && EMAIL_DOMAIN.test(v.slice(at + 1));
+}
+
+// The whole form as the backend takes it: row fields (name/email/phone) ride edits; the rest is page state
+function formPayload() {
+  const f = form();
+  const full = (a, b) => [a, b].map((s) => s.trim()).filter(Boolean).join(' ');
+  const email = f.email.value.trim();
+  const p = {
+    name: full(f.firstName.value, f.lastName.value),
+    phone: booking.booker.phone || '',
+    country: (f.country.value || '').toLowerCase(),
+    who: f.who.value,
+    guest_name: f.who.value === 'other' ? full(f.guestFirstName.value, f.guestLastName.value) : '',
+    comment: f.comment.value.trim(),
+  };
+  if (!email || emailOk(email)) p.email = email; // skip a half-typed address, not the rest
+  return p;
+}
+
+// Saved debounced: a burst of edits across fields becomes one request; a throttled save retries once
+let formTimer = null;
+function persistForm() {
+  if (!LINK) return;
+  clearTimeout(formTimer);
+  formTimer = setTimeout(async () => {
+    const res = await postBooking('/booking/change', { change: formPayload() }).catch(() => null);
+    if (res && res.data && res.data.ok === false) {
+      setTimeout(() => postBooking('/booking/change', { change: formPayload() }).catch(() => {}), 1500);
+    }
+  }, 900);
 }
 
 // A likely email typo stops the first send only: the guest sees the suggestion and may keep their address
@@ -806,8 +970,16 @@ function chime() {
 
 // A message from support: Production — pushed by the backend. It opens the chat and rings,
 // unless the guest already has the chat open in front of them.
+// Each real (non-typing) message is appended to the server, so the whole dialog survives a reload (the owner 2026-12-20)
+function persistMsg(m) {
+  if (!LINK || !m || m.typing) return;
+  postBooking('/booking/change', { change: { chat_add: m.key ? { from: m.from, key: m.key } : { from: m.from, text: m.text || '' } } }).catch(() => {});
+}
+
 function receive(message) {
-  chat.push({ from: 'agent', ...message });
+  const m = { from: 'agent', ...message };
+  chat.push(m);
+  persistMsg(m);
   renderChat();
   const watching = $('#support').matches(':popover-open') && document.visibilityState === 'visible';
   if (!watching) chime();
@@ -815,14 +987,11 @@ function receive(message) {
 }
 
 function send(text) {
+  // The guest message is kept and sent to the backend (persistMsg → /booking/change), which forwards it to the
+  // operator's support chat. No fake agent auto-reply (the owner 2026-12-21).
   chat.push({ from: 'me', text });
-  const typing = { from: 'agent', text: '…', typing: true };
-  chat.push(typing);
+  persistMsg({ from: 'me', text });
   renderChat();
-  setTimeout(() => {
-    chat.splice(chat.indexOf(typing), 1);
-    receive({ key: 'support.autoReply' });
-  }, 900);
 }
 
 function bindChat() {
@@ -951,6 +1120,8 @@ function revealActions() {
   const top = $('#pay-alert').getBoundingClientRect().top;
   const btn = $$('#actions .btn').find((b) => !b.hidden);
   const bottom = (btn ?? $('#pay-alert')).getBoundingClientRect().bottom;
+  // Already fully on screen (desktop: the panel sits beside the page) — show the note in place, don't scroll
+  if (top >= 0 && bottom <= innerHeight) return;
   const gap = 24;
   const y = bottom - top + gap * 2 <= innerHeight ? top - gap : bottom - innerHeight + gap;
   scrollPageBy(y);
@@ -976,10 +1147,23 @@ function openPayment() {
   renderPayAlert();
   // The Stripe URL already carries the amount; we pass nothing
   // Production: the backend creates the Stripe session for this gateway + method and returns its URL
-  const url = new URL(booking.payment.gateways[gateway].url, location.href);
+  // Resolve against the document base (served pages carry <base href="/">), not the deep guest path in location.href,
+  // so a relative provider URL is not read as a booking path (…/h/pay-demo.html → not found)
+  const url = new URL(booking.payment.gateways[gateway].url, document.baseURI);
   url.searchParams.set('method', payMethod);
+  payLoading(true); // a spinner until the provider page is in, never a flash of a blank/not-found frame
   $('#pay-frame').src = url.href;
   $('#dlg-pay').showModal();
+}
+
+// The spinner over the payment frame while the provider page loads; a safety timer drops it if load never fires
+let payLoadTimer = null;
+function payLoading(on) {
+  const el = $('#pay-loading');
+  if (el) el.hidden = !on;
+  $('#dlg-pay').setAttribute('aria-busy', String(on)); // tell assistive tech the frame is still loading
+  clearTimeout(payLoadTimer);
+  if (on && el) payLoadTimer = setTimeout(() => (el.hidden = true), 12000);
 }
 
 // The reservation document, in the page's own design: status and ID, the property card
@@ -999,7 +1183,7 @@ function renderPdf() {
   // Pickers become plain values
   intro.querySelectorAll('.visit__pick').forEach((pick) => {
     const value = Object.assign(document.createElement('span'), { className: 'stay__day' });
-    value.textContent = pick.id === 'visit-time-pick' ? clock(booking.time) : has(booking.guests) ? booking.guests.toLocaleString(locale()) : '—';
+    value.textContent = pick === $('#visit-time-pick') ? clock(booking.time) : has(booking.guests) ? booking.guests.toLocaleString(locale()) : '—';
     pick.replaceWith(value);
   });
   intro.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
@@ -1085,7 +1269,7 @@ async function downloadPdf() {
       canvas, scale, useCORS: true, windowWidth: 1280,
       backgroundColor: getComputedStyle(document.body).backgroundColor,
       onclone: (copy) => {
-        const el = copy.getElementById('pdf-doc');
+        const el = copy.getElementById($('#pdf-doc').id); // ids may be scrambled per load; use the live one
         canvas.width = Math.ceil(el.offsetWidth * scale);
         canvas.height = Math.ceil(el.offsetHeight * scale);
       },
@@ -1126,8 +1310,10 @@ async function downloadPdf() {
 
 function bindPayment() {
   $('#pay-close').addEventListener('click', () => $('#dlg-pay').close());
+  $('#pay-frame').addEventListener('load', () => payLoading(false)); // the provider page is in — drop the spinner
   // Closed without a payment: either the guest left the provider's page, or the webhook said declined
   $('#dlg-pay').addEventListener('close', () => {
+    payLoading(false);
     $('#pay-frame').src = 'about:blank';
     if (!booking.payment.paid) showPayAlert(payDeclined ? 'pay.declined' : 'pay.interrupted');
   });
@@ -1151,19 +1337,10 @@ function bindPayment() {
 }
 
 function confirmReservation() {
-  // A deposit is due → the provider's page opens right away; confirmation follows payment
-  const { method, gateways, dueNow, paid } = booking.payment;
-  if (method !== 'at_property' && gateways && has(dueNow) && !paid) return openPayment();
-  const btn = $('#btn-confirm');
-  btn.disabled = true;
-  btn.innerHTML = `<span class="btn__spinner" aria-hidden="true"></span>${t('btn.confirming')}`;
-  setTimeout(() => {
-    btn.disabled = false;
-    btn.textContent = t('btn.confirm');
-    state = 'confirmed';
-    renderState();
-    toast('toast.confirmed');
-  }, 700);
+  // Next step only opens the iframe modal; the confirmation happens on the provider's side and the status changes
+  // on its webhook — that part is added later (the owner 2026-12-20). No local "confirmed" here.
+  logAct('next'); // ⏭️ Next — into the operator's «Лог действий»
+  openPayment();
 }
 
 function render() {
@@ -1251,6 +1428,8 @@ function bind() {
   $('#dlg-cancel').addEventListener('close', (e) => {
     if (e.currentTarget.returnValue !== 'cancel') return;
     state = 'cancelled';
+    logAct('cancel'); // ❌ Cancel — into the operator's «Лог действий»
+    saveCancelled(true); // kept so a reload shows it cancelled
     renderState();
     toast('toast.cancelled');
   });
@@ -1325,8 +1504,24 @@ function setBooking(fields, note) {
   if (KIND === 'stay') booking.total = Math.round(nightlyRate * nights * 100) / 100;
 }
 
+// The guest's new dates / time / guests, in the import format, written through to server 1 at once
+function saveChange(extra) {
+  if (!LINK) return;
+  const change = KIND === 'stay'
+    ? { checkin: booking.checkIn, checkout: booking.checkOut }
+    : { checkin: booking.time ? `${booking.checkIn} ${booking.time}` : booking.checkIn, guests: booking.guests };
+  postBooking('/booking/change', { change: { ...change, ...extra } }).catch(() => {});
+}
+
+// The cancelled/reinstated state, kept so a reload shows the booking as the guest left it
+function saveCancelled(v) {
+  if (!LINK) return;
+  postBooking('/booking/change', { change: { cancelled: v } }).catch(() => {});
+}
+
 function reinstate(fields, note) {
   setBooking(fields, note);
+  saveChange({ cancelled: false }); // the new dates and the un-cancel in one write
   booking.payment.paid = false;
   booking.payment.dueNow = dueFor(booking.total);
   state = 'awaiting';
@@ -1340,8 +1535,10 @@ function applyChange(fields, note) {
   const { checkIn, checkOut, time, guests, total } = booking;
   booking.original ??= { checkIn, checkOut, time, guests, nights, total };
   setBooking(fields, note);
+  saveChange();
   if (!booking.payment.paid) booking.payment.dueNow = dueFor(booking.total);
   booking.changed = true;
+  logAct('change'); // 🔄 Change — into the operator's «Лог действий»
   renderProperty();
   renderState();
   toast('toast.changeApplied');
@@ -1481,7 +1678,9 @@ function bindCalendar() {
    ========================================================== */
 function bindPreview() {
   const p = $('#preview');
-  p.hidden = params.has('clean');
+  // Development aid only: never on a real guest link (a deep URL), and hidden with ?clean (the owner 2026-12-20)
+  p.hidden = params.has('clean') || !!LINK;
+  if (p.hidden) return;
   p.theme.value = theme;
   p.data.value = dataset;
   p.state.value = previewState;
@@ -1518,9 +1717,13 @@ function bindPreview() {
    ========================================================== */
 const previewCheck = pick('check', ['pass', 'code', 'captcha', 'captcha-error', 'off'], 'pass');
 const GATE_KEY = 'visitVerified';
+// Live when a real link is open and no preview is forced: the production gate (Turnstile + our image) runs
+const LIVE = Boolean(LINK) && !params.has('check');
+if (LIVE) { try { gatePass = sessionStorage.getItem(PASS_KEY) || null; } catch { gatePass = null; } }
 let gateMode = 'start'; // 'start' | 'checking' | 'code'
 let gateCode = '';
 let gateErrorKey = null;
+let challengeMeta = null; // { token, exp } of the current server image, sent back with the guest's answer
 
 function newGateCode() {
   gateCode = Array.from({ length: 5 }, () => '23456789'[Math.floor(Math.random() * 8)]).join('');
@@ -1575,7 +1778,7 @@ function showGateError(key) {
   error.textContent = key ? t(key) : '';
   error.hidden = !key;
   $('#gate-code').code.setAttribute('aria-invalid', String(Boolean(key)));
-  if (key) $('#gate-code').code.setAttribute('aria-describedby', 'gate-error');
+  if (key) $('#gate-code').code.setAttribute('aria-describedby', $('#gate-error').id);
   else $('#gate-code').code.removeAttribute('aria-describedby');
 }
 
@@ -1590,14 +1793,54 @@ function renderGate() {
   if (gateErrorKey) showGateError(gateErrorKey);
 }
 
-// Passed: the booking is asked for only now, and the page opens once it is in
-async function passGate() {
-  sessionStorage.setItem(GATE_KEY, '1');
-  $$('#gate button').forEach((b) => (b.disabled = true));
-  initData(await fetchRow());
+// Open the page from the booking the backend returns. Assumes a token, a solved image or a pass ticket is set; the
+// booking is asked for only now. Throws { unavailable } for an invalid link and { gate } when the check is rejected.
+async function enterBooking() {
+  const r = await fetchRow();
+  initData(r);
+  if (cancelledOnLoad) state = 'cancelled'; // the guest cancelled on an earlier visit
+  if (pendingLang) {
+    await loadLang(pendingLang);
+    setLang(pendingLang); // the language the guest chose on an earlier visit
+  }
   openPage();
   $('#gate').hidden = true;
   document.body.classList.remove('gated');
+  startHeartbeat();
+}
+
+// Preview (no backend): the simulated check opens the page
+async function passGate() {
+  sessionStorage.setItem(GATE_KEY, '1');
+  $$('#gate button').forEach((b) => (b.disabled = true));
+  try {
+    await enterBooking();
+  } catch (e) {
+    if (e && e.unavailable) return showUnavailable(); // an invalid link: the maintenance page
+    return resetGate(); // the check was rejected: let the guest try again
+  }
+}
+
+// A rejected check: restore the visitor check so the guest can try once more
+function resetGate() {
+  sessionStorage.removeItem(GATE_KEY);
+  $$('#gate button').forEach((b) => (b.disabled = false));
+  gateMode = 'start';
+  renderGate();
+}
+
+// An invalid link (wrong id, revoked, a turned-off domain): the same plain maintenance page, whatever the reason.
+// Shown in the browser's language — its locale is loaded here, since the gate ran before any locale was fetched.
+async function showUnavailable() {
+  await loadLang(lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = RTL.includes(lang.split('-')[0]) ? 'rtl' : 'ltr';
+  document.title = t('unavailable.title');
+  document.body.className = 'maintenance';
+  document.body.removeAttribute('data-theme');
+  document.body.innerHTML =
+    `<main class="maintenance__box"><h1 class="maintenance__title">${esc(t('unavailable.title'))}</h1>`
+    + `<p class="maintenance__text">${esc(t('unavailable.body'))}</p></main>`;
 }
 
 function showGateCode() {
@@ -1607,7 +1850,189 @@ function showGateCode() {
   $('#gate-code').code.focus();
 }
 
+/* ---- Production gate: an invisible Turnstile runs in the background; if it will not pass the visitor silently,
+   OUR server digits image is shown (never Cloudflare's own challenge). The backend verifies both. ---- */
+let tsWidget = null; // the rendered invisible Turnstile widget
+let lastChallenge = ''; // the current image SVG, kept for a redraw on resize
+const GATE_TIMEOUT = 8000; // max wait on the invisible check before we show our image instead (the owner 2026-12-21)
+let gateStart = 0; // performance.now() when the background check started — to measure how long it took
+let capMs = null; // how long the invisible Turnstile took on a pass; sent once, logged by the server
+let capErr = null; // the last client-side Turnstile error code; sent once so the server can log why it failed
+// The check runs in the BACKGROUND while the guest reads the screen, so pressing «Continue» is instant (the owner
+// 2026-12-21). One outcome: a token, or «failed» → our image. The click only acts on the result (or waits for it).
+let preToken = ''; // the token from the background run, ready before the click
+let preFailed = false; // the background run would not pass this visitor → our image
+let clicked = false; // the guest pressed «Continue»
+let gateTimer = null;
+
+function onTsToken(token) {
+  if (preToken || preFailed) return; // one outcome
+  preToken = token;
+  capMs = Math.round(performance.now() - gateStart);
+  if (clicked) proceedPass(); // the guest is already waiting → open now
+}
+
+function onTsFail(code) {
+  if (code != null) capErr = String(code).slice(0, 40); // Cloudflare's client-side error code, for logging
+  if (preToken || preFailed) return;
+  preFailed = true;
+  if (clicked) showChallenge(); // already waiting → our image
+}
+
+function proceedPass() {
+  clearTimeout(gateTimer);
+  checkToken = preToken;
+  finishGate();
+}
+
+// Start the invisible check now, in the background (not on the click)
+function runTurnstile() {
+  gateStart = performance.now();
+  ensureTurnstile().then(() => window.turnstile.execute(tsWidget)).catch(() => onTsFail('script-failed'));
+}
+
+function loadTurnstile() {
+  if (window.turnstile || $('#ts-api')) return;
+  const s = document.createElement('script');
+  s.id = 'ts-api';
+  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+  s.async = true;
+  s.defer = true;
+  document.head.append(s);
+}
+
+function ensureTurnstile() {
+  if (tsWidget !== null) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    let box = $('#ts-box');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'ts-box';
+      box.hidden = true; // invisible mode: nothing is shown, it runs in the background
+      $('.gate__card').append(box);
+    }
+    const tryRender = (tries) => {
+      if (window.turnstile) {
+        tsWidget = window.turnstile.render(box, {
+          sitekey: SITEKEY,
+          callback: onTsToken,
+          'error-callback': (code) => { onTsFail(code); return true; }, // suspicious → our image, no Cloudflare retry
+          'timeout-callback': () => onTsFail('client-timeout'),
+        });
+        resolve();
+      } else if (tries < 50) {
+        setTimeout(() => tryRender(tries + 1), 100);
+      } else {
+        reject();
+      }
+    };
+    tryRender(0);
+  });
+}
+
+// Our server digits image, drawn onto the same canvas the preview uses (its background is transparent)
+function drawChallenge() {
+  const canvas = $('#gate-canvas');
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  if (!w || !lastChallenge) return;
+  const dpr = devicePixelRatio || 1;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+  const img = new Image();
+  img.onload = () => {
+    const scale = Math.min(w / img.width, h / img.height);
+    ctx.drawImage(img, (w - img.width * scale) / 2, (h - img.height * scale) / 2, img.width * scale, img.height * scale);
+  };
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(lastChallenge)}`;
+}
+
+// Ask the backend for a fresh digits image and show the code step
+async function showChallenge() {
+  clearTimeout(gateTimer);
+  gateMode = 'code';
+  renderGate();
+  try {
+    const res = await fetch('/booking/challenge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    const data = await res.json();
+    capProof = null;
+    lastChallenge = data.image || '';
+    challengeMeta = { token: data.token, exp: data.exp };
+    drawChallenge();
+  } catch {
+    challengeMeta = null;
+  }
+  $('#gate-code').code.value = '';
+  $('#gate-code').code.focus();
+}
+
+// A token or a solved image is set: load the booking, or fall back to a fresh image on a miss
+async function finishGate() {
+  gateMode = 'checking'; // show the spinner button while the booking loads, so it never looks frozen (the owner 2026-12-21)
+  renderGate();
+  $$('#gate button').forEach((b) => (b.disabled = true));
+  try {
+    await enterBooking();
+  } catch (e) {
+    $$('#gate button').forEach((b) => (b.disabled = false));
+    checkToken = '';
+    capProof = null;
+    if (e && e.unavailable) return showUnavailable();
+    await showChallenge(); // rejected → new numbers to try
+    showGateError('gate.wrong');
+  }
+}
+
+async function startGateLive() {
+  if (!SITEKEY) return passGate(); // the operator has the captcha off → no gate
+  // Try to walk straight in first, showing NOTHING: a pass ticket from this visit, or a server-side clearance for THIS
+  // ip+link (the guest already solved this exact link). The gate stays hidden while we ask, so the guest never sees a
+  // loading spinner before the press (the owner 2026-12-21). Only if the check is refused do we reveal the gate.
+  loadTurnstile(); // fetch the Turnstile script quietly now; the check itself runs only once the gate is shown
+  try {
+    return await enterBooking();
+  } catch (e) {
+    if (e && e.unavailable) return showUnavailable();
+    if (e && !e.gate) { gatePass = null; try { sessionStorage.removeItem(PASS_KEY); } catch { /* ignore */ } }
+    // e.gate (captcha needed) or a transient error → show the Continue button below
+  }
+  $('#gate').hidden = false;
+  gateMode = 'start';
+  renderGate();
+  runTurnstile(); // the invisible check runs in the background now the gate is up, so the press stays instant
+  $('#gate-continue').addEventListener('click', () => {
+    if (clicked) return;
+    clicked = true;
+    if (preToken) return proceedPass(); // the background check already passed → open at once
+    if (preFailed) return showChallenge(); // already flagged → our image
+    gateMode = 'checking'; // still running: wait for it, but no longer than GATE_TIMEOUT → our image
+    renderGate();
+    gateTimer = setTimeout(() => { // slow/stuck check → our image; a late token afterwards is ignored
+      if (!preToken) { preFailed = true; capErr = capErr || 'gate-timeout'; showChallenge(); }
+    }, GATE_TIMEOUT);
+  });
+  const codeForm = $('#gate-code');
+  $('#gate-refresh').addEventListener('click', () => showChallenge());
+  codeForm.code.addEventListener('input', () => {
+    codeForm.code.value = codeForm.code.value.replace(/\D/g, '').slice(0, 5);
+    if (gateErrorKey) showGateError(null);
+  });
+  codeForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const value = codeForm.code.value;
+    if (!value) return showGateError('gate.empty'), codeForm.code.focus();
+    if (!challengeMeta) return showGateError('gate.wrong');
+    capProof = { answer: value, token: challengeMeta.token, exp: challengeMeta.exp };
+    finishGate();
+  });
+  addEventListener('resize', () => gateMode === 'code' && !$('#gate').hidden && drawChallenge());
+}
+
 function startGate() {
+  if (LIVE) return startGateLive();
   const preview = previewCheck.startsWith('captcha');
   if (previewCheck === 'off' || (!preview && sessionStorage.getItem(GATE_KEY))) return passGate();
   $('#gate').hidden = false;
@@ -1711,6 +2136,9 @@ function bindLegal() {
   $('#legal-decline').addEventListener('click', declineTerms);
 }
 
+// Scramble this page's element ids first (the owner 2026-12-21): a scraper cannot hardcode #price / #booking-id — the
+// ids differ every load. $/$$ keep resolving the names the code uses; the look is unchanged. See design-system/ui.js.
+scrambleIds();
 // Start once the guest's language file is in: the bar and the visitor check, no booking yet
 loadLang(lang).then(() => {
   setLang(lang);

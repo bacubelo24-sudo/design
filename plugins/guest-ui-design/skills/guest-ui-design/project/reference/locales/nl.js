@@ -195,6 +195,8 @@ MESSAGES['nl'] = {
   'error.phoneLength': "Controleer het nummer: het moet {min} tot {max} cijfers hebben.",
   'gate.title': "Bevestig uw bezoek",
   'gate.text': "Een korte controle voordat we uw boeking openen.",
+  'unavailable.title': "Pagina niet beschikbaar",
+  'unavailable.body': "We voeren momenteel gepland onderhoud uit aan onze systemen. Ons team werkt eraan om de dienst zo snel mogelijk volledig te herstellen. Probeer het over enkele minuten opnieuw. Onze excuses voor het ongemak.",
   'gate.continue': "Doorgaan",
   'gate.checking': "Controleren…",
   'gate.codeText': "Automatisch controleren lukte niet. Typ de cijfers uit de afbeelding.",

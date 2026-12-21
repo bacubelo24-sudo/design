@@ -194,6 +194,8 @@ MESSAGES['lv'] = {
   "error.phoneLength": "Pārbaudiet numuru: tam jābūt no {min} līdz {max} cipariem.",
   "gate.title": "Apstipriniet apmeklējumu",
   "gate.text": "Ātra pārbaude, pirms atveram rezervāciju.",
+  'unavailable.title': "Lapa nav pieejama",
+  'unavailable.body': "Pašlaik veicam plānotu sistēmu apkopi. Mūsu komanda strādā, lai pēc iespējas ātrāk pilnībā atjaunotu pakalpojumu. Lūdzu, mēģiniet vēlreiz pēc dažām minūtēm. Atvainojamies par sagādātajām neērtībām.",
   "gate.continue": "Turpināt",
   "gate.checking": "Pārbauda…",
   "gate.codeText": "Automātiskā pārbaude neizdevās. Ievadiet attēlā redzamos ciparus.",

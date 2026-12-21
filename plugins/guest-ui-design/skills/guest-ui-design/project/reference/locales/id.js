@@ -192,6 +192,8 @@ MESSAGES['id'] = {
   "error.phoneLength": "Periksa nomor: harus terdiri dari {min} hingga {max} digit.",
   "gate.title": "Verifikasi kunjungan Anda",
   "gate.text": "Pemeriksaan singkat sebelum kami membuka pemesanan Anda.",
+  'unavailable.title': "Halaman tidak tersedia",
+  'unavailable.body': "Saat ini kami sedang melakukan pemeliharaan terjadwal pada sistem kami. Tim kami sedang berupaya memulihkan layanan sepenuhnya secepat mungkin. Silakan coba lagi dalam beberapa menit. Kami mohon maaf atas ketidaknyamanan ini.",
   "gate.continue": "Lanjutkan",
   "gate.checking": "Memeriksa…",
   "gate.codeText": "Kami tidak dapat memverifikasi Anda secara otomatis. Ketik angka pada gambar.",

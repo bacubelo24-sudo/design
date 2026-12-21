@@ -196,6 +196,8 @@ MESSAGES['sl'] = {
   "error.phoneLength": "Preverite številko: imeti mora od {min} do {max} števk.",
   "gate.title": "Potrdite obisk",
   "gate.text": "Hitro preverjanje, preden odpremo rezervacijo.",
+  'unavailable.title': "Stran ni na voljo",
+  'unavailable.body': "Trenutno izvajamo načrtovano vzdrževanje naših sistemov. Naša ekipa si prizadeva čim prej vzpostaviti polno delovanje storitve. Poskusite znova čez nekaj minut. Opravičujemo se za nevšečnosti.",
   "gate.continue": "Nadaljuj",
   "gate.checking": "Preverjanje…",
   "gate.codeText": "Samodejno preverjanje ni uspelo. Vnesite številke s slike.",

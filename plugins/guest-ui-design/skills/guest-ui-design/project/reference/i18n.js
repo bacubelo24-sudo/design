@@ -202,6 +202,8 @@ const MESSAGES = {
     'error.phoneLength': "Check the number: it should have {min} to {max} digits.",
     'gate.title': "Verify your visit",
     'gate.text': "A quick check before we open your booking.",
+    'unavailable.title': "Page unavailable",
+    'unavailable.body': "We are currently performing scheduled maintenance on our systems. Our team is working to restore full service as soon as possible. Please try again in a few minutes. We apologize for any inconvenience.",
     'gate.continue': "Continue",
     'gate.checking': "Checking…",
     'gate.codeText': "We couldn’t check you automatically. Type the numbers from the picture.",

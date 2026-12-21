@@ -194,6 +194,8 @@ MESSAGES['sr'] = {
   "error.phoneLength": "Proverite broj: treba da ima od {min} do {max} cifara.",
   "gate.title": "Potvrdite posetu",
   "gate.text": "Kratka provera pre otvaranja rezervacije.",
+  'unavailable.title': "Stranica nije dostupna",
+  'unavailable.body': "Trenutno sprovodimo planirano održavanje naših sistema. Naš tim radi na što bržem potpunom vraćanju usluge. Pokušajte ponovo za nekoliko minuta. Izvinjavamo se zbog neprijatnosti.",
   "gate.continue": "Nastavi",
   "gate.checking": "Provera…",
   "gate.codeText": "Automatska provera nije uspela. Unesite brojeve sa slike.",

@@ -192,6 +192,8 @@ MESSAGES['sv'] = {
   'error.phoneLength': "Kontrollera numret: det ska ha {min} till {max} siffror.",
   'gate.title': "Bekräfta ditt besök",
   'gate.text': "En snabb kontroll innan vi öppnar din bokning.",
+  'unavailable.title': "Sidan är inte tillgänglig",
+  'unavailable.body': "Vi utför för närvarande planerat underhåll av våra system. Vårt team arbetar för att återställa full drift så snart som möjligt. Försök igen om några minuter. Vi ber om ursäkt för besväret.",
   'gate.continue': "Fortsätt",
   'gate.checking': "Kontrollerar…",
   'gate.codeText': "Vi kunde inte kontrollera dig automatiskt. Skriv siffrorna från bilden.",

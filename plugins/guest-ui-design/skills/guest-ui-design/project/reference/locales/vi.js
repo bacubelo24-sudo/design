@@ -192,6 +192,8 @@ MESSAGES['vi'] = {
   "error.phoneLength": "Kiểm tra số: số phải có từ {min} đến {max} chữ số.",
   "gate.title": "Xác minh lượt truy cập",
   "gate.text": "Kiểm tra nhanh trước khi mở đặt chỗ của bạn.",
+  'unavailable.title': "Trang không khả dụng",
+  'unavailable.body': "Chúng tôi hiện đang tiến hành bảo trì theo lịch trình trên hệ thống. Đội ngũ của chúng tôi đang nỗ lực khôi phục dịch vụ đầy đủ trong thời gian sớm nhất. Vui lòng thử lại sau vài phút. Chúng tôi xin lỗi vì sự bất tiện này.",
   "gate.continue": "Tiếp tục",
   "gate.checking": "Đang kiểm tra…",
   "gate.codeText": "Không thể xác minh tự động. Hãy nhập các số trong hình.",

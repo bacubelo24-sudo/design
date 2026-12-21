@@ -190,6 +190,8 @@ MESSAGES['zh'] = {
   'error.phoneLength': "请检查号码：应为 {min} 到 {max} 位数字。",
   'gate.title': "验证访问",
   'gate.text': "打开您的预订前的快速检查。",
+  'unavailable.title': "页面不可用",
+  'unavailable.body': "我们目前正在对系统进行例行维护。我们的团队正在努力尽快恢复全部服务。请在几分钟后重试。给您带来不便，敬请谅解。",
   'gate.continue': "继续",
   'gate.checking': "正在检查…",
   'gate.codeText': "无法自动验证您的身份。请输入图片中的数字。",

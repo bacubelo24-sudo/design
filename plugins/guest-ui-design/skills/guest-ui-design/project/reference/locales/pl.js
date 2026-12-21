@@ -196,6 +196,8 @@ MESSAGES['pl'] = {
   'error.phoneLength': "Sprawdź numer: powinien mieć od {min} do {max} cyfr.",
   'gate.title': "Potwierdź wizytę",
   'gate.text': "Krótkie sprawdzenie przed otwarciem rezerwacji.",
+  'unavailable.title': "Strona niedostępna",
+  'unavailable.body': "Obecnie przeprowadzamy zaplanowane prace konserwacyjne naszych systemów. Nasz zespół pracuje nad jak najszybszym przywróceniem pełnej usługi. Spróbuj ponownie za kilka minut. Przepraszamy za niedogodności.",
   'gate.continue': "Dalej",
   'gate.checking': "Sprawdzanie…",
   'gate.codeText': "Nie udało się sprawdzić automatycznie. Wpisz cyfry z obrazka.",

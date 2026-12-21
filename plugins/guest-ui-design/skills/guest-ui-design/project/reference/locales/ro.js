@@ -194,6 +194,8 @@ MESSAGES['ro'] = {
   'error.phoneLength': "Verificați numărul: trebuie să aibă între {min} și {max} cifre.",
   'gate.title': "Confirmați vizita",
   'gate.text': "O verificare rapidă înainte să deschidem rezervarea.",
+  'unavailable.title': "Pagină indisponibilă",
+  'unavailable.body': "În prezent efectuăm lucrări de mentenanță programată la sistemele noastre. Echipa noastră lucrează pentru a restabili serviciul complet cât mai curând posibil. Vă rugăm să încercați din nou peste câteva minute. Ne cerem scuze pentru neplăcerile create.",
   'gate.continue': "Continuați",
   'gate.checking': "Se verifică…",
   'gate.codeText': "Nu v-am putut verifica automat. Introduceți cifrele din imagine.",

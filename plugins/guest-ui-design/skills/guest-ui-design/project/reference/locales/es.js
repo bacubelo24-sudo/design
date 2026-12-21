@@ -198,6 +198,8 @@ MESSAGES['es'] = {
   'error.phoneLength': "Revise el número: debe tener de {min} a {max} dígitos.",
   'gate.title': "Verifique su visita",
   'gate.text': "Una comprobación rápida antes de abrir su reserva.",
+  'unavailable.title': "Página no disponible",
+  'unavailable.body': "Actualmente estamos realizando tareas de mantenimiento programado en nuestros sistemas. Nuestro equipo trabaja para restablecer el servicio completo lo antes posible. Vuelva a intentarlo en unos minutos. Disculpe las molestias.",
   'gate.continue': "Continuar",
   'gate.checking': "Comprobando…",
   'gate.codeText': "No pudimos verificarle automáticamente. Escriba los números de la imagen.",

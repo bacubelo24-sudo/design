@@ -190,6 +190,8 @@ MESSAGES['ko'] = {
   'error.phoneLength': "번호를 확인해 주세요. {min}~{max}자리여야 합니다.",
   'gate.title': "방문 확인",
   'gate.text': "예약을 열기 전에 간단히 확인합니다.",
+  'unavailable.title': "페이지를 사용할 수 없습니다",
+  'unavailable.body': "현재 시스템 정기 점검을 진행하고 있습니다. 저희 팀이 최대한 빨리 서비스를 완전히 복구하기 위해 노력하고 있습니다. 몇 분 후에 다시 시도해 주세요. 불편을 드려 죄송합니다.",
   'gate.continue': "계속",
   'gate.checking': "확인 중…",
   'gate.codeText': "자동으로 확인하지 못했습니다. 그림 속 숫자를 입력하세요.",

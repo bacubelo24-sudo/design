@@ -196,6 +196,8 @@ MESSAGES['lt'] = {
   "error.phoneLength": "Patikrinkite numerį: jame turi būti nuo {min} iki {max} skaitmenų.",
   "gate.title": "Patvirtinkite apsilankymą",
   "gate.text": "Greitas patikrinimas prieš atidarant rezervaciją.",
+  'unavailable.title': "Puslapis nepasiekiamas",
+  'unavailable.body': "Šiuo metu atliekame suplanuotus sistemų priežiūros darbus. Mūsų komanda stengiasi kuo greičiau visiškai atkurti paslaugą. Pabandykite dar kartą po kelių minučių. Atsiprašome už nepatogumus.",
   "gate.continue": "Tęsti",
   "gate.checking": "Tikrinama…",
   "gate.codeText": "Automatiškai patikrinti nepavyko. Įveskite skaičius iš paveikslėlio.",

@@ -192,6 +192,8 @@ MESSAGES['da'] = {
   'error.phoneLength': "Tjek nummeret: det skal have {min} til {max} cifre.",
   'gate.title': "Bekræft dit besøg",
   'gate.text': "Et hurtigt tjek, før vi åbner din booking.",
+  'unavailable.title': "Siden er ikke tilgængelig",
+  'unavailable.body': "Vi udfører i øjeblikket planlagt vedligeholdelse af vores systemer. Vores team arbejder på at genoprette fuld drift hurtigst muligt. Prøv igen om et par minutter. Vi beklager ulejligheden.",
   'gate.continue': "Fortsæt",
   'gate.checking': "Tjekker…",
   'gate.codeText': "Vi kunne ikke tjekke dig automatisk. Skriv tallene fra billedet.",

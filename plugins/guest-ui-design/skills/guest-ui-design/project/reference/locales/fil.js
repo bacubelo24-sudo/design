@@ -192,6 +192,8 @@ MESSAGES['fil'] = {
   "error.phoneLength": "Suriin ang numero: dapat may {min} hanggang {max} digit ito.",
   "gate.title": "I-verify ang pagbisita",
   "gate.text": "Mabilis na pagsusuri bago namin buksan ang booking mo.",
+  'unavailable.title': "Hindi available ang pahina",
+  'unavailable.body': "Kasalukuyan kaming nagsasagawa ng nakatakdang maintenance sa aming mga sistema. Ginagawa ng aming koponan na maibalik nang buo ang serbisyo sa lalong madaling panahon. Pakisubukang muli pagkalipas ng ilang minuto. Humihingi kami ng paumanhin sa abala.",
   "gate.continue": "Magpatuloy",
   "gate.checking": "Sinusuri…",
   "gate.codeText": "Hindi ka namin ma-verify nang awtomatiko. I-type ang mga numero sa larawan.",

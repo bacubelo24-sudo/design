@@ -192,6 +192,8 @@ MESSAGES['no'] = {
   "error.phoneLength": "Sjekk nummeret: det skal ha {min} til {max} sifre.",
   "gate.title": "Bekreft besøket",
   "gate.text": "En rask sjekk før vi åpner bestillingen.",
+  'unavailable.title': "Siden er utilgjengelig",
+  'unavailable.body': "Vi utfører for øyeblikket planlagt vedlikehold på systemene våre. Teamet vårt jobber med å gjenopprette full tjeneste så raskt som mulig. Prøv igjen om noen minutter. Vi beklager ulempene.",
   "gate.continue": "Fortsett",
   "gate.checking": "Sjekker…",
   "gate.codeText": "Vi fikk ikke sjekket deg automatisk. Skriv tallene fra bildet.",

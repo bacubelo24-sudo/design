@@ -195,6 +195,8 @@ MESSAGES['de'] = {
   'error.phoneLength': "Prüfen Sie die Nummer: Sie sollte {min} bis {max} Ziffern haben.",
   'gate.title': "Besuch bestätigen",
   'gate.text': "Eine kurze Prüfung, bevor wir Ihre Buchung öffnen.",
+  'unavailable.title': "Seite nicht verfügbar",
+  'unavailable.body': "Wir führen derzeit planmäßige Wartungsarbeiten an unseren Systemen durch. Unser Team arbeitet daran, den vollen Service so schnell wie möglich wiederherzustellen. Bitte versuchen Sie es in einigen Minuten erneut. Wir entschuldigen uns für etwaige Unannehmlichkeiten.",
   'gate.continue': "Weiter",
   'gate.checking': "Wird geprüft…",
   'gate.codeText': "Die automatische Prüfung hat nicht geklappt. Geben Sie die Zahlen aus dem Bild ein.",

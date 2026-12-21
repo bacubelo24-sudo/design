@@ -647,8 +647,9 @@ select.input {
 .msg--agent { align-self: flex-start; background: var(--c-card); border-bottom-left-radius: var(--r-sm); }
 .msg--me { align-self: flex-end; background: var(--c-accent); color: var(--c-on-accent); border-bottom-right-radius: var(--r-sm); }
 .msg--typing { color: var(--c-ink-2); }
+.msg__img { display: block; max-width: 100%; max-height: 220px; border-radius: var(--r-sm); object-fit: cover; }
 
-.composer { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-3); border-top: 1px solid var(--c-card-line); background: var(--c-card); }
+.composer { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-3); border-top: 1px solid var(--c-card-line); background: var(--c-info); }
 .composer__input {
   flex: 1;
   min-width: 0;
@@ -754,7 +755,7 @@ select.input {
 /* A spinner over the frame while the provider page loads, so the guest never sees a blank/not-found frame */
 .pay__loading { position: absolute; inset: 0; display: grid; place-items: center; background: var(--c-card); }
 .pay__loading[hidden] { display: none; }
-.pay__spinner { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--c-card-line); border-top-color: var(--c-ink); animation: spin 700ms linear infinite; }
+.pay__spinner { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--c-card-line); border-top-color: var(--c-accent); animation: spin 700ms linear infinite; }
 
 /* Label / value list: guest details, cancel summary, what changed */
 .summary { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s-2) var(--s-6); margin: 0; }

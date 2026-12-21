@@ -957,7 +957,12 @@ function bindForm() {
 const chat = [];
 function renderChat() {
   $('#chat').innerHTML = chat
-    .map((m) => `<div class="msg msg--${m.from}${m.typing ? ' msg--typing' : ''}">${m.key ? t(m.key) : esc(m.text)}</div>`)
+    .map((m) => {
+      // an attached image shows as a real picture, not «File: name» (the owner 2026-12-21)
+      const body = m.img ? `<img class="msg__img" src="${m.img}" alt="${esc(m.name || '')}">`
+        : (m.key ? t(m.key) : esc(m.text));
+      return `<div class="msg msg--${m.from}${m.typing ? ' msg--typing' : ''}">${body}</div>`;
+    })
     .join('');
   $('#chat').scrollTop = $('#chat').scrollHeight;
 }
@@ -995,6 +1000,14 @@ function send(text) {
   renderChat();
 }
 
+// An attached image is shown inline as a real picture (a local preview — there is no upload backend yet, so a text
+// note of the filename is what persists/reaches the operator). The owner 2026-12-21.
+function sendImage(file) {
+  chat.push({ from: 'me', img: URL.createObjectURL(file), name: file.name });
+  persistMsg({ from: 'me', text: t('support.file', { name: file.name }) });
+  renderChat();
+}
+
 function bindChat() {
   const composer = $('#composer');
   composer.addEventListener('submit', (e) => {
@@ -1007,7 +1020,7 @@ function bindChat() {
   $('#attach').addEventListener('click', () => $('#attach-file').click());
   $('#attach-file').addEventListener('change', (e) => {
     const file = e.target.files[0];
-    if (file) send(t('support.file', { name: file.name }));
+    if (file) (file.type.startsWith('image/') ? sendImage(file) : send(t('support.file', { name: file.name })));
     e.target.value = '';
   });
   $('#support').addEventListener('toggle', (e) => {

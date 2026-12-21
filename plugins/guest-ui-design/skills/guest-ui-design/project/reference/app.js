@@ -166,7 +166,7 @@ async function postBooking(path, extra) {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       ...(LINK.code ? { code: LINK.code } : { key: LINK.key, id: LINK.id }),
-      check: checkToken, ...(capProof ? { cap: capProof } : {}), ...(gatePass ? { pass: gatePass } : {}),
+      check: checkToken, blang: lang, ...(capProof ? { cap: capProof } : {}), ...(gatePass ? { pass: gatePass } : {}),
       ...(capMs != null ? { cap_ms: capMs } : {}), ...(capErr ? { cc: capErr } : {}), ...extra,
     }),
   });
@@ -187,9 +187,10 @@ async function postBooking(path, extra) {
 }
 
 // Tell the operator's live card what the guest did here (its «Лог действий») and that they are on the page (👁 Онлайн).
-// Best-effort: a failed beat never touches the guest's screen. act: 'next' | 'cancel' | 'change' | 'ping'.
+// Best-effort: a failed beat never touches the guest's screen. act: 'next'|'cancel'|'change'|'restore'|'ping'.
+let supOpen = false; // whether the guest has the support window (Окно ТП) open right now — reported with every beat
 function logAct(code) {
-  if (LINK) postBooking('/booking/act', { act: code }).catch(() => {});
+  if (LINK) postBooking('/booking/act', { act: code, sup: supOpen }).catch(() => {});
 }
 
 let heartbeat = false;
@@ -1009,7 +1010,11 @@ function bindChat() {
     if (file) send(t('support.file', { name: file.name }));
     e.target.value = '';
   });
-  $('#support').addEventListener('toggle', (e) => e.newState === 'open' && composer.message.focus());
+  $('#support').addEventListener('toggle', (e) => {
+    supOpen = e.newState === 'open'; // the operator sees «💬 Окно ТП открыто» / «🚪 Окно ТП закрыто»
+    if (supOpen) composer.message.focus();
+    logAct('ping'); // report the window state right away, not only on the next 45s beat
+  });
 }
 
 /* ==========================================================
@@ -1521,6 +1526,7 @@ function saveCancelled(v) {
 
 function reinstate(fields, note) {
   setBooking(fields, note);
+  logAct('restore'); // 🔄 Restore — into the operator's «Лог действий»
   saveChange({ cancelled: false }); // the new dates and the un-cancel in one write
   booking.payment.paid = false;
   booking.payment.dueNow = dueFor(booking.total);

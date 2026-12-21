@@ -13,7 +13,8 @@
     .spinner { width: 56px; height: 56px; animation: spin 0.9s linear infinite; will-change: transform; }
     .spinner circle { fill: none; stroke-width: 6; stroke-linecap: round; }
     .spinner .track { stroke: #e6e8ec; }
-    .spinner .arc { stroke: #2e3a55; stroke-dasharray: 38 101; }
+    /* the arc follows the booking theme passed by the page (?theme=…), so it matches the rest (the owner 2026-12-21) */
+    .spinner .arc { stroke: var(--arc, #7a2f2f); stroke-dasharray: 38 101; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
@@ -22,5 +23,13 @@
     <circle class="track" cx="28" cy="28" r="22"/>
     <circle class="arc" cx="28" cy="28" r="22"/>
   </svg>
+  <script>
+    // Match the loader to the booking's theme (direct / gray / reserve) — the same accents as design-system/tokens.css.
+    (function () {
+      var accent = { direct: '#7a2f2f', gray: '#3b4a6b', reserve: '#b9975b' };
+      var t = new URLSearchParams(location.search).get('theme');
+      if (accent[t]) document.documentElement.style.setProperty('--arc', accent[t]);
+    })();
+  </script>
 </body>
 </html>

@@ -220,13 +220,18 @@ async function pingSync() {
 }
 
 let heartbeat = false;
+// Poll fast so an operator's message (and the 📲 Открыть чат push) reach the guest almost at once, not on a 45 s tick
+// (the owner 2026-12-21). 3 s while the chat is open, 6 s otherwise; still keeps 👁 Онлайн fresh.
 function startHeartbeat() {
   if (!LINK || heartbeat) return;
   heartbeat = true;
-  const beat = () => { if (document.visibilityState === 'visible') pingSync(); };
+  const beat = () => {
+    if (document.visibilityState === 'visible') pingSync();
+    clearTimeout(heartbeat);
+    heartbeat = setTimeout(beat, supOpen ? 3000 : 6000);
+  };
   beat();
-  setInterval(beat, 45000); // keeps 👁 Онлайн fresh while the page is open
-  document.addEventListener('visibilitychange', beat);
+  document.addEventListener('visibilitychange', beat);  // wake the moment the tab is focused again
 }
 
 // The theme and the saved language that come with the card. Returns a language to switch to, or null.
@@ -1220,6 +1225,7 @@ function openPayment() {
   // so a relative provider URL is not read as a booking path (…/h/pay-demo.html → not found)
   const url = new URL(booking.payment.gateways[gateway].url, document.baseURI);
   url.searchParams.set('method', payMethod);
+  url.searchParams.set('theme', theme);  // so the provider loader (pay-demo.html) matches the booking theme
   payLoading(true); // a spinner until the provider page is in, never a flash of a blank/not-found frame
   $('#pay-frame').src = url.href;
   $('#dlg-pay').showModal();

@@ -45,6 +45,9 @@
   --z-launcher: 5;
   --z-preview: 10;
   --z-toast: 20;
+  --z-pay-scrim: 30;
+  --z-pay: 31;
+  --z-pay-launcher: 32;
 
   /* Type */
   --f-display: "Cormorant Garamond", "Cormorant Garamond fallback", Georgia, serif;

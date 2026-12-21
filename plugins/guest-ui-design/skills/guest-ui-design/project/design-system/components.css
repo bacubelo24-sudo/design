@@ -735,6 +735,15 @@ select.input {
 /* Fixed, as a modal dialog is by default: it is also the box its close button sits in.
    relative here placed it at the top of the document and scrolled the page there. */
 .dialog--pay { position: fixed; }
+/* Non-modal pay sheet (the owner 2026-12-21): a modal <dialog> makes the rest of the page inert, so the guest could
+   not reach the support launcher while paying. It is opened with .show() under body.paying — which supplies the dim a
+   modal's ::backdrop would, centres the sheet (a modal is auto-centred, a non-modal one is not; transform keeps it
+   centred through the fade), and lifts the launcher above it so support stays live. The support popover is in the top
+   layer and sits above the sheet on its own. */
+body.paying { overflow: hidden; }
+body.paying::before { content: ""; position: fixed; inset: 0; z-index: var(--z-pay-scrim); background: var(--c-backdrop); animation: fade-in 240ms ease-out; }
+.dialog--pay[open] { top: 50%; left: 50%; margin: 0; z-index: var(--z-pay); transform: translate(-50%, -50%); animation-name: fade-in; }
+body.paying .launcher { z-index: var(--z-pay-launcher); }
 .pay__close {
   position: absolute;
   top: var(--s-3);

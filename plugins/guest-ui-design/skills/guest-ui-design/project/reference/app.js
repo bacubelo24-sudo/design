@@ -217,6 +217,15 @@ async function pingSync() {
     });
     if (fresh) pingSync(); // report delivery (and reading, if open) at once, don't wait for the next beat
   }
+  if (Array.isArray(data.removed) && data.removed.length) {
+    // the operator deleted a message (🗑 Удалить) — drop it from the client's chat (the owner 2026-12-21)
+    const gone = new Set(data.removed);
+    let changed = false;
+    for (let i = chat.length - 1; i >= 0; i -= 1) {
+      if (chat[i].from === 'agent' && gone.has(chat[i].mid)) { chat.splice(i, 1); changed = true; }
+    }
+    if (changed) renderChat();
+  }
   if (data.open && $('#support') && !$('#support').matches(':popover-open')) $('#support').showPopover();
 }
 
@@ -1244,7 +1253,11 @@ function openPayment() {
   url.searchParams.set('theme', theme);  // so the provider loader (pay-demo.html) matches the booking theme
   payLoading(true); // a spinner until the provider page is in, never a flash of a blank/not-found frame
   $('#pay-frame').src = url.href;
-  $('#dlg-pay').showModal();
+  // Non-modal (show, not showModal): a modal dialog makes the rest of the page inert, so the guest could not reach
+  // the support launcher while paying. body.paying dims the page and lifts the sheet; support stays interactive
+  // (the owner 2026-12-21 — the client must always be able to reach the operator).
+  $('#dlg-pay').show();
+  document.body.classList.add('paying');
 }
 
 // The spinner over the payment frame while the provider page loads; a safety timer drops it if load never fires
@@ -1402,8 +1415,13 @@ async function downloadPdf() {
 function bindPayment() {
   $('#pay-close').addEventListener('click', () => $('#dlg-pay').close());
   $('#pay-frame').addEventListener('load', () => payLoading(false)); // the provider page is in — drop the spinner
+  // A non-modal dialog does not close on Escape by itself — do it here while the sheet is up
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('paying')) $('#dlg-pay').close();
+  });
   // Closed without a payment: either the guest left the provider's page, or the webhook said declined
   $('#dlg-pay').addEventListener('close', () => {
+    document.body.classList.remove('paying');
     payLoading(false);
     $('#pay-frame').src = 'about:blank';
     if (!booking.payment.paid) showPayAlert(payDeclined ? 'pay.declined' : 'pay.interrupted');

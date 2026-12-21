@@ -157,24 +157,24 @@
 /* Table picker: a popover under its button; a bottom sheet on phones */
 .picker {
   position: fixed; inset: auto; margin: 0;
-  width: min(372px, calc(100vw - var(--s-6))); max-height: min(520px, calc(100dvh - var(--s-6))); overflow-y: auto;
-  padding: var(--s-5); border: 1px solid var(--c-control-line); border-radius: var(--r-card);
+  width: min(372px, calc(100vw - var(--s-6))); max-height: min(380px, calc(100dvh - var(--s-6))); overflow-y: auto;
+  padding: var(--s-4); border: 1px solid var(--c-control-line); border-radius: var(--r-card);
   background: var(--c-card); color: var(--c-ink); box-shadow: var(--shadow-raised);
 }
-.picker:popover-open { display: grid; gap: var(--s-4); animation: dialog-in var(--dur) var(--ease); }
+.picker:popover-open { display: grid; gap: var(--s-3); animation: dialog-in var(--dur) var(--ease); }
 .picker__title { font-weight: 600; }
-.picker__body { display: grid; gap: var(--s-4); }
+.picker__body { display: grid; gap: var(--s-3); }
 .picker__group { display: grid; gap: var(--s-2); }
 .picker__label { color: var(--c-ink-2); font-size: var(--t-14); }
 .picker__chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); }
 /* Party size: just − and +, the number can be typed too */
 @media (min-width: 561px) { .picker:has(.stepper--lg) { width: auto; min-width: 240px; } }
-.stepper--lg { display: flex; justify-content: center; gap: var(--s-4); }
+.stepper--lg { display: flex; justify-content: center; gap: var(--s-3); }
 /* design-lint-allow: font-size — − and + glyphs, icon size */
-.stepper--lg .stepper__btn { width: 48px; height: 48px; font-size: 22px; }
-.stepper--lg .stepper__value { width: 3.5em; font-size: var(--t-24); }
+.stepper--lg .stepper__btn { width: 44px; height: 44px; font-size: 20px; }
+.stepper--lg .stepper__value { width: 3.5em; font-size: var(--t-20); }
 .chip {
-  min-height: 40px; padding: 0 var(--s-1);
+  min-height: 36px; padding: 0 var(--s-1);
   border: 1px solid var(--c-control-line); border-radius: var(--r-control);
   background: var(--c-card); color: var(--c-ink);
   font: 500 var(--t-14) / 1 var(--f-ui); font-variant-numeric: tabular-nums; cursor: pointer;

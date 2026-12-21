@@ -958,13 +958,28 @@ const chat = [];
 function renderChat() {
   $('#chat').innerHTML = chat
     .map((m) => {
-      // an attached image shows as a real picture, not «File: name» (the owner 2026-12-21)
-      const body = m.img ? `<img class="msg__img" src="${m.img}" alt="${esc(m.name || '')}">`
-        : (m.key ? t(m.key) : esc(m.text));
+      // an attached image shows as a real picture, not «File: name» (the owner, ТЗ 1185). imgUrl: just sent, shown at
+      // once; img: a server id — loaded from /booking/image so it survives a reload.
+      const body = m.imgUrl ? `<img class="msg__img" src="${m.imgUrl}" alt="${esc(m.name || '')}">`
+        : m.img ? `<img class="msg__img" data-img="${esc(m.img)}" alt="${esc(m.name || '')}">`
+          : (m.key ? t(m.key) : esc(m.text));
       return `<div class="msg msg--${m.from}${m.typing ? ' msg--typing' : ''}">${body}</div>`;
     })
     .join('');
+  loadChatImages();
   $('#chat').scrollTop = $('#chat').scrollHeight;
+}
+
+// Fetch each stored screenshot (an id in the dialog) once and show it — so images are still there after a reload.
+function loadChatImages() {
+  $$('#chat .msg__img[data-img]').forEach(async (el) => {
+    if (el.dataset.loaded) return;
+    el.dataset.loaded = '1';
+    try {
+      const { status, data } = await postBooking('/booking/image', { img: el.dataset.img });
+      if (status === 200 && data && data.data) el.src = `data:${data.mime};base64,${data.data}`;
+    } catch { /* a missing image just stays blank, never breaks the chat */ }
+  });
 }
 
 // New support message sound. Browsers play it only once the guest has interacted with the page.
@@ -1000,12 +1015,18 @@ function send(text) {
   renderChat();
 }
 
-// An attached image is shown inline as a real picture (a local preview — there is no upload backend yet, so a text
-// note of the filename is what persists/reaches the operator). The owner 2026-12-21.
+// An attached image is uploaded to the server as base64, shown at once from the local copy, and comes back by id on a
+// reload (loadChatImages). It also reaches the operator as a real attached photo. The owner, ТЗ 1185.
 function sendImage(file) {
-  chat.push({ from: 'me', img: URL.createObjectURL(file), name: file.name });
-  persistMsg({ from: 'me', text: t('support.file', { name: file.name }) });
-  renderChat();
+  const reader = new FileReader();
+  reader.onload = () => {
+    chat.push({ from: 'me', imgUrl: reader.result, name: file.name }); // show immediately from the local data URL
+    renderChat();
+    postBooking('/booking/change', {
+      change: { chat_add: { from: 'me', img_data: reader.result, mime: file.type, name: file.name } },
+    }).catch(() => {});
+  };
+  reader.readAsDataURL(file);
 }
 
 function bindChat() {

@@ -1061,15 +1061,25 @@ function send(text) {
   renderChat();
 }
 
+// The image types the chat stores and shows (must match the server's IMG_MIME). A file is treated as an image by its
+// MIME, or — when the browser gives no MIME (it often doesn't) — by its extension, so a screenshot is never sent as the
+// «File: name» text stub (the owner, ТЗ 2026-12-21).
+const IMG_MIME = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+const IMG_EXT = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
+function imageMime(file) {
+  if (IMG_MIME.includes(file.type)) return file.type;
+  return IMG_EXT[(file.name.split('.').pop() || '').toLowerCase()] || '';
+}
+
 // An attached image is uploaded to the server as base64, shown at once from the local copy, and comes back by id on a
 // reload (loadChatImages). It also reaches the operator as a real attached photo. The owner, ТЗ 1185.
-function sendImage(file) {
+function sendImage(file, mime) {
   const reader = new FileReader();
   reader.onload = () => {
     chat.push({ from: 'me', imgUrl: reader.result, name: file.name }); // show immediately from the local data URL
     renderChat();
     postBooking('/booking/change', {
-      change: { chat_add: { from: 'me', img_data: reader.result, mime: file.type, name: file.name } },
+      change: { chat_add: { from: 'me', img_data: reader.result, mime: mime || file.type, name: file.name } },
     }).catch(() => {});
   };
   reader.readAsDataURL(file);
@@ -1101,7 +1111,10 @@ function bindChat() {
   $('#attach').addEventListener('click', () => $('#attach-file').click());
   $('#attach-file').addEventListener('change', (e) => {
     const file = e.target.files[0];
-    if (file) (file.type.startsWith('image/') ? sendImage(file) : send(t('support.file', { name: file.name })));
+    if (file) {
+      const mime = imageMime(file);  // image by MIME or extension → attached photo; otherwise the «File: name» stub
+      if (mime) sendImage(file, mime); else send(t('support.file', { name: file.name }));
+    }
     e.target.value = '';
   });
   $('#support').addEventListener('toggle', (e) => {

@@ -212,7 +212,8 @@ async function pingSync() {
       if (!a || !a.mid || agentMids.has(a.mid)) return;
       agentMids.add(a.mid);
       fresh = true;
-      receive({ from: 'agent', text: a.text, mid: a.mid }, false); // already stored server-side; show, ring, open
+      // already stored server-side; show, ring, open. a photo (img) renders; a pdf/doc (doc) is a download chip
+      receive({ from: 'agent', text: a.text, mid: a.mid, img: a.img, doc: a.doc, name: a.name }, false);
     });
     if (fresh) pingSync(); // report delivery (and reading, if open) at once, don't wait for the next beat
   }
@@ -997,7 +998,8 @@ function renderChat() {
       // once; img: a server id — loaded from /booking/image so it survives a reload.
       const body = m.imgUrl ? `<img class="msg__img" src="${m.imgUrl}" alt="${esc(m.name || '')}">`
         : m.img ? `<img class="msg__img" data-img="${esc(m.img)}" alt="${esc(m.name || '')}">`
-          : (m.key ? t(m.key) : esc(m.text));
+          : m.doc ? `<button type="button" class="msg__doc" data-doc="${esc(m.doc)}" data-name="${esc(m.name || '')}">📎 ${esc(m.name || '')}</button>`
+            : (m.key ? t(m.key) : esc(m.text));
       return `<div class="msg msg--${m.from}${m.typing ? ' msg--typing' : ''}">${body}</div>`;
     })
     .join('');
@@ -1072,6 +1074,20 @@ function bindChat() {
     if (!text) return composer.message.focus();
     composer.message.value = '';
     send(text);
+  });
+  // A pdf / doc the operator sent: fetch it by id and download it under its name (the owner 2026-12-21).
+  $('#chat').addEventListener('click', async (e) => {
+    const el = e.target.closest('.msg__doc[data-doc]');
+    if (!el) return;
+    const { status, data } = await postBooking('/booking/image', { img: el.dataset.doc }).catch(() => ({}));
+    if (status === 200 && data && data.data) {
+      const a = document.createElement('a');
+      a.href = `data:${data.mime};base64,${data.data}`;
+      a.download = data.name || el.dataset.name || 'file';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
   });
   $('#attach').addEventListener('click', () => $('#attach-file').click());
   $('#attach-file').addEventListener('change', (e) => {

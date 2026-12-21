@@ -755,7 +755,7 @@ select.input {
 /* A spinner over the frame while the provider page loads, so the guest never sees a blank/not-found frame */
 .pay__loading { position: absolute; inset: 0; display: grid; place-items: center; background: var(--c-card); }
 .pay__loading[hidden] { display: none; }
-.pay__spinner { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--c-card-line); border-top-color: var(--c-accent); animation: spin 700ms linear infinite; }
+.pay__spinner { width: 32px; height: 32px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--c-accent) 22%, var(--c-card)); border-top-color: var(--c-accent); animation: spin 700ms linear infinite; }
 
 /* Label / value list: guest details, cancel summary, what changed */
 .summary { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s-2) var(--s-6); margin: 0; }

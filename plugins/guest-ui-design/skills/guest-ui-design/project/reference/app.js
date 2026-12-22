@@ -1,16 +1,17 @@
 /* ==========================================================
    Reference pages: booking confirmation for a stay (index.html)
    and for a restaurant table (table.html, <body data-kind="table">).
-   Preview params: ?theme=gray|direct|reserve  ?data=full|limited
-   ?lang=en|…  ?check=pass|code|captcha|captcha-error|off  ?clean (hides the preview panel)
+   Preview params: ?theme=gray|direct|reserve|platinum  ?data=full|limited|nothing
+   ?lang=en|…  ?check=pass|code|captcha|captcha-error|off  ?clean (the logo does not lead to the hub)
+   The workspace hub (index.html at the root) sets them; ?state= and ?price=high work by hand only
    ========================================================== */
 const KIND = document.body.dataset.kind === 'table' ? 'table' : 'stay';
 // What the price is counted in: nights for a stay, guests for a table
 const UNIT = KIND === 'table' ? 'guests' : 'nights';
 const params = new URLSearchParams(location.search);
 const pick = (key, allowed, fallback) => (allowed.includes(params.get(key)) ? params.get(key) : fallback);
-let theme = pick('theme', ['gray', 'direct', 'reserve'], 'gray');
-const dataset = pick('data', ['full', 'limited'], 'full');
+let theme = pick('theme', ['gray', 'direct', 'reserve', 'platinum'], 'gray');
+const dataset = pick('data', ['full', 'limited', 'nothing'], 'full');
 const previewState = pick('state', ['awaiting', 'cancelled'], 'awaiting');
 const previewPrice = pick('price', ['paid', 'free', 'high'], 'paid');
 // Table only: which of time and guests the booking came without
@@ -61,8 +62,13 @@ const PREVIEW_ROWS = {
 
 function previewRow() {
   const row = { ...PREVIEW_ROWS[KIND] };
-  // Only the name came through the import
-  if (dataset === 'limited') Object.assign(row, { address: '', image: '', stars: '', reviews: '', hotel_rating: '' });
+  // No photo, address or rating came through the import
+  if (dataset !== 'full') Object.assign(row, { address: '', image: '', stars: '', reviews: '', hotel_rating: '' });
+  // Only the name (a transfer: the two endpoints), the date and the guest's own details
+  if (dataset === 'nothing') {
+    Object.assign(row, { guests_count: '' });
+    if (KIND === 'table') row.checkin = row.checkin.split(' ')[0];
+  }
   // A free booking (promo code): the backend's minimum deposit is held instead
   if (previewPrice === 'free') row.price = '0';
   // Above the €1,000 a payment the International and Backup gateways take
@@ -75,8 +81,8 @@ function previewRow() {
 // Backend settings, the same for every booking of the property
 const SETTINGS = {
   currency: 'EUR',
-  // Held when the booking itself costs nothing (promo code); for a table, the deposit shown then
-  minDeposit: 50,
+  // Held when the booking itself costs nothing (promo code)
+  minDeposit: 70,
   // Restaurant: how long a table is kept, the largest party and the times it takes bookings for
   table: {
     durationMin: 120,
@@ -246,7 +252,7 @@ function startHeartbeat() {
 
 // The theme and the saved language that come with the card. Returns a language to switch to, or null.
 function applyServer(payload) {
-  if (['gray', 'direct', 'reserve'].includes(payload.theme)) {
+  if (['gray', 'direct', 'reserve', 'platinum'].includes(payload.theme)) {
     theme = payload.theme;  // keep it so render()/renderProperty() don't fall back to the URL default
     document.body.dataset.theme = theme;
     renderFavicon();
@@ -355,8 +361,11 @@ const DAY = 86400000;
 const nightsBetween = (a, b) => Math.round((toDate(b) - toDate(a)) / DAY);
 // Units the price is counted in: nights of a stay, or guests at a table
 const unitsOf = () => (KIND === 'table' ? booking.guests : nightsBetween(booking.checkIn, booking.checkOut));
-// What the price line shows: a table at 0 (promo) still shows the deposit the restaurant holds
-const shownTotal = () => (KIND === 'table' && booking.total === 0 ? booking.payment.minDeposit : booking.total);
+// What the price line shows: a free booking (promo) reads 0.00, the deposit held is in the note above it
+const shownTotal = () => booking.total;
+// A free booking still takes the minimum deposit: the panel shows that sum, since it is what gets paid
+const depositOnly = () => booking.total === 0 && has(booking.payment.minDeposit);
+const panelTotal = () => (depositOnly() ? booking.payment.minDeposit : shownTotal());
 // What is paid online for a given total; a free stay still holds the minimum deposit
 const dueFor = (total) =>
   total === 0 && has(booking.payment.minDeposit) ? booking.payment.minDeposit
@@ -521,10 +530,10 @@ function renderProperty() {
     $('#visit-duration').textContent = has(booking.durationMin) ? duration(booking.durationMin) : '';
   }
 
-  $('#total-label').textContent = t('price.total', { nights: nights > 0 ? tp(UNIT, nights) : '' });
+  $('#total-label').textContent = depositOnly() ? t('pay.depositLabel') : t('price.total', { nights: nights > 0 ? tp(UNIT, nights) : '' });
   // Table: the deposit comes off the bill
   if ($('#bill-note')) $('#bill-note').hidden = booking.total === 0;
-  $('#total').textContent = has(shownTotal()) ? money(shownTotal()) : '—';
+  $('#total').textContent = has(panelTotal()) ? money(panelTotal()) : '—';
   $('#method').hidden = !has(booking.payment.method);
 
   $('#booking-id').textContent = booking.id;
@@ -593,6 +602,11 @@ function openPicker(btn) {
   renderPicker();
   pop.showPopover();
   placePicker();
+  // Opened below the fold: bring all of it into view
+  if (pop.style.top) {
+    const lack = pop.getBoundingClientRect().bottom + 8 - innerHeight;
+    if (lack > 0) scrollPageBy(lack);
+  }
   (pop.querySelector('[aria-pressed="true"]') ?? pop.querySelector('.chip, [data-step="1"]'))?.focus({ preventScroll: true });
 }
 
@@ -629,7 +643,11 @@ function placePicker() {
   const r = picking.btn.getBoundingClientRect();
   const { width, height } = pop.getBoundingClientRect();
   const gap = 8;
-  const below = r.bottom + gap + height <= innerHeight - gap;
+  // Below the button. On the page a short viewport scrolls to make room (openPicker), so it still counts as fitting;
+  // above only when there is no way to fit it below
+  const lack = r.bottom + gap + height + gap - innerHeight;
+  const room = pop.parentElement === document.body ? document.documentElement.scrollHeight - innerHeight - scrollY : 0;
+  const below = lack <= 0 || (lack <= room + 1 && r.top - lack >= gap);
   const top = below ? r.bottom + gap : Math.max(gap, r.top - gap - height);
   const left = Math.min(Math.max(gap, r.left + r.width / 2 - width / 2), innerWidth - width - gap);
   Object.assign(pop.style, { top: `${top}px`, left: `${left}px` });
@@ -1166,9 +1184,9 @@ function renderState() {
 let confirmInView = true;
 function syncSticky() {
   $('#sticky-cta').hidden = state !== 'awaiting' || confirmInView;
-  const deposit = KIND === 'table' || (booking.total === 0 && has(booking.payment.minDeposit));
+  const deposit = KIND === 'table' || depositOnly();
   $('#sticky-label').textContent = deposit ? t('pay.depositLabel') : tp(UNIT, nights);
-  $('#sticky-total').textContent = has(shownTotal()) ? money(booking.total === 0 ? booking.payment.minDeposit : shownTotal()) : '—';
+  $('#sticky-total').textContent = has(panelTotal()) ? money(panelTotal()) : '—';
 }
 function bindSticky() {
   new IntersectionObserver(([entry]) => {
@@ -1430,7 +1448,8 @@ function bindPayment() {
   $('#pay-frame').addEventListener('load', () => payLoading(false)); // the provider page is in — drop the spinner
   // A non-modal dialog does not close on Escape by itself — do it here while the sheet is up
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.body.classList.contains('paying')) $('#dlg-pay').close();
+    // Escape with the chat open closes the chat only
+    if (e.key === 'Escape' && document.body.classList.contains('paying') && !$('#support').matches(':popover-open')) $('#dlg-pay').close();
   });
   // Closed without a payment: either the guest left the provider's page, or the webhook said declined
   $('#dlg-pay').addEventListener('close', () => {
@@ -1649,6 +1668,7 @@ function reinstate(fields, note) {
   booking.payment.dueNow = dueFor(booking.total);
   state = 'awaiting';
   renderProperty();
+  if ($('.visit__pick[aria-invalid="true"]')) validateVisit(); // values filled in the dialog clear their errors
   renderState();
   toast('toast.reinstated');
 }
@@ -1663,6 +1683,7 @@ function applyChange(fields, note) {
   booking.changed = true;
   logAct('change'); // 🔄 Change — into the operator's «Лог действий»
   renderProperty();
+  if ($('.visit__pick[aria-invalid="true"]')) validateVisit(); // values filled in the dialog clear their errors
   renderState();
   toast('toast.changeApplied');
 }
@@ -1797,36 +1818,14 @@ function bindCalendar() {
 }
 
 /* ==========================================================
-   Preview controls (reference only)
+   Preview (reference only): the logo leads back to the workspace hub,
+   with the choices this page was opened with
    ========================================================== */
 function bindPreview() {
-  const p = $('#preview');
-  // Development aid only: never on a real guest link (a deep URL), and hidden with ?clean (the owner 2026-12-20)
-  p.hidden = params.has('clean') || !!LINK;
-  if (p.hidden) return;
-  p.theme.value = theme;
-  p.data.value = dataset;
-  p.state.value = previewState;
-  p.price.value = previewPrice;
-  p.page.value = KIND;
-  p.visit.value = previewVisit;
-  p.check.value = previewCheck;
-  p.visit.closest('label').hidden = KIND !== 'table';
-  $('#preview-message').addEventListener('click', () => receive({ key: 'support.demo' }));
-  // Demo of a declined payment: the provider's page opens, then a "failed" webhook arrives
-  $('#preview-declined').addEventListener('click', () => {
-    if (!booking.payment.gateways || !gateway) return;
-    openPayment();
-    setTimeout(() => postMessage({ type: 'payment', status: 'failed' }, location.origin), 2000);
-  });
-  p.addEventListener('change', () => {
-    const q = new URLSearchParams(new FormData(p));
-    q.set('lang', lang);
-    if (q.get('check') !== previewCheck) sessionStorage.removeItem(GATE_KEY);
-    const page = q.get('page') === 'table' ? 'table.html' : 'index.html';
-    q.delete('page');
-    location.href = `${page}?${q}`;
-  });
+  // Development aid only: never on a real guest link (a deep URL), and off with ?clean (the owner 2026-12-20)
+  if (params.has('clean') || LINK) return;
+  const q = new URLSearchParams({ page: KIND, check: previewCheck, theme, data: dataset, price: previewPrice });
+  $('.logo').href = `../index.html?${q}`;
 }
 
 /* ==========================================================
@@ -2157,7 +2156,8 @@ async function startGateLive() {
 function startGate() {
   if (LIVE) return startGateLive();
   const preview = previewCheck.startsWith('captcha');
-  if (previewCheck === 'off' || (!preview && sessionStorage.getItem(GATE_KEY))) return passGate();
+  // A check asked for in the address always runs, also after an earlier pass in this tab
+  if (previewCheck === 'off' || (!params.has('check') && sessionStorage.getItem(GATE_KEY))) return passGate();
   $('#gate').hidden = false;
   renderGate();
   $('#gate-continue').addEventListener('click', () => {

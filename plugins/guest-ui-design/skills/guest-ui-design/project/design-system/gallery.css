@@ -37,3 +37,8 @@
 .gallery .support--inline { position: static; width: 100%; display: grid; grid-template-rows: auto 1fr auto; height: 420px; animation: none; }
 .gallery .gate--inline { min-height: 0; padding: 0; }
 .gallery .launcher--inline { position: static; }
+
+/* Workspace hub (index.html): three columns of settings and the one action under them */
+.gallery__grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.gallery__open { position: sticky; bottom: 0; padding-block: var(--s-4); background: var(--c-page); }
+.gallery__open .btn { width: 100%; }

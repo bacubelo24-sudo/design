@@ -1,6 +1,6 @@
 ---
 name: guest-ui-design
-description: Утверждённый дизайн гостевых страниц Channel Manager (подтверждение брони номера и столика, оплата, проверка посетителя, поддержка, документы) — готовая дизайн-система, эталонные страницы, 41 язык, линтер и проверка перед push. Ставит всё в проект одной командой и ведёт сборку любого нового экрана так, чтобы он был идентичен эталону без правок. Use ONLY when the task changes what the guest sees: creating, changing or reviewing a guest-facing page, screen, dialog, component, style or on-screen text of the guest site, or setting up this design in a project. Do NOT use for backend or API logic, webhooks, Stripe server code, databases, the Telegram bot, scripts, deploys or tests that do not touch the guest UI — even in a project where this design is installed.
+description: Утверждённый дизайн гостевых страниц Channel Manager (подтверждение брони номера, столика и трансфера, оплата, проверка посетителя, поддержка, документы) — готовая дизайн-система, эталонные страницы, 41 язык, линтер и проверка перед push. Ставит всё в проект одной командой и ведёт сборку любого нового экрана так, чтобы он был идентичен эталону без правок. Use ONLY when the task changes what the guest sees: creating, changing or reviewing a guest-facing page, screen, dialog, component, style or on-screen text of the guest site, or setting up this design in a project. Do NOT use for backend or API logic, webhooks, Stripe server code, databases, the Telegram bot, scripts, deploys or tests that do not touch the guest UI — even in a project where this design is installed.
 ---
 
 # Дизайн гостевого сайта Channel Manager
@@ -33,8 +33,8 @@ UI-части.
    ```
    node "<SKILL>/install.js" "<корень проекта>"
    ```
-   - Установщик копирует `design-system/`, `reference/`, `tools/`,
-     `.githooks/`, правила `CLAUDE.md`, агента `ui-reviewer`, хук линтера и
+   - Установщик копирует `design-system/`, `reference/`, `transfer/`, `tools/`,
+     `index.html`, `.githooks/`, правила `CLAUDE.md`, агента `ui-reviewer`, хук линтера и
      отключение мешающих скиллов в `.claude/settings.json`.
    - Своё у проекта он не перезаписывает. Файлы, которые отличаются от
      утверждённых, он перечисляет как **CONFLICTS**. Покажи их пользователю и
@@ -51,11 +51,16 @@ UI-части.
 Запусти сервер из корня проекта, конфиг `reference` в `.claude/launch.json`
 (`npx --yes http-server . -p 5173 -c-1`), и открой:
 
+- `/index.html` — стартовая страница: выбери страницу, проверку, тему, данные и
+  цену, нажми «Open page». Логотип на странице возвращает сюда с тем же выбором.
+  Не открывай её как `file://` во встроенной панели: там переходы не работают;
 - `/reference/index.html?check=off` — бронь номера;
 - `/reference/table.html?check=off` — бронь столика;
+- `/transfer/index.html?check=off` — трансфер;
 - `/design-system/components.html` — витрина всех компонентов и состояний.
 
-Параметры превью: `theme=gray|direct|reserve`, `data=full|limited`,
+Параметры превью: `theme=gray|direct|reserve|platinum`,
+`data=full|limited|nothing`, `price=paid|free`, `state=awaiting|cancelled`,
 `lang=de`, `check=off|pass|code|captcha|captcha-error`, для столика ещё
 `visit=full|notime|noguests|none`.
 
@@ -63,7 +68,8 @@ UI-части.
 
 Из промпта определи:
 
-- **что за экран** и на какой эталон он похож больше всего (номер или столик);
+- **что за экран** и на какой эталон он похож больше всего (номер, столик или
+  трансфер);
 - **какие данные** приходят и что из них может отсутствовать (любое поле);
 - **раскладку**:
   - мало данных (поиск, ввод кода, короткий список, одно сообщение) —
@@ -102,7 +108,8 @@ UI-части.
        `.solo__links`). Без `.status`, панели и `.sticky-cta`;
    - `footer.legal-links` (CSS показывает его только на проверке посетителя:
      не делай свой подвал и не показывай документы на странице),
-     `.launcher` + `.support[popover]`, окна `<dialog>`, `#toast`, панель превью;
+     `.launcher` + `.support[popover]`, окна `<dialog>`, `#toast`. Панели превью на странице нет:
+     состояния выбирают на стартовой `index.html`;
    - скрипты: `i18n.js` → `legal.js` → `../design-system/ui.js` → `app.js`.
 3. **Меняй только содержимое** внутри `.layout` или `.solo`: какие карточки, строки,
    поля и какая главная кнопка. Каждый блок бери из витрины
@@ -133,13 +140,13 @@ UI-части.
      Bash, `sed` или скрипт он не видит: после такой правки запускай линтер
      вручную, всегда.
 2. Языки: `node tools/check-locales.js`.
-3. Браузер: темы gray, direct, reserve × ширины 375, 773, 1280. Состояния:
+3. Браузер: темы gray, direct, reserve, platinum × ширины 375, 773, 1280. Состояния:
    полные и неполные данные, ошибки формы (плавная прокрутка к первой),
    ожидание (спиннер в кнопке), открытые окна и меню, длинный язык
    (`lang=de`), проверка посетителя. Консоль без ошибок. Tab проходит всё,
    фокус виден.
-4. **Панель превью.** Каждый её пункт должен открывать настоящее состояние
-   экрана, а не только менять подпись: каждый шаг, каждую ошибку поля, ошибку
+4. **Состояния превью.** Каждый параметр и каждый пункт стартовой страницы должен
+   открывать настоящее состояние экрана: каждый шаг, каждую ошибку поля, ошибку
    сервера или связи, пустой результат. Состояние задаётся параметром URL
    (например `?state=code-wrong`) и показывается сразу после загрузки. Пройди
    все пункты в браузере. Пункт, который ничего не меняет, — ошибка.
@@ -209,6 +216,15 @@ UI-части.
 - **Нет браузера** (сессия без браузерных инструментов): выполни все проверки
   командной строки и в отчёте прямо напиши «в браузере не проверено». Не
   заявляй идентичность до пикселя без снимка.
+
+- **Трансфер** — копия `transfer/`: маршрут `.route`, под ним дата, время и
+  пассажиры в `.stay.stay--visit`. Фото и число мест багажа на карточке не
+  показывай; багаж меняют только в окне изменений.
+- **Цена 0 с минимальным депозитом**: показывай сумму депозита с подписью
+  «Deposit» (`panelTotal()` в эталоне), а не €0.00.
+- **Переводы трансфера.** 50 старых ключей `transfer.*` (например
+  `transfer.pickupDate`) в 40 языках пока на английском. `check-locales.js` это
+  не ловит. Перед выпуском страницы для гостей их нужно перевести.
 
 ## Улучшение скилла (из любого проекта)
 

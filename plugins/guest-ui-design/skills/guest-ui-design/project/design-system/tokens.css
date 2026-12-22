@@ -1,5 +1,5 @@
 /* Design tokens — the only place for raw colours, sizes and timings.
-   Themes (Gray / Direct / Reserve): palettes of the approved reference.
+   Themes (Gray / Direct / Reserve / Platinum): palettes of the approved reference.
    Set the theme with data-theme on <body>. Everything else reads var(--…). */
 :root {
   /* Neutral structure — same in every theme */
@@ -148,4 +148,20 @@
   /* Selected options, tiles, dates: dark green, not gold */
   --c-select: #1f4a3c;
   --c-on-select: #ffffff;
+}
+
+/* Platinum. Black elements and white cards on a page of the metal's own warm grey. */
+[data-theme="platinum"] {
+  --c-page: #e5e4e2;
+  --c-topbar: #18181b;
+  --c-accent: #1b1b1f;
+  --c-accent-hover: #35353b;
+  --c-accent-active: #000000;
+  --c-on-accent: #ffffff;
+  --c-accent-2: #a39f98;
+  --c-status: #55534f;
+  --c-ink: #17171a;
+  --c-ink-2: #5b5956;
+  --c-theme-line: #d0cecb;
+  --c-info: #f4f3f1;
 }

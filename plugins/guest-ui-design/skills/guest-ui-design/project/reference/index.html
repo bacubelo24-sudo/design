@@ -416,61 +416,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Preview controls: reference only. Hidden with ?clean -->
-  <form class="preview" id="preview" hidden>
-    <span class="preview__title">Preview (not part of the page)</span>
-    <label>Page
-      <select name="page">
-        <option value="stay">Stay</option>
-        <option value="table">Table</option>
-      </select>
-    </label>
-    <label>Theme
-      <select name="theme">
-        <option value="gray">Gray</option>
-        <option value="direct">Direct</option>
-        <option value="reserve">Reserve</option>
-      </select>
-    </label>
-    <label>Data
-      <select name="data">
-        <option value="full">Full</option>
-        <option value="limited">Limited</option>
-      </select>
-    </label>
-    <label>Status
-      <select name="state">
-        <option value="awaiting">Awaiting</option>
-        <option value="cancelled">Cancelled</option>
-      </select>
-    </label>
-    <label>Price
-      <select name="price">
-        <option value="paid">Regular</option>
-        <option value="free">Free (promo)</option>
-        <option value="high">Over a gateway limit</option>
-      </select>
-    </label>
-    <label>Visitor check
-      <select name="check">
-        <option value="pass">Passes</option>
-        <option value="code">Asks for numbers</option>
-        <option value="captcha">Numbers screen</option>
-        <option value="captcha-error">Numbers screen, wrong code</option>
-        <option value="off">Off</option>
-      </select>
-    </label>
-    <label>Visit
-      <select name="visit">
-        <option value="full">Time + guests</option>
-        <option value="notime">No time</option>
-        <option value="noguests">No guests</option>
-        <option value="none">Neither</option>
-      </select>
-    </label>
-    <button class="preview__btn" type="button" id="preview-message">Support message</button>
-    <button class="preview__btn" type="button" id="preview-declined">Payment declined</button>
-  </form>
-
   <!-- The reservation document, filled on "Download PDF"; shown only when printing -->
   <article class="pdf" id="pdf-doc" hidden></article>
 

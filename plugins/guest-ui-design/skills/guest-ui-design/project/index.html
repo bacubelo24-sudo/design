@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
+  <meta name="robots" content="noindex, noai, noimageai">
   <title>Guest site — workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,33 +13,104 @@
   <link rel="stylesheet" href="design-system/components.css">
   <link rel="stylesheet" href="design-system/gallery.css">
 </head>
-<!-- Local workspace hub (served at / by the "reference" launch config). Not a site page. -->
+<!-- Local workspace hub: choose what to look at, then open the page. Not a site page.
+     The logo of each page returns here
+     with the same choices in the address. -->
 <body data-theme="gray">
   <main class="gallery">
     <section class="gallery__intro">
       <h1 class="gallery__title">Guest site workspace</h1>
-      <p class="gallery__lead">Approved reference pages, the component catalogue and the rules every new section follows.</p>
+      <p class="gallery__lead">Choose what to check, then open the page. The logo at the top of every page brings you back here.</p>
     </section>
-    <div class="gallery__grid">
-      <article class="card">
-        <section class="card__section">
-          <h2 class="card__title">Reference pages</h2>
-          <div class="rows">
-            <div class="row"><span class="row__label">Stay</span><span class="row__value"><a class="link" href="reference/index.html">reference/index.html</a></span></div>
-            <div class="row"><span class="row__label">Table</span><span class="row__value"><a class="link" href="reference/table.html">reference/table.html</a></span></div>
-          </div>
-        </section>
-      </article>
-      <article class="card">
-        <section class="card__section">
-          <h2 class="card__title">Design system</h2>
-          <div class="rows">
-            <div class="row"><span class="row__label">Components</span><span class="row__value"><a class="link" href="design-system/components.html">components.html</a></span></div>
-            <div class="row"><span class="row__label">Rules</span><span class="row__value"><a class="link" href="design-system/GUIDE.md">GUIDE.md</a></span></div>
-          </div>
-        </section>
-      </article>
-    </div>
+
+    <form class="gallery__group" id="setup">
+      <div class="gallery__grid gallery__grid--wide">
+        <div class="card">
+          <section class="card__section" role="radiogroup" aria-labelledby="h-page">
+            <h2 class="card__title" id="h-page">Page</h2>
+            <div class="options">
+              <label class="option"><input type="radio" name="page" value="stay" checked><span class="option__text"><span class="option__name">Stay</span><span class="option__hint">Hotel booking</span></span></label>
+              <label class="option"><input type="radio" name="page" value="table"><span class="option__text"><span class="option__name">Table</span><span class="option__hint">Restaurant booking</span></span></label>
+              <label class="option"><input type="radio" name="page" value="transfer"><span class="option__text"><span class="option__name">Transfer</span><span class="option__hint">Ride from A to B</span></span></label>
+            </div>
+          </section>
+          <section class="card__section" role="radiogroup" aria-labelledby="h-check">
+            <h2 class="card__title" id="h-check">Captcha</h2>
+            <div class="options">
+              <label class="option"><input type="radio" name="check" value="off" checked><span class="option__text"><span class="option__name">Off</span><span class="option__hint">Straight to the page</span></span></label>
+              <label class="option"><input type="radio" name="check" value="pass"><span class="option__text"><span class="option__name">CF</span><span class="option__hint">One click lets the guest in</span></span></label>
+              <label class="option"><input type="radio" name="check" value="captcha"><span class="option__text"><span class="option__name">Smart</span><span class="option__hint">Type the numbers from the picture</span></span></label>
+            </div>
+          </section>
+        </div>
+        <div class="gallery__group">
+        <div class="card">
+          <section class="card__section" role="radiogroup" aria-labelledby="h-theme">
+            <h2 class="card__title" id="h-theme">Theme</h2>
+            <div class="options">
+              <label class="option"><input type="radio" name="theme" value="direct"><span class="option__text"><span class="option__name">Direct</span></span></label>
+              <label class="option"><input type="radio" name="theme" value="gray" checked><span class="option__text"><span class="option__name">Gray</span></span></label>
+              <label class="option"><input type="radio" name="theme" value="reserve"><span class="option__text"><span class="option__name">Reserve</span></span></label>
+              <label class="option"><input type="radio" name="theme" value="platinum"><span class="option__text"><span class="option__name">Platinum</span><span class="option__hint">Black on warm grey</span></span></label>
+            </div>
+          </section>
+        </div>
+        <div class="card">
+          <section class="card__section">
+            <h2 class="card__title">Design system</h2>
+            <div class="rows">
+              <div class="row"><span class="row__label">Components</span><span class="row__value"><a class="link" href="design-system/components.html">components.html</a></span></div>
+              <div class="row"><span class="row__label">Rules</span><span class="row__value"><a class="link" href="design-system/GUIDE.md">GUIDE.md</a></span></div>
+            </div>
+          </section>
+        </div>
+        </div>
+        <div class="card">
+          <section class="card__section" role="radiogroup" aria-labelledby="h-data">
+            <h2 class="card__title" id="h-data">Data</h2>
+            <div class="options">
+              <label class="option"><input type="radio" name="data" value="full" checked><span class="option__text"><span class="option__name">Full</span><span class="option__hint">Everything is filled in</span></span></label>
+              <label class="option"><input type="radio" name="data" value="limited"><span class="option__text"><span class="option__name">Limited</span><span class="option__hint">No photo, address or rating</span></span></label>
+              <label class="option"><input type="radio" name="data" value="nothing"><span class="option__text"><span class="option__name">Nothing</span><span class="option__hint" id="hint-nothing"></span></span></label>
+            </div>
+          </section>
+          <section class="card__section" role="radiogroup" aria-labelledby="h-price">
+            <h2 class="card__title" id="h-price">Price</h2>
+            <div class="options">
+              <label class="option"><input type="radio" name="price" value="paid" checked><span class="option__text"><span class="option__name">Full</span><span class="option__hint">The booking has a price</span></span></label>
+              <label class="option"><input type="radio" name="price" value="free"><span class="option__text"><span class="option__name">Free</span><span class="option__hint">Promo: 0.00 EUR, minimum deposit 70 EUR</span></span></label>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="gallery__open"><button class="btn btn--primary" type="submit">Open page</button></div>
+    </form>
   </main>
+  <script>
+    const PAGES = { stay: 'reference/index.html', table: 'reference/table.html', transfer: 'transfer/index.html' };
+    const NOTHING = {
+      stay: 'Hotel name, dates and guest details only',
+      table: 'Name, date and guest details only, no time or party size',
+      transfer: 'Route, date and guest details only, no time or passengers',
+    };
+    const form = document.getElementById('setup');
+    const hint = () => { document.getElementById('hint-nothing').textContent = NOTHING[form.elements.page.value]; };
+
+    // Back from a page: its choices come in the address. Unknown values are ignored.
+    for (const [name, value] of new URLSearchParams(location.search)) {
+      const input = [...form.querySelectorAll('input')].find((i) => i.name === name && i.value === value);
+      if (input) input.checked = true;
+    }
+    hint();
+    form.addEventListener('change', hint);
+    addEventListener('pageshow', hint); // the browser's own Back restores the choices after load
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = new URLSearchParams(new FormData(form));
+      const page = q.get('page');
+      q.delete('page');
+      location.href = `${PAGES[page]}?${q}`;
+    });
+  </script>
 </body>
 </html>

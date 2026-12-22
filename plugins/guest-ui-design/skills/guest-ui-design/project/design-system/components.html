@@ -49,6 +49,7 @@
         <label><input type="radio" name="theme" value="gray" checked><span>Gray</span></label>
         <label><input type="radio" name="theme" value="direct"><span>Direct</span></label>
         <label><input type="radio" name="theme" value="reserve"><span>Reserve</span></label>
+        <label><input type="radio" name="theme" value="platinum"><span>Platinum</span></label>
       </div>
     </section>
 
@@ -270,6 +271,30 @@
           </div>
         </fieldset>
       </div>
+    </section>
+
+    <!-- ===================== Date, time and party ===================== -->
+    <section class="gallery__group">
+      <h2 class="gallery__h">Date, time and party</h2>
+      <p class="gallery__note">A table or a transfer. What the booking came without becomes a pick; once chosen it shows at full size.</p>
+      <article class="card">
+        <section class="card__section">
+          <div class="stay stay--visit">
+            <div class="stay__date"><span class="stay__label">Date</span><span class="stay__day">14</span><span class="stay__month">January 2027</span><span class="stay__weekday">Thursday</span></div>
+            <div class="stay__date stay__date--mid"><span class="stay__label">Time</span><span class="stay__day">13:20</span></div>
+            <div class="stay__date stay__date--end"><span class="stay__label">Passengers</span><span class="stay__day">3</span></div>
+          </div>
+        </section>
+      </article>
+      <article class="card">
+        <section class="card__section">
+          <div class="stay stay--visit">
+            <div class="stay__date"><span class="stay__label">Date</span><span class="stay__day">14</span><span class="stay__month">January 2027</span><span class="stay__weekday">Thursday</span></div>
+            <div class="stay__date stay__date--mid"><span class="stay__label">Time</span><button class="pick visit__pick pick--empty" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="pick__value">Choose a time</span><svg class="pick__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+            <div class="stay__date stay__date--end"><span class="stay__label">Passengers</span><button class="pick visit__pick pick--empty" type="button"><span class="pick__value">Add passengers</span><svg class="pick__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          </div>
+        </section>
+      </article>
     </section>
 
     <!-- ===================== Pickers ===================== -->

@@ -24,9 +24,9 @@
     <circle class="arc" cx="28" cy="28" r="22"/>
   </svg>
   <script>
-    // Match the loader to the booking's theme (direct / gray / reserve) — the same accents as design-system/tokens.css.
+    // Match the loader to the booking's theme (direct / gray / reserve / platinum) — the same accents as design-system/tokens.css.
     (function () {
-      var accent = { direct: '#7a2f2f', gray: '#3b4a6b', reserve: '#b9975b' };
+      var accent = { direct: '#7a2f2f', gray: '#3b4a6b', reserve: '#b9975b', platinum: '#1b1b1f' };
       var t = new URLSearchParams(location.search).get('theme');
       if (accent[t]) document.documentElement.style.setProperty('--arc', accent[t]);
     })();

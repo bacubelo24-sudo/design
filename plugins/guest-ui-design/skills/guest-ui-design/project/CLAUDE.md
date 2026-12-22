@@ -1,9 +1,10 @@
 # Гостевой сайт Channel Manager
 
-Страницы, которые гость открывает по ссылке из брони. Сейчас утверждены две:
+Страницы, которые гость открывает по ссылке из брони. Сейчас утверждены три:
 
 - `reference/index.html` — подтверждение проживания;
-- `reference/table.html` — подтверждение столика.
+- `reference/table.html` — подтверждение столика;
+- `transfer/index.html` — подтверждение трансфера.
 
 Это **эталон**: все новые разделы делаются в том же стиле и из тех же
 компонентов.
@@ -13,6 +14,8 @@
 | Путь | Что там |
 |---|---|
 | `reference/` | Эталонные страницы: `app.js` (логика), `styles.css` (стили только этих страниц), `i18n.js` (EN + движок), `locales/` (40 языков), `legal.js` |
+| `transfer/` | Эталон трансфера, устроен так же: маршрут, дата, время, пассажиры |
+| `index.html` | Стартовая страница: выбор страницы, проверки, темы, данных и цены |
 | `design-system/` | Общая библиотека: `tokens.css`, `base.css`, `components.css`, `ui.js`, витрина `components.html`, правила `GUIDE.md` |
 | `tools/` | `design-lint.js`, `check-locales.js`, `check.js` (перед push), `style-snapshot.js` (регрессия стилей) |
 | `.claude/` | Хук линтера, агент `ui-reviewer`, отключение лишних скиллов, `launch.json` |
@@ -20,9 +23,11 @@
 **Запуск**: конфиг `reference` в `.claude/launch.json` (корень проекта на
 http://localhost:5173).
 
-- Эталон: `/reference/index.html` и `/reference/table.html`.
+- Старт: `/index.html`. Выбери настройки и нажми «Open page»; логотип на странице
+  возвращает назад с тем же выбором.
+- Эталон: `/reference/index.html`, `/reference/table.html`, `/transfer/index.html`.
 - Витрина: `/design-system/components.html`.
-- Параметры превью: `?theme=gray|direct|reserve&data=full|limited&lang=de&check=off|pass|code|captcha|captcha-error`.
+- Параметры превью: `?theme=gray|direct|reserve|platinum&data=full|limited|nothing&price=paid|free&state=awaiting|cancelled&lang=de&check=off|pass|code|captcha|captcha-error`.
   На странице столика ещё `&visit=full|notime|noguests|none`.
 
 ## Правила продукта
@@ -65,7 +70,7 @@ JS интерфейса **прочитай GUIDE.md** и открой витри
    - Сырые значения разрешены только в `tokens.css`.
    - Шкалы: отступы шагом 4px (`--s-*`), шрифт `--t-*`, скругления `--r-*`.
 3. **Порядок подключения**: `tokens.css` → `base.css` → `components.css` →
-   стили раздела. `<body data-theme="gray|direct|reserve">`. Скрипты:
+   стили раздела. `<body data-theme="gray|direct|reserve|platinum">`. Скрипты:
    `i18n.js` → `legal.js` → `design-system/ui.js` → скрипт раздела.
 4. **Шрифты.**
    - Onest (`--f-ui`) для всего интерфейса.
@@ -101,7 +106,7 @@ JS интерфейса **прочитай GUIDE.md** и открой витри
    - Не используй жаргон (webhook, gateway, token) в текстах для гостя.
 9. **Доступность.**
    - Кольцо фокуса не убирать. Цель нажатия не меньше 44px.
-   - У иконки-кнопки есть имя. Контраст текста не ниже 4.5:1 на всех трёх темах.
+   - У иконки-кнопки есть имя. Контраст текста не ниже 4.5:1 на всех четырёх темах.
 10. **Запрещено.**
     - `style=""`, `<style>`, `el.style.color` (геометрия поповеров разрешена).
     - `!important` вне `[hidden]` и reduced motion.
@@ -123,7 +128,7 @@ JS интерфейса **прочитай GUIDE.md** и открой витри
      `/* design-lint-allow: <правило> — почему */`.
 3. **Ревью**: агент `ui-reviewer` (только чтение), 2–3 круга, пока не останется
    замечаний уровня «блокер».
-4. **Браузер**: 3 темы × ширины 375, 773, 1280. Проверь состояния: пусто,
+4. **Браузер**: 4 темы × ширины 375, 773, 1280. Проверь состояния: пусто,
    ошибки, ожидание, окна. Консоль без ошибок.
 5. **Перед push**: `node tools/check.js` (его же запускает
    `.githooks/pre-push`). Коммит и push делай только после «да» пользователя.

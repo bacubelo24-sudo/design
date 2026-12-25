@@ -38,6 +38,8 @@ MESSAGES['nl'] = {
   'pay.declined': "Je betaling is geweigerd. Probeer een andere betaalmethode.",
   'pay.minDeposit': "De minimale borg is {amount}. Dit bedrag wordt gereserveerd en bij het uitchecken teruggegeven.",
   'pay.split': "Het bedrag is hoger dan de maximale transactielimiet van {amount} voor deze methode. De betaling wordt in meerdere delen gesplitst.",
+  'pay.done': "Uw betaling is gelukt.",
+  'pay.doneEmail': "U ontvangt een bevestiging op het opgegeven e-mailadres. Wilt u bij annulering uw geld terug, neem dan contact met ons op via de gegevens in de e-mail.",
   'pay.depositLabel': "Borg",
   "table.status.awaiting.title": "Bevestig uw tafel",
   "table.status.confirmed.title": "Uw tafel is bevestigd",
@@ -190,8 +192,10 @@ MESSAGES['nl'] = {
   'comment.placeholder': 'Bijvoorbeeld: we komen rond 22:00 aan',
   'error.phone': 'Voer een telefoonnummer in met landcode, bijvoorbeeld +34 612 345 678.',
   'error.email': 'Voer een e-mailadres in, bijvoorbeeld naam@voorbeeld.nl.',
+  'error.emailChars': "Gebruik alleen Latijnse letters, cijfers, punten, koppeltekens en underscores.",
   'error.emailTypo': "Bedoelt u {email}?",
   'error.name': "Gebruik alleen letters, zonder cijfers of symbolen.",
+  'error.nameOdd': "Deze naam lijkt niet te kloppen. Controleer de spelling.",
   'error.phoneLength': "Controleer het nummer: het moet {min} tot {max} cijfers hebben.",
   'gate.title': "Bevestig uw bezoek",
   'gate.text': "Een korte controle voordat we uw boeking openen.",
@@ -251,73 +255,73 @@ MESSAGES['nl'] = {
 };
 
 Object.assign(MESSAGES["nl"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "Van",
+  "transfer.to": "Naar",
+  "transfer.pickup": "Ophalen",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Passagiers",
+  "transfer.luggage": "Bagage",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Totaal",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
   "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.cancelText": "De chauffeur krijgt direct bericht. De annuleringsvoorwaarden van uw transfer blijven gelden.",
+  "transfer.status.awaiting.title": "Bevestig uw transfer",
+  "transfer.status.confirmed.title": "Uw transfer is bevestigd",
+  "transfer.status.change.title": "Uw verzoek ligt bij de chauffeur",
+  "transfer.status.cancelled.title": "Uw transfer is geannuleerd",
+  "transfer.cancel.title": "Deze transfer annuleren?",
+  "transfer.cancel.sureText": "Dit kan niet ongedaan worden gemaakt. Om deze transfer opnieuw te boeken gebruikt u dezelfde link, en de prijs kan anders zijn.",
+  "transfer.reinstate.title": "Kies een nieuwe ophaaltijd om uw transfer te herstellen",
+  "transfer.toast.reinstated": "Transfer hersteld. De chauffeur bevestigt deze",
+  "transfer.toast.paid": "Betaald. Transfer bevestigd",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Hoe wilt u betalen?",
+  "transfer.pdf.file": "Transferbevestiging",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "other": "{n} passengers"
+    "one": "{n} passagier",
+    "other": "{n} passagiers"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "other": "{n} bags"
+    "one": "{n} stuk bagage",
+    "other": "{n} stuks bagage"
   }
 });
 
 Object.assign(MESSAGES["nl"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Tijd",
+  "transfer.visit.pickTime": "Kies een tijd",
+  "transfer.time.morning": "Ochtend",
+  "transfer.time.day": "Middag",
+  "transfer.time.evening": "Avond",
+  "transfer.time.night": "Nacht",
+  "transfer.error.date": "Kies een datum.",
+  "transfer.error.time": "Kies een tijd.",
+  "transfer.error.noChange": "Wijzig de ophaaldatum of ophaaltijd, of beschrijf wat u wilt wijzigen."
 });
 
 Object.assign(MESSAGES["nl"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Transfer annuleren",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Passagiers toevoegen",
+  "transfer.paxLess": "Minder passagiers",
+  "transfer.paxMore": "Meer passagiers",
+  "transfer.paxMax": "Online kunnen maximaal {count} passagiers worden geboekt.",
+  "transfer.bagsLess": "Minder bagage",
+  "transfer.bagsMore": "Meer bagage",
+  "transfer.bagsMax": "Online kunnen maximaal {count} stuks bagage worden geboekt."
 });
 
 Object.assign(MESSAGES["nl"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Ophaaldatum",
+  "transfer.pickupTime": "Ophaaltijd",
+  "transfer.pickDate": "Kies een datum",
+  "transfer.error.pax": "Geef het aantal passagiers op.",
 });
 
 Object.assign(MESSAGES["nl"], {

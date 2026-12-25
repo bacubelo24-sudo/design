@@ -38,6 +38,8 @@ MESSAGES['lt'] = {
   'pay.declined': "Jūsų mokėjimas atmestas. Pabandykite kitą mokėjimo būdą.",
   'pay.minDeposit': "Minimalus užstatas – {amount}. Ši suma bus užblokuota ir grąžinta išsiregistruojant.",
   'pay.split': "Suma viršija didžiausią šio būdo vienos operacijos limitą {amount}. Mokėjimas bus padalytas į kelias dalis.",
+  'pay.done': "Mokėjimas atliktas sėkmingai.",
+  'pay.doneEmail': "Patvirtinimą gausite nurodytu el. pašto adresu. Dėl pinigų grąžinimo atšaukus susisiekite su mumis laiške nurodytais kontaktais.",
   'pay.depositLabel': "Užstatas",
   'table.status.awaiting.title': "Patvirtinkite staliuko rezervaciją",
   'table.status.confirmed.title': "Jūsų staliukas rezervuotas",
@@ -191,8 +193,10 @@ MESSAGES['lt'] = {
   "comment.placeholder": "Pavyzdžiui, atvyksime apie 22:00",
   "error.phone": "Įveskite telefono numerį su šalies kodu, pavyzdžiui, +34 612 345 678.",
   "error.email": "Įveskite el. pašto adresą, pavyzdžiui, vardas@example.com.",
+  "error.emailChars": "Naudokite tik lotyniškas raides, skaitmenis, taškus, brūkšnelius ir pabraukimo brūkšnius.",
   "error.emailTypo": "Gal turėjote omenyje {email}?",
   "error.name": "Naudokite tik raides, be skaičių ir simbolių.",
+  "error.nameOdd": "Šis vardas atrodo neteisingas. Patikrinkite rašybą.",
   "error.phoneLength": "Patikrinkite numerį: jame turi būti nuo {min} iki {max} skaitmenų.",
   "gate.title": "Patvirtinkite apsilankymą",
   "gate.text": "Greitas patikrinimas prieš atidarant rezervaciją.",
@@ -252,77 +256,77 @@ MESSAGES['lt'] = {
 };
 
 Object.assign(MESSAGES["lt"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "Iš",
+  "transfer.to": "Į",
+  "transfer.pickup": "Paėmimas",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Keleiviai",
+  "transfer.luggage": "Bagažas",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Iš viso",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Maršrutas",
+  "transfer.cancelText": "Vairuotojui bus pranešta iš karto. Jūsų pervežimo atšaukimo sąlygos lieka galioti.",
+  "transfer.status.awaiting.title": "Patvirtinkite savo pervežimą",
+  "transfer.status.confirmed.title": "Jūsų pervežimas patvirtintas",
+  "transfer.status.change.title": "Jūsų prašymas perduotas vairuotojui",
+  "transfer.status.cancelled.title": "Jūsų pervežimas atšauktas",
+  "transfer.cancel.title": "Atšaukti šį pervežimą?",
+  "transfer.cancel.sureText": "Šio veiksmo anuliuoti negalima. Norėdami vėl užsakyti šį pervežimą, naudosite tą pačią nuorodą, o kaina gali skirtis.",
+  "transfer.reinstate.title": "Pasirinkite naują paėmimo laiką, kad atkurtumėte pervežimą",
+  "transfer.toast.reinstated": "Pervežimas atkurtas. Vairuotojas jį patvirtins",
+  "transfer.toast.paid": "Apmokėta. Pervežimas patvirtintas",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Kaip norite mokėti?",
+  "transfer.pdf.file": "Pervežimo patvirtinimas",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "few": "{n} passengers",
-    "many": "{n} passengers",
-    "other": "{n} passengers"
+    "one": "{n} keleivis",
+    "few": "{n} keleiviai",
+    "many": "{n} keleivio",
+    "other": "{n} keleivių"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "few": "{n} bags",
-    "many": "{n} bags",
-    "other": "{n} bags"
+    "one": "{n} krepšys",
+    "few": "{n} krepšiai",
+    "many": "{n} krepšio",
+    "other": "{n} krepšių"
   }
 });
 
 Object.assign(MESSAGES["lt"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Laikas",
+  "transfer.visit.pickTime": "Pasirinkite laiką",
+  "transfer.time.morning": "Rytas",
+  "transfer.time.day": "Diena",
+  "transfer.time.evening": "Vakaras",
+  "transfer.time.night": "Naktis",
+  "transfer.error.date": "Pasirinkite datą.",
+  "transfer.error.time": "Pasirinkite laiką.",
+  "transfer.error.noChange": "Pakeiskite paėmimo datą ar laiką arba aprašykite, ką norite pakeisti."
 });
 
 Object.assign(MESSAGES["lt"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Atšaukti pervežimą",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Pridėti keleivius",
+  "transfer.paxLess": "Mažiau keleivių",
+  "transfer.paxMore": "Daugiau keleivių",
+  "transfer.paxMax": "Internetu galima užsakyti iki {count} keleivių.",
+  "transfer.bagsLess": "Mažiau bagažo",
+  "transfer.bagsMore": "Daugiau bagažo",
+  "transfer.bagsMax": "Internetu galima užsakyti iki {count} bagažo vienetų."
 });
 
 Object.assign(MESSAGES["lt"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Paėmimo data",
+  "transfer.pickupTime": "Paėmimo laikas",
+  "transfer.pickDate": "Pasirinkite datą",
+  "transfer.error.pax": "Nurodykite keleivių skaičių.",
 });
 
 Object.assign(MESSAGES["lt"], {

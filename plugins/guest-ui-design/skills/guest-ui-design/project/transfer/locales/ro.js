@@ -38,6 +38,8 @@ MESSAGES['ro'] = {
   'pay.declined': "Plata a fost refuzată. Încearcă altă metodă de plată.",
   'pay.minDeposit': "Depozitul minim este de {amount}. Suma este blocată și returnată la check-out.",
   'pay.split': "Suma depășește limita maximă per tranzacție de {amount} pentru această metodă. Plata va fi împărțită în mai multe părți.",
+  'pay.done': "Plata a fost efectuată cu succes.",
+  'pay.doneEmail': "Veți primi un e-mail de confirmare la adresa indicată. Pentru rambursare în caz de anulare, contactați-ne folosind datele din e-mail.",
   'pay.depositLabel': "Depozit",
   'table.status.awaiting.title': "Vă rugăm să confirmați masa",
   'table.status.confirmed.title': "Masa dumneavoastră este confirmată",
@@ -189,8 +191,10 @@ MESSAGES['ro'] = {
   'comment.placeholder': "De exemplu, ajungem în jurul orei 22:00",
   'error.phone': "Introduceți un număr de telefon cu prefix de țară, de exemplu +40 712 345 678.",
   'error.email': "Introduceți o adresă de e-mail, de exemplu nume@example.com.",
+  'error.emailChars': "Folosiți doar litere latine, cifre, puncte, cratime și liniuțe de subliniere.",
   'error.emailTypo': "Ați vrut să scrieți {email}?",
   'error.name': "Folosiți doar litere, fără cifre sau simboluri.",
+  'error.nameOdd': "Acest nume pare incorect. Verificați ortografia.",
   'error.phoneLength': "Verificați numărul: trebuie să aibă între {min} și {max} cifre.",
   'gate.title': "Confirmați vizita",
   'gate.text': "O verificare rapidă înainte să deschidem rezervarea.",
@@ -250,12 +254,12 @@ MESSAGES['ro'] = {
 };
 
 Object.assign(MESSAGES["ro"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "De la",
+  "transfer.to": "Până la",
+  "transfer.pickup": "Preluare",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Pasageri",
+  "transfer.luggage": "Bagaje",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
@@ -264,61 +268,61 @@ Object.assign(MESSAGES["ro"], {
   "transfer.priceLabel": "Total",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Traseu",
+  "transfer.cancelText": "Șoferul va fi anunțat imediat. Condițiile de anulare a transferului rămân valabile.",
+  "transfer.status.awaiting.title": "Confirmați transferul",
+  "transfer.status.confirmed.title": "Transferul dumneavoastră este confirmat",
+  "transfer.status.change.title": "Solicitarea dumneavoastră este la șofer",
+  "transfer.status.cancelled.title": "Transferul dumneavoastră este anulat",
+  "transfer.cancel.title": "Anulați acest transfer?",
+  "transfer.cancel.sureText": "Această acțiune nu poate fi anulată. Pentru a rezerva din nou transferul, veți folosi același link, iar prețul poate fi diferit.",
+  "transfer.reinstate.title": "Alegeți o nouă oră de preluare pentru a restabili transferul",
+  "transfer.toast.reinstated": "Transferul a fost restabilit. Șoferul îl va confirma",
+  "transfer.toast.paid": "Plătit. Transferul este confirmat",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Cum doriți să plătiți?",
+  "transfer.pdf.file": "Confirmarea transferului",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "few": "{n} passengers",
-    "other": "{n} passengers"
+    "one": "{n} pasager",
+    "few": "{n} pasageri",
+    "other": "{n} de pasageri"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "few": "{n} bags",
-    "other": "{n} bags"
+    "one": "{n} bagaj",
+    "few": "{n} bagaje",
+    "other": "{n} de bagaje"
   }
 });
 
 Object.assign(MESSAGES["ro"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Ora",
+  "transfer.visit.pickTime": "Alegeți ora",
+  "transfer.time.morning": "Dimineață",
+  "transfer.time.day": "Prânz",
+  "transfer.time.evening": "Seară",
+  "transfer.time.night": "Noapte",
+  "transfer.error.date": "Alegeți o dată.",
+  "transfer.error.time": "Alegeți o oră.",
+  "transfer.error.noChange": "Modificați data sau ora preluării ori descrieți ce doriți să schimbați."
 });
 
 Object.assign(MESSAGES["ro"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Anulează transferul",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Adăugați pasageri",
+  "transfer.paxLess": "Mai puțini pasageri",
+  "transfer.paxMore": "Mai mulți pasageri",
+  "transfer.paxMax": "Online se pot rezerva până la {count} pasageri.",
+  "transfer.bagsLess": "Mai puține bagaje",
+  "transfer.bagsMore": "Mai multe bagaje",
+  "transfer.bagsMax": "Numărul maxim de bagaje care pot fi rezervate online: {count}."
 });
 
 Object.assign(MESSAGES["ro"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Data preluării",
+  "transfer.pickupTime": "Ora preluării",
+  "transfer.pickDate": "Alegeți o dată",
+  "transfer.error.pax": "Indicați numărul de pasageri.",
 });
 
 Object.assign(MESSAGES["ro"], {

@@ -38,6 +38,8 @@ MESSAGES['cs'] = {
   'pay.declined': "Platba byla zamítnuta. Zkuste jiný způsob platby.",
   'pay.minDeposit': "Minimální záloha je {amount}. Částka bude blokována a vrácena při odjezdu.",
   'pay.split': "Částka překračuje maximální limit transakce {amount} pro tento způsob. Platba bude rozdělena na několik částí.",
+  'pay.done': "Platba proběhla úspěšně.",
+  'pay.doneEmail': "Na uvedenou adresu vám přijde potvrzovací e-mail. Pro vrácení peněz při zrušení nás kontaktujte pomocí údajů v e-mailu.",
   'pay.depositLabel': "Záloha",
   'table.status.awaiting.title': "Potvrďte prosím svůj stůl",
   'table.status.confirmed.title': "Váš stůl je potvrzen",
@@ -191,8 +193,10 @@ MESSAGES['cs'] = {
   'comment.placeholder': "Například: dorazíme kolem 22:00",
   'error.phone': "Zadejte telefonní číslo s předvolbou země, například +420 601 234 567.",
   'error.email': "Zadejte e-mailovou adresu, například jmeno@example.com.",
+  'error.emailChars': "Použijte jen písmena bez diakritiky, číslice, tečky, spojovníky a podtržítka.",
   'error.emailTypo': "Nemysleli jste {email}?",
   'error.name': "Použijte jen písmena, bez číslic a symbolů.",
+  'error.nameOdd': "Toto jméno nevypadá správně. Zkontrolujte pravopis.",
   'error.phoneLength': "Zkontrolujte číslo: musí mít {min} až {max} číslic.",
   'gate.title': "Ověřte návštěvu",
   'gate.text': "Krátká kontrola před otevřením rezervace.",
@@ -252,77 +256,77 @@ MESSAGES['cs'] = {
 };
 
 Object.assign(MESSAGES["cs"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "Odkud",
+  "transfer.to": "Kam",
+  "transfer.pickup": "Vyzvednutí",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Cestující",
+  "transfer.luggage": "Zavazadla",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Celkem",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Trasa",
+  "transfer.cancelText": "Řidič bude ihned informován. Storno podmínky vašeho transferu nadále platí.",
+  "transfer.status.awaiting.title": "Potvrďte prosím svůj transfer",
+  "transfer.status.confirmed.title": "Váš transfer je potvrzen",
+  "transfer.status.change.title": "Vaši žádost má řidič",
+  "transfer.status.cancelled.title": "Váš transfer je zrušen",
+  "transfer.cancel.title": "Zrušit tento transfer?",
+  "transfer.cancel.sureText": "Tuto akci nelze vrátit. K nové rezervaci transferu použijete stejný odkaz a cena se může lišit.",
+  "transfer.reinstate.title": "Vyberte nový čas vyzvednutí a obnovte transfer",
+  "transfer.toast.reinstated": "Transfer byl obnoven. Řidič ho potvrdí",
+  "transfer.toast.paid": "Zaplaceno. Transfer je potvrzen",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Jak chcete zaplatit?",
+  "transfer.pdf.file": "Potvrzení transferu",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "few": "{n} passengers",
-    "many": "{n} passengers",
-    "other": "{n} passengers"
+    "one": "{n} cestující",
+    "few": "{n} cestující",
+    "many": "{n} cestujícího",
+    "other": "{n} cestujících"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "few": "{n} bags",
-    "many": "{n} bags",
-    "other": "{n} bags"
+    "one": "{n} zavazadlo",
+    "few": "{n} zavazadla",
+    "many": "{n} zavazadla",
+    "other": "{n} zavazadel"
   }
 });
 
 Object.assign(MESSAGES["cs"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Čas",
+  "transfer.visit.pickTime": "Vyberte čas",
+  "transfer.time.morning": "Ráno",
+  "transfer.time.day": "Odpoledne",
+  "transfer.time.evening": "Večer",
+  "transfer.time.night": "Noc",
+  "transfer.error.date": "Vyberte datum.",
+  "transfer.error.time": "Vyberte čas.",
+  "transfer.error.noChange": "Změňte datum nebo čas vyzvednutí, nebo popište, co chcete změnit."
 });
 
 Object.assign(MESSAGES["cs"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Zrušit transfer",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Zadat cestující",
+  "transfer.paxLess": "Méně cestujících",
+  "transfer.paxMore": "Více cestujících",
+  "transfer.paxMax": "Online lze rezervovat až {count} cestujících.",
+  "transfer.bagsLess": "Méně zavazadel",
+  "transfer.bagsMore": "Více zavazadel",
+  "transfer.bagsMax": "Online lze rezervovat až {count} zavazadel."
 });
 
 Object.assign(MESSAGES["cs"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Datum vyzvednutí",
+  "transfer.pickupTime": "Čas vyzvednutí",
+  "transfer.pickDate": "Vyberte datum",
+  "transfer.error.pax": "Zadejte počet cestujících.",
 });
 
 Object.assign(MESSAGES["cs"], {

@@ -38,6 +38,9 @@
 .gallery .gate--inline { min-height: 0; padding: 0; }
 .gallery .launcher--inline { position: static; }
 
+/* No real photo in the showcase: a plain area shows its place and height */
+.gallery .photo { background: var(--c-theme-line); }
+
 /* Workspace hub (index.html): three columns of settings and the one action under them */
 .gallery__grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); align-items: start; }
 .gallery__open { position: sticky; bottom: 0; padding-block: var(--s-4); background: var(--c-page); }

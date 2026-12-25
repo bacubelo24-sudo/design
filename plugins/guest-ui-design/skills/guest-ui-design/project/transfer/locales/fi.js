@@ -38,6 +38,8 @@ MESSAGES['fi'] = {
   'pay.declined': "Maksusi hylättiin. Kokeile toista maksutapaa.",
   'pay.minDeposit': "Vähimmäistakuumaksu on {amount}. Summa varataan ja vapautetaan uloskirjautumisen yhteydessä.",
   'pay.split': "Summa ylittää tämän maksutavan tapahtumakohtaisen enimmäisrajan {amount}. Maksu jaetaan useaan osaan.",
+  'pay.done': "Maksu onnistui.",
+  'pay.doneEmail': "Saat vahvistuksen antamaasi sähköpostiosoitteeseen. Jos perut ja haluat hyvityksen, ota meihin yhteyttä sähköpostissa olevien yhteystietojen kautta.",
   'pay.depositLabel': "Takuumaksu",
   'table.status.awaiting.title': "Vahvista pöytäsi",
   'table.status.confirmed.title': "Pöytäsi on vahvistettu",
@@ -187,8 +189,10 @@ MESSAGES['fi'] = {
   "comment.placeholder": "Esimerkiksi saavumme noin klo 22.00",
   "error.phone": "Kirjoita puhelinnumero maatunnuksen kanssa, esimerkiksi +34 612 345 678.",
   "error.email": "Kirjoita sähköpostiosoite, esimerkiksi nimi@esimerkki.fi.",
+  "error.emailChars": "Käytä vain latinalaisia kirjaimia, numeroita, pisteitä, yhdysmerkkejä ja alaviivoja.",
   "error.emailTypo": "Tarkoititko {email}?",
   "error.name": "Käytä vain kirjaimia, ei numeroita tai merkkejä.",
+  "error.nameOdd": "Nimi näyttää virheelliseltä. Tarkista kirjoitusasu.",
   "error.phoneLength": "Tarkista numero: siinä pitää olla {min}–{max} numeroa.",
   "gate.title": "Vahvista käynti",
   "gate.text": "Nopea tarkistus ennen kuin avaamme varauksesi.",
@@ -248,73 +252,73 @@ MESSAGES['fi'] = {
 };
 
 Object.assign(MESSAGES["fi"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "Mistä",
+  "transfer.to": "Minne",
+  "transfer.pickup": "Nouto",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Matkustajat",
+  "transfer.luggage": "Matkatavarat",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Yhteensä",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Reitti",
+  "transfer.cancelText": "Kuljettajalle ilmoitetaan heti. Kuljetuksesi peruutusehdot ovat edelleen voimassa.",
+  "transfer.status.awaiting.title": "Vahvista kuljetuksesi",
+  "transfer.status.confirmed.title": "Kuljetuksesi on vahvistettu",
+  "transfer.status.change.title": "Pyyntösi on kuljettajalla",
+  "transfer.status.cancelled.title": "Kuljetuksesi on peruutettu",
+  "transfer.cancel.title": "Perutaanko tämä kuljetus?",
+  "transfer.cancel.sureText": "Tätä ei voi kumota. Jos haluat varata kuljetuksen uudelleen, käytä samaa linkkiä. Hinta voi olla eri.",
+  "transfer.reinstate.title": "Palauta kuljetus valitsemalla uusi noutoaika",
+  "transfer.toast.reinstated": "Kuljetus palautettu. Kuljettaja vahvistaa sen",
+  "transfer.toast.paid": "Maksettu. Kuljetus vahvistettu",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Miten haluat maksaa?",
+  "transfer.pdf.file": "Kuljetuksen vahvistus",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "other": "{n} passengers"
+    "one": "{n} matkustaja",
+    "other": "{n} matkustajaa"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "other": "{n} bags"
+    "one": "{n} laukku",
+    "other": "{n} laukkua"
   }
 });
 
 Object.assign(MESSAGES["fi"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Kellonaika",
+  "transfer.visit.pickTime": "Valitse aika",
+  "transfer.time.morning": "Aamu",
+  "transfer.time.day": "Iltapäivä",
+  "transfer.time.evening": "Ilta",
+  "transfer.time.night": "Yö",
+  "transfer.error.date": "Valitse päivämäärä.",
+  "transfer.error.time": "Valitse kellonaika.",
+  "transfer.error.noChange": "Muuta noutopäivää tai noutoaikaa tai kerro, mitä haluat muuttaa."
 });
 
 Object.assign(MESSAGES["fi"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Peruuta kuljetus",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Lisää matkustajat",
+  "transfer.paxLess": "Vähemmän matkustajia",
+  "transfer.paxMore": "Enemmän matkustajia",
+  "transfer.paxMax": "Verkossa voi varata enintään {count} matkustajaa.",
+  "transfer.bagsLess": "Vähemmän matkatavaroita",
+  "transfer.bagsMore": "Enemmän matkatavaroita",
+  "transfer.bagsMax": "Verkossa voi varata enintään {count} laukkua."
 });
 
 Object.assign(MESSAGES["fi"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Noutopäivä",
+  "transfer.pickupTime": "Noutoaika",
+  "transfer.pickDate": "Valitse päivämäärä",
+  "transfer.error.pax": "Ilmoita matkustajien määrä.",
 });
 
 Object.assign(MESSAGES["fi"], {

@@ -38,6 +38,8 @@ MESSAGES['zh'] = {
   'pay.declined': "您的付款被拒绝。请尝试其他付款方式。",
   'pay.minDeposit': "最低押金为 {amount}。该金额将被预授权冻结，并在退房时退还。",
   'pay.split': "付款金额超过该方式的单笔交易上限 {amount}。付款将分为几笔进行。",
+  'pay.done': "付款成功。",
+  'pay.doneEmail': "确认邮件将发送至您提供的邮箱。如取消后需要退款，请通过邮件中的联系方式与我们联系。",
   'pay.depositLabel': "押金",
   "table.status.awaiting.title": "请确认您的订位",
   "table.status.confirmed.title": "您的订位已确认",
@@ -185,8 +187,10 @@ MESSAGES['zh'] = {
   'comment.placeholder': '例如：我们大约晚上10点到达',
   'error.phone': '请输入带国家/地区区号的电话号码，例如 +34 612 345 678。',
   'error.email': '请输入电子邮箱地址，例如 name@example.com。',
+  'error.emailChars': "请只使用拉丁字母、数字、点、连字符和下划线。",
   'error.emailTypo': "您是不是要输入 {email}？",
   'error.name': "请只使用字母，不要包含数字或符号。",
+  'error.nameOdd': "此姓名似乎有误，请检查拼写。",
   'error.phoneLength': "请检查号码：应为 {min} 到 {max} 位数字。",
   'gate.title': "验证访问",
   'gate.text': "打开您的预订前的快速检查。",
@@ -246,71 +250,71 @@ MESSAGES['zh'] = {
 };
 
 Object.assign(MESSAGES["zh"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "出发地",
+  "transfer.to": "目的地",
+  "transfer.pickup": "接送时间",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "乘客",
+  "transfer.luggage": "行李",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "总计",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "路线",
+  "transfer.cancelText": "系统会立即通知司机。您接送的取消条款仍然适用。",
+  "transfer.status.awaiting.title": "请确认您的接送",
+  "transfer.status.confirmed.title": "您的接送已确认",
+  "transfer.status.change.title": "您的请求已发送给司机",
+  "transfer.status.cancelled.title": "您的接送已取消",
+  "transfer.cancel.title": "要取消此接送吗？",
+  "transfer.cancel.sureText": "此操作无法撤销。如需再次预订此接送，请使用同一链接，价格可能会有所不同。",
+  "transfer.reinstate.title": "请选择新的上车时间以恢复接送",
+  "transfer.toast.reinstated": "接送已恢复，司机将进行确认",
+  "transfer.toast.paid": "已付款，接送已确认",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "您想如何付款？",
+  "transfer.pdf.file": "接送确认单",
   "transfer.pax": {
-    "other": "{n} passengers"
+    "other": "{n} 位乘客"
   },
   "transfer.bags": {
-    "other": "{n} bags"
+    "other": "{n} 件行李"
   }
 });
 
 Object.assign(MESSAGES["zh"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "时间",
+  "transfer.visit.pickTime": "选择时间",
+  "transfer.time.morning": "上午",
+  "transfer.time.day": "中午",
+  "transfer.time.evening": "晚上",
+  "transfer.time.night": "深夜",
+  "transfer.error.date": "请选择日期。",
+  "transfer.error.time": "请选择时间。",
+  "transfer.error.noChange": "请更改上车日期或时间，或说明您想更改的内容。"
 });
 
 Object.assign(MESSAGES["zh"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "取消接送",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "添加乘客",
+  "transfer.paxLess": "减少乘客",
+  "transfer.paxMore": "增加乘客",
+  "transfer.paxMax": "在线最多可预订 {count} 位乘客。",
+  "transfer.bagsLess": "减少行李",
+  "transfer.bagsMore": "增加行李",
+  "transfer.bagsMax": "在线最多可预订 {count} 件行李。"
 });
 
 Object.assign(MESSAGES["zh"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "上车日期",
+  "transfer.pickupTime": "上车时间",
+  "transfer.pickDate": "选择日期",
+  "transfer.error.pax": "请添加乘客人数。",
 });
 
 Object.assign(MESSAGES["zh"], {

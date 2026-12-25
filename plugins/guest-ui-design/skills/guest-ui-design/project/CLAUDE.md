@@ -1,10 +1,12 @@
 # Гостевой сайт Channel Manager
 
-Страницы, которые гость открывает по ссылке из брони. Сейчас утверждены три:
+Страницы, которые гость открывает по ссылке из брони. Сейчас утверждены пять:
 
 - `reference/index.html` — подтверждение проживания;
 - `reference/table.html` — подтверждение столика;
-- `transfer/index.html` — подтверждение трансфера.
+- `transfer/index.html` — подтверждение трансфера;
+- `cruise/index.html` — билеты на круиз;
+- `flight/index.html` — авиабилеты.
 
 Это **эталон**: все новые разделы делаются в том же стиле и из тех же
 компонентов.
@@ -15,6 +17,8 @@
 |---|---|
 | `reference/` | Эталонные страницы: `app.js` (логика), `styles.css` (стили только этих страниц), `i18n.js` (EN + движок), `locales/` (40 языков), `legal.js` |
 | `transfer/` | Эталон трансфера, устроен так же: маршрут, дата, время, пассажиры |
+| `cruise/` | Эталон круиза: даты, каюта, пассажиры, депозит за каждого |
+| `flight/` | Эталон авиабилета: один перелёт, класс, пассажиры, штрихкод, депозит за каждого |
 | `index.html` | Стартовая страница: выбор страницы, проверки, темы, данных и цены |
 | `design-system/` | Общая библиотека: `tokens.css`, `base.css`, `components.css`, `ui.js`, витрина `components.html`, правила `GUIDE.md` |
 | `tools/` | `design-lint.js`, `check-locales.js`, `check.js` (перед push), `style-snapshot.js` (регрессия стилей) |
@@ -25,10 +29,12 @@ http://localhost:5173).
 
 - Старт: `/index.html`. Выбери настройки и нажми «Open page»; логотип на странице
   возвращает назад с тем же выбором.
-- Эталон: `/reference/index.html`, `/reference/table.html`, `/transfer/index.html`.
+- Эталон: `/reference/index.html`, `/reference/table.html`, `/transfer/index.html`,
+  `/cruise/index.html`, `/flight/index.html`.
 - Витрина: `/design-system/components.html`.
-- Параметры превью: `?theme=gray|direct|reserve|platinum&data=full|limited|nothing&price=paid|free&state=awaiting|cancelled&lang=de&check=off|pass|code|captcha|captcha-error`.
-  На странице столика ещё `&visit=full|notime|noguests|none`.
+- Параметры превью: `?theme=gray|direct|reserve|platinum&data=full|limited|nothing&price=paid|free&deposit=70&state=awaiting|cancelled&lang=de&check=off|pass|code|captcha|captcha-error`.
+  На странице столика ещё `&visit=full|notime|noguests|none`, у круиза и
+  авиабилета `&share=1` (ссылка «For others» для другого человека).
 
 ## Правила продукта
 

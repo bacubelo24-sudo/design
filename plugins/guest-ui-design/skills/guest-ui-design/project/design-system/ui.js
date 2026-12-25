@@ -36,6 +36,84 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 // Any value can be missing: null, undefined and '' mean "no data"
 const has = (v) => v !== null && v !== undefined && v !== '';
 
+/* ---------- What a guest may type ---------- */
+/* Call guardInput(e, maxDigits) from the form's input handler. A key press that can never be right is refused, so the
+   field simply takes no more. Pasted and autofilled names and phones are cleaned and cut to fit; a pasted email is
+   never rewritten, because dropping a character would turn it into someone else's address: the field shows an error.
+   Plain length limits stay in maxlength. */
+// The standard allows 64 characters before the @ and 254 in all; both get 20 spare. The total is also in maxlength
+const EMAIL_MAX = { local: 64 + 20, total: 254 + 20 };
+const emailTooLong = (v) => v.length > EMAIL_MAX.total || v.split('@')[0].length > EMAIL_MAX.local;
+const EMAIL_STRAY = /[^A-Za-z0-9._@-]/;
+// One @, not first; no edge or double dots; in the domain no underscore and no hyphen next to a dot
+function emailShapeOk(v) {
+  const [local, domain, ...more] = v.split('@');
+  if (more.length || local.length > EMAIL_MAX.local || /^\.|\.\./.test(local)) return false;
+  return domain === undefined || (local !== '' && !local.endsWith('.') && !/^[.-]|\.[.-]|-\.|_/.test(domain));
+}
+// The same letter three times in a row is no name ("III" is); a fourth one is not taken at all
+const NAME_RUN = /([\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}])\1{3,}/iu;
+const nameLooksOdd = (v) => /([\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}])\1{2}/iu.test(v.replace(/(?<!\p{L})III(?!\p{L})/gu, ''));
+const NAME_STRAY = /[^\p{L}\p{M} '’.-]/u;
+const countDigits = (v) => v.replace(/\D/g, '').length;
+// A number typed with its country code may be longer; the page then asks to drop the code
+const digitLimit = (v, max) => (v.trim().startsWith('+') ? max + 3 : max);
+const INPUT_RULES = {
+  name: {
+    clean: (v) => v.replace(/[^\p{L}\p{M} '’.-]/gu, '').replace(/ {2,}/g, ' ').replace(/^[ '’.-]+/, ''),
+    fits: (v) => !NAME_RUN.test(v),
+    cut: (v) => v.replace(new RegExp(NAME_RUN, 'giu'), (run, ch) => run.slice(0, ch.length * 3)),
+  },
+  phone: {
+    clean: (v) => v.replace(/[^\d +()-]/g, '').replace(/ {2,}/g, ' '),
+    fits: (v, max) => countDigits(v) <= digitLimit(v, max),
+    cut: (v, max) => { let left = digitLimit(v, max); return v.replace(/\d/g, (d) => (left-- > 0 ? d : '')).trim(); },
+  },
+  email: { clean: (v) => v.replace(/\s/g, ''), fits: emailShapeOk },
+};
+// The field as it was before the key press
+let typedFrom = null;
+document.addEventListener('beforeinput', (e) => {
+  const el = e.target;
+  typedFrom = el.matches?.('input') ? { el, value: el.value, caret: el.selectionStart } : null;
+}, true);
+// A full email takes no more key presses, whatever else is wrong with it. True when the key was refused
+function holdEmail(e) {
+  const el = e.target;
+  const was = typedFrom?.el === el ? typedFrom : null;
+  const added = was ? el.value.length - was.value.length : 0;
+  if (added !== 1 || /Paste|Drop|Replacement/.test(e.inputType) || !emailTooLong(el.value)) return false;
+  el.value = was.value;
+  el.setSelectionRange(was.caret, was.caret);
+  return true;
+}
+// Returns true when an email or a name got a character that is not allowed
+function guardInput(e, maxDigits) {
+  const el = e.target;
+  const rule = INPUT_RULES[el.hasAttribute('data-name') ? 'name' : el.name === 'phone' ? 'phone' : el.name === 'email' ? 'email' : ''];
+  if (rule === INPUT_RULES.email && holdEmail(e)) return EMAIL_STRAY.test(el.value);
+  const was = typedFrom?.el === el ? typedFrom : null;
+  typedFrom = null;
+  if (!rule || e.inputType?.startsWith('delete') || e.inputType?.startsWith('history')) return false;
+  const put = (v, caret) => {
+    if (v === el.value) return;
+    el.value = v;
+    el.setSelectionRange(caret, caret);
+  };
+  const oneKey = was && !/Paste|Drop|Replacement/.test(e.inputType) && el.value.length - was.value.length <= 1;
+  const strayInName = rule === INPUT_RULES.name && NAME_STRAY.test(el.value);
+  put(rule.clean(el.value), rule.clean(el.value.slice(0, el.selectionStart)).length);
+  if (rule === INPUT_RULES.email && EMAIL_STRAY.test(el.value)) {
+    const added = !was || el.value.replace(/[A-Za-z0-9._@-]/g, '').length > was.value.replace(/[A-Za-z0-9._@-]/g, '').length;
+    if (added && oneKey) put(was.value, was.caret);
+    return added;
+  }
+  if (rule.fits(el.value, maxDigits)) return strayInName;
+  if (oneKey && (rule.cut || rule.fits(was.value, maxDigits))) put(was.value, was.caret);
+  else if (rule.cut) put(rule.cut(el.value, maxDigits), el.value.length);
+  return strayInName;
+}
+
 /* ---------- Scrolling ---------- */
 /* Smooth page scroll of our own. The browser's behavior:'smooth' turns instant
    when the system has animations off (Windows does this), so the guest would

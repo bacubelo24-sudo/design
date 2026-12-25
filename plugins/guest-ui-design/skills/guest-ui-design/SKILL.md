@@ -1,6 +1,6 @@
 ---
 name: guest-ui-design
-description: Утверждённый дизайн гостевых страниц Channel Manager (подтверждение брони номера, столика и трансфера, оплата, проверка посетителя, поддержка, документы) — готовая дизайн-система, эталонные страницы, 41 язык, линтер и проверка перед push. Ставит всё в проект одной командой и ведёт сборку любого нового экрана так, чтобы он был идентичен эталону без правок. Use ONLY when the task changes what the guest sees: creating, changing or reviewing a guest-facing page, screen, dialog, component, style or on-screen text of the guest site, or setting up this design in a project. Do NOT use for backend or API logic, webhooks, Stripe server code, databases, the Telegram bot, scripts, deploys or tests that do not touch the guest UI — even in a project where this design is installed.
+description: Утверждённый дизайн гостевых страниц Channel Manager (подтверждение брони номера, столика, трансфера, круиза и авиабилета, оплата, проверка посетителя, поддержка, документы) — готовая дизайн-система, эталонные страницы, 41 язык, линтер и проверка перед push. Ставит всё в проект одной командой и ведёт сборку любого нового экрана так, чтобы он был идентичен эталону без правок. Use ONLY when the task changes what the guest sees: creating, changing or reviewing a guest-facing page, screen, dialog, component, style or on-screen text of the guest site, or setting up this design in a project. Do NOT use for backend or API logic, webhooks, Stripe server code, databases, the Telegram bot, scripts, deploys or tests that do not touch the guest UI — even in a project where this design is installed.
 ---
 
 # Дизайн гостевого сайта Channel Manager
@@ -33,8 +33,8 @@ UI-части.
    ```
    node "<SKILL>/install.js" "<корень проекта>"
    ```
-   - Установщик копирует `design-system/`, `reference/`, `transfer/`, `tools/`,
-     `index.html`, `.githooks/`, правила `CLAUDE.md`, агента `ui-reviewer`, хук линтера и
+   - Установщик копирует `design-system/`, `reference/`, `transfer/`, `cruise/`,
+     `flight/`, `tools/`, `index.html`, `.githooks/`, правила `CLAUDE.md`, агента `ui-reviewer`, хук линтера и
      отключение мешающих скиллов в `.claude/settings.json`.
    - Своё у проекта он не перезаписывает. Файлы, которые отличаются от
      утверждённых, он перечисляет как **CONFLICTS**. Покажи их пользователю и
@@ -57,19 +57,21 @@ UI-части.
 - `/reference/index.html?check=off` — бронь номера;
 - `/reference/table.html?check=off` — бронь столика;
 - `/transfer/index.html?check=off` — трансфер;
+- `/cruise/index.html?check=off` — билеты на круиз;
+- `/flight/index.html?check=off` — авиабилеты;
 - `/design-system/components.html` — витрина всех компонентов и состояний.
 
 Параметры превью: `theme=gray|direct|reserve|platinum`,
-`data=full|limited|nothing`, `price=paid|free`, `state=awaiting|cancelled`,
+`data=full|limited|nothing`, `price=paid|free`, `deposit=70`, `state=awaiting|cancelled`,
 `lang=de`, `check=off|pass|code|captcha|captcha-error`, для столика ещё
-`visit=full|notime|noguests|none`.
+`visit=full|notime|noguests|none`, для круиза и авиабилета `share=1`.
 
 ## Шаг 2. Понять запрос
 
 Из промпта определи:
 
-- **что за экран** и на какой эталон он похож больше всего (номер, столик или
-  трансфер);
+- **что за экран** и на какой эталон он похож больше всего (номер, столик,
+  трансфер, круиз или авиабилет);
 - **какие данные** приходят и что из них может отсутствовать (любое поле);
 - **раскладку**:
   - мало данных (поиск, ввод кода, короткий список, одно сообщение) —
@@ -218,13 +220,27 @@ UI-части.
   заявляй идентичность до пикселя без снимка.
 
 - **Трансфер** — копия `transfer/`: маршрут `.route`, под ним дата, время и
-  пассажиры в `.stay.stay--visit`. Фото и число мест багажа на карточке не
-  показывай; багаж меняют только в окне изменений.
-- **Цена 0 с минимальным депозитом**: показывай сумму депозита с подписью
-  «Deposit» (`panelTotal()` в эталоне), а не €0.00.
-- **Переводы трансфера.** 50 старых ключей `transfer.*` (например
-  `transfer.pickupDate`) в 40 языках пока на английском. `check-locales.js` это
-  не ловит. Перед выпуском страницы для гостей их нужно перевести.
+  пассажиры в `.stay.stay--visit`. Фото и багажа на странице нет.
+- **Круиз** — копия `cruise/`: даты, каюта и число пассажиров выбираются на
+  карточке. **Авиабилет** — копия `flight/`: один перелёт, класс и число
+  пассажиров на карточке, на месте фото штрихкод. В репозитории лежит только
+  образец `barcode-sample.svg`; настоящий приходит с сервера в поле `barcode`,
+  нет его — блок скрыт. Запроса на смену дат на обеих страницах нет.
+- **«For others»** (круиз и авиабилет): кнопка берёт у сервера новую ссылку
+  (`POST /booking/share` → `{ url }`) с другим ID брони, без данных клиента,
+  класса и числа пассажиров. Телефон открывает системное окно «Поделиться».
+- **После оплаты**: когда сервер сообщил о вебхуке Stripe, вызови
+  `paymentReceived()` в `app.js`. Она меняет статус и показывает зелёное
+  сообщение. Проверка вебхука остаётся на сервере.
+- **Ограничения ввода** уже есть в эталоне (`guardInput()` в `ui.js`, числа в
+  GUIDE, «Ограничения ввода»). Сервер должен проверять те же пределы сам.
+- **Депозит**: гость платит большее из двух — цену или минимальный депозит. Если
+  платится депозит, показывай его сумму с подписью «Deposit» (`panelTotal()` в
+  эталоне), а не €0.00. В круизе и авиабилете он считается за каждого пассажира
+  с коэффициентом класса или каюты.
+- **Переводы.** Все тексты страниц переведены на 41 язык. На английском остаются
+  документы (`legal.js`) и заголовок вкладки. `check-locales.js` проверяет
+  ключи, но не то, что текст действительно переведён.
 
 ## Улучшение скилла (из любого проекта)
 
@@ -250,7 +266,7 @@ UI-части.
    - Если её нет, спроси, куда положить копию, и склонируй:
      `git clone https://github.com/bacubelo24-sudo/design.git <папка>`.
 3. Внеси изменение в репозиторий скилла.
-   - Общие файлы (`design-system/`, `reference/`, `tools/`, `GUIDE.md`,
+   - Общие файлы (`design-system/`, папки страниц, `tools/`, `GUIDE.md`,
      правила `CLAUDE.md`, агент) копируй в
      `plugins/guest-ui-design/skills/guest-ui-design/project/` по тем же путям.
      Это единственный случай, когда `project/` правят напрямую. Исходный

@@ -15,7 +15,8 @@ model: sonnet
 3. `design-system/components.css` и `tokens.css` — какие компоненты и токены
    уже есть. Сверяйся с ними, а не с памятью.
 4. Изменённые файлы из промпта. Для сравнения открой похожее место в эталоне
-   `reference/index.html`, `reference/table.html`, `transfer/index.html` и их `app.js`.
+   `reference/index.html`, `reference/table.html`, `transfer/index.html`,
+   `cruise/index.html`, `flight/index.html` и их `app.js`.
 
 ## Чек-лист
 

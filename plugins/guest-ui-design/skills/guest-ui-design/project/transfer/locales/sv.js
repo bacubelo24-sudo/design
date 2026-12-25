@@ -38,6 +38,8 @@ MESSAGES['sv'] = {
   'pay.declined': "Din betalning nekades. Prova ett annat betalsätt.",
   'pay.minDeposit': "Minsta deposition är {amount}. Beloppet reserveras och återbetalas vid utcheckning.",
   'pay.split': "Beloppet överstiger maxgränsen per transaktion på {amount} för den här metoden. Betalningen delas upp i flera delar.",
+  'pay.done': "Betalningen är genomförd.",
+  'pay.doneEmail': "Du får en bekräftelse till den angivna e-postadressen. För återbetalning vid avbokning kontaktar du oss via uppgifterna i mejlet.",
   'pay.depositLabel': "Deposition",
   'table.status.awaiting.title': "Bekräfta ditt bord",
   'table.status.confirmed.title': "Ditt bord är bekräftat",
@@ -187,8 +189,10 @@ MESSAGES['sv'] = {
   'comment.placeholder': "Till exempel: vi anländer runt 22:00",
   'error.phone': "Ange ett telefonnummer med landskod, till exempel +46 70 123 45 67.",
   'error.email': "Ange en e-postadress, till exempel namn@exempel.se.",
+  'error.emailChars': "Använd bara latinska bokstäver, siffror, punkter, bindestreck och understreck.",
   'error.emailTypo': "Menade du {email}?",
   'error.name': "Använd bara bokstäver, utan siffror eller symboler.",
+  'error.nameOdd': "Namnet ser felaktigt ut. Kontrollera stavningen.",
   'error.phoneLength': "Kontrollera numret: det ska ha {min} till {max} siffror.",
   'gate.title': "Bekräfta ditt besök",
   'gate.text': "En snabb kontroll innan vi öppnar din bokning.",
@@ -248,73 +252,73 @@ MESSAGES['sv'] = {
 };
 
 Object.assign(MESSAGES["sv"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "Från",
+  "transfer.to": "Till",
+  "transfer.pickup": "Upphämtning",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Passagerare",
+  "transfer.luggage": "Bagage",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Totalt",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Rutt",
+  "transfer.cancelText": "Föraren meddelas direkt. Avbokningsvillkoren för din transfer gäller fortfarande.",
+  "transfer.status.awaiting.title": "Bekräfta din transfer",
+  "transfer.status.confirmed.title": "Din transfer är bekräftad",
+  "transfer.status.change.title": "Din förfrågan är hos föraren",
+  "transfer.status.cancelled.title": "Din transfer är avbokad",
+  "transfer.cancel.title": "Vill du avboka transfern?",
+  "transfer.cancel.sureText": "Det går inte att ångra. För att boka transfern igen använder du samma länk, och priset kan vara ett annat.",
+  "transfer.reinstate.title": "Välj en ny upphämtningstid för att återställa din transfer",
+  "transfer.toast.reinstated": "Transfern är återställd. Föraren bekräftar den",
+  "transfer.toast.paid": "Betalt. Transfern är bekräftad",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Hur vill du betala?",
+  "transfer.pdf.file": "Transferbekräftelse",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "other": "{n} passengers"
+    "one": "{n} passagerare",
+    "other": "{n} passagerare"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "other": "{n} bags"
+    "one": "{n} väska",
+    "other": "{n} väskor"
   }
 });
 
 Object.assign(MESSAGES["sv"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Tid",
+  "transfer.visit.pickTime": "Välj tid",
+  "transfer.time.morning": "Morgon",
+  "transfer.time.day": "Eftermiddag",
+  "transfer.time.evening": "Kväll",
+  "transfer.time.night": "Natt",
+  "transfer.error.date": "Välj ett datum.",
+  "transfer.error.time": "Välj en tid.",
+  "transfer.error.noChange": "Ändra datum eller tid för upphämtning, eller beskriv vad du vill ändra."
 });
 
 Object.assign(MESSAGES["sv"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Avboka transfern",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Lägg till passagerare",
+  "transfer.paxLess": "Färre passagerare",
+  "transfer.paxMore": "Fler passagerare",
+  "transfer.paxMax": "Upp till {count} passagerare kan bokas online.",
+  "transfer.bagsLess": "Mindre bagage",
+  "transfer.bagsMore": "Mer bagage",
+  "transfer.bagsMax": "Upp till {count} väskor kan bokas online."
 });
 
 Object.assign(MESSAGES["sv"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Hämtdatum",
+  "transfer.pickupTime": "Hämttid",
+  "transfer.pickDate": "Välj ett datum",
+  "transfer.error.pax": "Ange antal passagerare.",
 });
 
 Object.assign(MESSAGES["sv"], {

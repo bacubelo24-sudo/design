@@ -38,6 +38,8 @@ MESSAGES['uk'] = {
   'pay.declined': "Оплату відхилено. Спробуйте інший спосіб оплати.",
   'pay.minDeposit': "Мінімальний депозит — {amount}. Ця сума буде утримана й повернена під час виїзду.",
   'pay.split': "Сума платежу перевищує максимальний ліміт транзакції {amount} для цього способу. Платіж буде розділено на кілька частин.",
+  'pay.done': "Платіж пройшов успішно.",
+  'pay.doneEmail': "Ви отримаєте лист із підтвердженням на вказану пошту. Щоб повернути кошти в разі скасування, зв’яжіться з нами за контактами, вказаними в листі.",
   'pay.depositLabel': "Депозит",
   "table.status.awaiting.title": "Підтвердьте бронювання столика",
   "table.status.confirmed.title": "Ваш столик підтверджено",
@@ -191,8 +193,10 @@ MESSAGES['uk'] = {
   'comment.placeholder': "Наприклад, ми прибудемо близько 22:00",
   'error.phone': "Введіть номер телефону з кодом країни, наприклад +34 612 345 678.",
   'error.email': "Введіть адресу електронної пошти, наприклад name@example.com.",
+  'error.emailChars': "Використовуйте лише латинські літери, цифри, крапки, дефіси та підкреслення.",
   'error.emailTypo': "Можливо, ви мали на увазі {email}?",
   'error.name': "Використовуйте лише літери, без цифр і символів.",
+  'error.nameOdd': "Схоже, ім’я вказано неправильно. Перевірте написання.",
   'error.phoneLength': "Перевірте номер: він має містити від {min} до {max} цифр.",
   'gate.title': "Підтвердьте візит",
   'gate.text': "Коротка перевірка, перш ніж відкрити бронювання.",
@@ -252,77 +256,77 @@ MESSAGES['uk'] = {
 };
 
 Object.assign(MESSAGES["uk"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "Звідки",
+  "transfer.to": "Куди",
+  "transfer.pickup": "Подача",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Пасажири",
+  "transfer.luggage": "Багаж",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Разом",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Маршрут",
+  "transfer.cancelText": "Водія буде повідомлено одразу. Умови скасування вашого трансферу залишаються чинними.",
+  "transfer.status.awaiting.title": "Підтвердьте свій трансфер",
+  "transfer.status.confirmed.title": "Ваш трансфер підтверджено",
+  "transfer.status.change.title": "Ваш запит у водія",
+  "transfer.status.cancelled.title": "Ваш трансфер скасовано",
+  "transfer.cancel.title": "Скасувати цей трансфер?",
+  "transfer.cancel.sureText": "Цю дію не можна скасувати. Щоб знову забронювати цей трансфер, скористайтеся тим самим посиланням. Ціна може бути іншою.",
+  "transfer.reinstate.title": "Виберіть новий час подачі, щоб відновити трансфер",
+  "transfer.toast.reinstated": "Трансфер відновлено. Водій його підтвердить",
+  "transfer.toast.paid": "Сплачено. Трансфер підтверджено",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Як ви хочете оплатити?",
+  "transfer.pdf.file": "Підтвердження трансферу",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "few": "{n} passengers",
-    "many": "{n} passengers",
-    "other": "{n} passengers"
+    "one": "{n} пасажир",
+    "few": "{n} пасажири",
+    "many": "{n} пасажирів",
+    "other": "{n} пасажира"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "few": "{n} bags",
-    "many": "{n} bags",
-    "other": "{n} bags"
+    "one": "{n} місце",
+    "few": "{n} місця",
+    "many": "{n} місць",
+    "other": "{n} місця"
   }
 });
 
 Object.assign(MESSAGES["uk"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Час",
+  "transfer.visit.pickTime": "Виберіть час",
+  "transfer.time.morning": "Ранок",
+  "transfer.time.day": "День",
+  "transfer.time.evening": "Вечір",
+  "transfer.time.night": "Ніч",
+  "transfer.error.date": "Оберіть дату.",
+  "transfer.error.time": "Оберіть час.",
+  "transfer.error.noChange": "Змініть дату чи час подачі або опишіть, що хочете змінити."
 });
 
 Object.assign(MESSAGES["uk"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Скасувати трансфер",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Додати пасажирів",
+  "transfer.paxLess": "Менше пасажирів",
+  "transfer.paxMore": "Більше пасажирів",
+  "transfer.paxMax": "Онлайн можна забронювати до {count} пасажирів.",
+  "transfer.bagsLess": "Менше багажу",
+  "transfer.bagsMore": "Більше багажу",
+  "transfer.bagsMax": "Онлайн можна забронювати до {count} місць багажу."
 });
 
 Object.assign(MESSAGES["uk"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Дата подачі",
+  "transfer.pickupTime": "Час подачі",
+  "transfer.pickDate": "Виберіть дату",
+  "transfer.error.pax": "Вкажіть кількість пасажирів.",
 });
 
 Object.assign(MESSAGES["uk"], {

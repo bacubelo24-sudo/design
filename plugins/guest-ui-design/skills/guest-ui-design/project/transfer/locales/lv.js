@@ -38,6 +38,8 @@ MESSAGES['lv'] = {
   'pay.declined': "Jūsu maksājums tika noraidīts. Lūdzu, izmēģiniet citu maksājuma veidu.",
   'pay.minDeposit': "Minimālais depozīts ir {amount}. Šī summa tiks rezervēta un atgriezta izrakstoties.",
   'pay.split': "Summa pārsniedz šīs metodes maksimālo darījuma limitu {amount}. Maksājums tiks sadalīts vairākās daļās.",
+  'pay.done': "Maksājums ir veiksmīgi veikts.",
+  'pay.doneEmail': "Apstiprinājumu saņemsiet uz norādīto e-pasta adresi. Lai saņemtu atmaksu atcelšanas gadījumā, sazinieties ar mums, izmantojot e-pastā norādīto kontaktinformāciju.",
   'pay.depositLabel': "Depozīts",
   'table.status.awaiting.title': "Lūdzu, apstipriniet galdiņa rezervāciju",
   'table.status.confirmed.title': "Jūsu galdiņš ir apstiprināts",
@@ -189,8 +191,10 @@ MESSAGES['lv'] = {
   "comment.placeholder": "Piemēram, ieradīsimies ap 22:00",
   "error.phone": "Ievadiet tālruņa numuru ar valsts kodu, piemēram, +34 612 345 678.",
   "error.email": "Ievadiet e-pasta adresi, piemēram, vards@example.com.",
+  "error.emailChars": "Izmantojiet tikai latīņu burtus, ciparus, punktus, defises un pasvītras.",
   "error.emailTypo": "Vai domājāt {email}?",
   "error.name": "Izmantojiet tikai burtus, bez cipariem un simboliem.",
+  "error.nameOdd": "Šis vārds izskatās nepareizs. Pārbaudiet pareizrakstību.",
   "error.phoneLength": "Pārbaudiet numuru: tam jābūt no {min} līdz {max} cipariem.",
   "gate.title": "Apstipriniet apmeklējumu",
   "gate.text": "Ātra pārbaude, pirms atveram rezervāciju.",
@@ -250,75 +254,75 @@ MESSAGES['lv'] = {
 };
 
 Object.assign(MESSAGES["lv"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "No",
+  "transfer.to": "Uz",
+  "transfer.pickup": "Sagaidīšana",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Pasažieri",
+  "transfer.luggage": "Bagāža",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Kopā",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Maršruts",
+  "transfer.cancelText": "Vadītājs tiks informēts nekavējoties. Jūsu transfēra atcelšanas noteikumi paliek spēkā.",
+  "transfer.status.awaiting.title": "Lūdzu, apstipriniet savu transfēru",
+  "transfer.status.confirmed.title": "Jūsu transfērs ir apstiprināts",
+  "transfer.status.change.title": "Jūsu pieprasījums ir nodots vadītājam",
+  "transfer.status.cancelled.title": "Jūsu transfērs ir atcelts",
+  "transfer.cancel.title": "Vai atcelt šo transfēru?",
+  "transfer.cancel.sureText": "Šo darbību nevar atsaukt. Lai vēlreiz rezervētu šo transfēru, izmantojiet to pašu saiti; cena var atšķirties.",
+  "transfer.reinstate.title": "Izvēlieties jaunu sagaidīšanas laiku, lai atjaunotu transfēru",
+  "transfer.toast.reinstated": "Transfērs atjaunots. Vadītājs to apstiprinās",
+  "transfer.toast.paid": "Samaksāts. Transfērs apstiprināts",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Kā vēlaties maksāt?",
+  "transfer.pdf.file": "Transfēra apstiprinājums",
   "transfer.pax": {
-    "zero": "{n} passengers",
-    "one": "{n} passenger",
-    "other": "{n} passengers"
+    "zero": "{n} pasažieru",
+    "one": "{n} pasažieris",
+    "other": "{n} pasažieri"
   },
   "transfer.bags": {
-    "zero": "{n} bags",
-    "one": "{n} bag",
-    "other": "{n} bags"
+    "zero": "{n} somu",
+    "one": "{n} soma",
+    "other": "{n} somas"
   }
 });
 
 Object.assign(MESSAGES["lv"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Laiks",
+  "transfer.visit.pickTime": "Izvēlieties laiku",
+  "transfer.time.morning": "Rīts",
+  "transfer.time.day": "Diena",
+  "transfer.time.evening": "Vakars",
+  "transfer.time.night": "Nakts",
+  "transfer.error.date": "Izvēlieties datumu.",
+  "transfer.error.time": "Izvēlieties laiku.",
+  "transfer.error.noChange": "Mainiet sagaidīšanas datumu vai laiku vai aprakstiet, ko vēlaties mainīt."
 });
 
 Object.assign(MESSAGES["lv"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Atcelt transfēru",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Pievienot pasažierus",
+  "transfer.paxLess": "Mazāk pasažieru",
+  "transfer.paxMore": "Vairāk pasažieru",
+  "transfer.paxMax": "Tiešsaistē var rezervēt ne vairāk kā {count} pasažierus.",
+  "transfer.bagsLess": "Mazāk bagāžas",
+  "transfer.bagsMore": "Vairāk bagāžas",
+  "transfer.bagsMax": "Tiešsaistē var rezervēt ne vairāk kā {count} bagāžas vienības."
 });
 
 Object.assign(MESSAGES["lv"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Datums",
+  "transfer.pickupTime": "Laiks",
+  "transfer.pickDate": "Izvēlieties datumu",
+  "transfer.error.pax": "Norādiet pasažieru skaitu.",
 });
 
 Object.assign(MESSAGES["lv"], {

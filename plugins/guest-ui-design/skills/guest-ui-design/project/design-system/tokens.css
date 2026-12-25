@@ -24,6 +24,10 @@
   --c-note: #8a4b00;
   --c-note-soft: #fcefd9;
   --c-note-icon: #d9820f;
+  /* Payment received (green) */
+  --c-ok: #1d5e2f;
+  --c-ok-soft: #e4f3e7;
+  --c-ok-icon: #1e7e34;
   /* "Recommended" badge on an option */
   --c-badge: #1e7e34;
   /* Third-party marks keep their own colours */

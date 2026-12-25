@@ -38,6 +38,8 @@ MESSAGES['bg'] = {
   'pay.declined': "Плащането ви беше отказано. Опитайте с друг начин на плащане.",
   'pay.minDeposit': "Минималният депозит е {amount}. Сумата се блокира и се връща при напускане.",
   'pay.split': "Сумата надвишава максималния лимит за транзакция от {amount} за този метод. Плащането ще бъде разделено на няколко части.",
+  'pay.done': "Плащането беше успешно.",
+  'pay.doneEmail': "Ще получите имейл с потвърждение на посочения адрес. За възстановяване на сумата при отмяна се свържете с нас чрез контактите в имейла.",
   'pay.depositLabel': "Депозит",
   "table.status.awaiting.title": "Моля, потвърдете масата си",
   "table.status.confirmed.title": "Масата ви е потвърдена",
@@ -187,8 +189,10 @@ MESSAGES['bg'] = {
   'comment.placeholder': "Например, ще пристигнем около 22:00",
   'error.phone': "Въведете телефонен номер с кода на държавата, например +34 612 345 678.",
   'error.email': "Въведете имейл адрес, например name@example.com.",
+  'error.emailChars': "Използвайте само латински букви, цифри, точки, тирета и долни черти.",
   'error.emailTypo': "Имахте ли предвид {email}?",
   'error.name': "Използвайте само букви, без цифри и символи.",
+  'error.nameOdd': "Името изглежда неправилно. Проверете изписването.",
   'error.phoneLength': "Проверете номера: трябва да има от {min} до {max} цифри.",
   'gate.title': "Потвърдете посещението",
   'gate.text': "Кратка проверка, преди да отворим резервацията.",
@@ -248,73 +252,73 @@ MESSAGES['bg'] = {
 };
 
 Object.assign(MESSAGES["bg"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "От",
+  "transfer.to": "До",
+  "transfer.pickup": "Вземане",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Пътници",
+  "transfer.luggage": "Багаж",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Общо",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Маршрут",
+  "transfer.cancelText": "Шофьорът ще бъде уведомен веднага. Условията за анулиране на трансфера остават в сила.",
+  "transfer.status.awaiting.title": "Потвърдете своя трансфер",
+  "transfer.status.confirmed.title": "Вашият трансфер е потвърден",
+  "transfer.status.change.title": "Заявката ви е при шофьора",
+  "transfer.status.cancelled.title": "Вашият трансфер е анулиран",
+  "transfer.cancel.title": "Да се анулира ли трансферът?",
+  "transfer.cancel.sureText": "Това не може да бъде отменено. За да резервирате трансфера отново, ще използвате същия линк, а цената може да е различна.",
+  "transfer.reinstate.title": "Изберете нов час на вземане, за да възстановите трансфера",
+  "transfer.toast.reinstated": "Трансферът е възстановен. Шофьорът ще го потвърди",
+  "transfer.toast.paid": "Платено. Трансферът е потвърден",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Как искате да платите?",
+  "transfer.pdf.file": "Потвърждение за трансфер",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "other": "{n} passengers"
+    "one": "{n} пътник",
+    "other": "{n} пътници"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "other": "{n} bags"
+    "one": "{n} багаж",
+    "other": "{n} багажа"
   }
 });
 
 Object.assign(MESSAGES["bg"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Час",
+  "transfer.visit.pickTime": "Изберете час",
+  "transfer.time.morning": "Сутрин",
+  "transfer.time.day": "Обед",
+  "transfer.time.evening": "Вечер",
+  "transfer.time.night": "Нощ",
+  "transfer.error.date": "Изберете дата.",
+  "transfer.error.time": "Изберете час.",
+  "transfer.error.noChange": "Променете датата или часа на вземане или опишете какво искате да промените."
 });
 
 Object.assign(MESSAGES["bg"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Анулирай трансфера",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Добавете пътници",
+  "transfer.paxLess": "По-малко пътници",
+  "transfer.paxMore": "Повече пътници",
+  "transfer.paxMax": "Онлайн могат да се резервират до {count} пътници.",
+  "transfer.bagsLess": "По-малко багаж",
+  "transfer.bagsMore": "Повече багаж",
+  "transfer.bagsMax": "Онлайн могат да се резервират до {count} багажа."
 });
 
 Object.assign(MESSAGES["bg"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Дата на вземане",
+  "transfer.pickupTime": "Час на вземане",
+  "transfer.pickDate": "Изберете дата",
+  "transfer.error.pax": "Посочете броя на пътниците.",
 });
 
 Object.assign(MESSAGES["bg"], {

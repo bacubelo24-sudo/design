@@ -38,6 +38,8 @@ MESSAGES['hu'] = {
   'pay.declined': "A fizetést elutasították. Próbálj másik fizetési módot.",
   'pay.minDeposit': "A minimális kaució {amount}. Ezt az összeget zároljuk, és kijelentkezéskor visszakapod.",
   'pay.split': "Az összeg meghaladja az ennél a módnál érvényes {amount} tranzakciós limitet. A fizetés több részletben történik.",
+  'pay.done': "A fizetés sikeres volt.",
+  'pay.doneEmail': "A megadott címre visszaigazoló e-mailt küldünk. Ha lemondás esetén visszatérítést kér, lépjen velünk kapcsolatba az e-mailben található elérhetőségeken.",
   'pay.depositLabel': "Kaució",
   'table.status.awaiting.title': "Kérjük, erősítse meg asztalfoglalását",
   'table.status.confirmed.title': "Az asztala megerősítve",
@@ -187,8 +189,10 @@ MESSAGES['hu'] = {
   'comment.placeholder': "Például: 22:00 körül érkezünk",
   'error.phone': "Adja meg a telefonszámot országhívószámmal, például +36 20 123 4567.",
   'error.email': "Adjon meg egy e-mail-címet, például nev@example.com.",
+  'error.emailChars': "Csak latin betűket, számjegyeket, pontot, kötőjelet és aláhúzásjelet használjon.",
   'error.emailTypo': "Erre gondolt: {email}?",
   'error.name': "Csak betűket használjon, számjegyek és jelek nélkül.",
+  'error.nameOdd': "Ez a név hibásnak tűnik. Ellenőrizze az írásmódot.",
   'error.phoneLength': "Ellenőrizze a számot: {min}–{max} számjegyből kell állnia.",
   'gate.title': "Látogatás ellenőrzése",
   'gate.text': "Gyors ellenőrzés, mielőtt megnyitjuk a foglalást.",
@@ -248,73 +252,73 @@ MESSAGES['hu'] = {
 };
 
 Object.assign(MESSAGES["hu"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "Honnan",
+  "transfer.to": "Hova",
+  "transfer.pickup": "Felvétel",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Utasok",
+  "transfer.luggage": "Poggyász",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Összesen",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Útvonal",
+  "transfer.cancelText": "A sofőrt azonnal értesítjük. A transzfer lemondási feltételei továbbra is érvényesek.",
+  "transfer.status.awaiting.title": "Erősítse meg a transzferét",
+  "transfer.status.confirmed.title": "A transzfere megerősítve",
+  "transfer.status.change.title": "A kérése a sofőrnél van",
+  "transfer.status.cancelled.title": "A transzfere lemondva",
+  "transfer.cancel.title": "Lemondja ezt a transzfert?",
+  "transfer.cancel.sureText": "Ez nem vonható vissza. A transzfer újbóli foglalásához ugyanezt a linket kell használnia, és az ár eltérő lehet.",
+  "transfer.reinstate.title": "Válasszon új felvételi időpontot a transzfer visszaállításához",
+  "transfer.toast.reinstated": "Transzfer visszaállítva. A sofőr megerősíti",
+  "transfer.toast.paid": "Kifizetve. Transzfer megerősítve",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Hogyan szeretne fizetni?",
+  "transfer.pdf.file": "Transzfer visszaigazolása",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "other": "{n} passengers"
+    "one": "{n} utas",
+    "other": "{n} utas"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "other": "{n} bags"
+    "one": "{n} poggyász",
+    "other": "{n} poggyász"
   }
 });
 
 Object.assign(MESSAGES["hu"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Időpont",
+  "transfer.visit.pickTime": "Válasszon időpontot",
+  "transfer.time.morning": "Reggel",
+  "transfer.time.day": "Délután",
+  "transfer.time.evening": "Este",
+  "transfer.time.night": "Éjszaka",
+  "transfer.error.date": "Válasszon dátumot.",
+  "transfer.error.time": "Válasszon időpontot.",
+  "transfer.error.noChange": "Módosítsa a felvétel dátumát vagy időpontját, vagy írja le, min szeretne változtatni."
 });
 
 Object.assign(MESSAGES["hu"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Transzfer lemondása",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Utasok megadása",
+  "transfer.paxLess": "Kevesebb utas",
+  "transfer.paxMore": "Több utas",
+  "transfer.paxMax": "Online legfeljebb {count} utas foglalható.",
+  "transfer.bagsLess": "Kevesebb poggyász",
+  "transfer.bagsMore": "Több poggyász",
+  "transfer.bagsMax": "Online legfeljebb {count} poggyász foglalható."
 });
 
 Object.assign(MESSAGES["hu"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Felvétel dátuma",
+  "transfer.pickupTime": "Felvétel időpontja",
+  "transfer.pickDate": "Válasszon dátumot",
+  "transfer.error.pax": "Adja meg az utasok számát.",
 });
 
 Object.assign(MESSAGES["hu"], {

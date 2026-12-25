@@ -38,6 +38,8 @@ MESSAGES['ms'] = {
   'pay.declined': "Pembayaran anda ditolak. Sila cuba kaedah pembayaran lain.",
   'pay.minDeposit': "Deposit minimum ialah {amount}. Jumlah ini ditahan dan dipulangkan semasa daftar keluar.",
   'pay.split': "Jumlah bayaran melebihi had maksimum transaksi {amount} untuk kaedah ini. Bayaran akan dibahagikan kepada beberapa bahagian.",
+  'pay.done': "Pembayaran anda berjaya.",
+  'pay.doneEmail': "Anda akan menerima e-mel pengesahan di alamat yang diberikan. Untuk bayaran balik jika anda membatalkan, hubungi kami melalui maklumat dalam e-mel itu.",
   'pay.depositLabel': "Deposit",
   'table.status.awaiting.title': "Sila sahkan meja anda",
   'table.status.confirmed.title': "Meja anda telah disahkan",
@@ -187,8 +189,10 @@ MESSAGES['ms'] = {
   "comment.placeholder": "Contohnya, kami tiba sekitar pukul 22:00",
   "error.phone": "Masukkan nombor telefon beserta kod negara, contohnya +34 612 345 678.",
   "error.email": "Masukkan alamat e-mel, contohnya nama@contoh.com.",
+  "error.emailChars": "Gunakan huruf Latin, digit, titik, tanda sempang dan garis bawah sahaja.",
   "error.emailTypo": "Adakah maksud anda {email}?",
   "error.name": "Gunakan huruf sahaja, tanpa digit atau simbol.",
+  "error.nameOdd": "Nama ini nampaknya salah. Semak ejaannya.",
   "error.phoneLength": "Semak nombor: ia mesti mempunyai {min} hingga {max} digit.",
   "gate.title": "Sahkan lawatan anda",
   "gate.text": "Semakan ringkas sebelum kami membuka tempahan anda.",
@@ -248,71 +252,71 @@ MESSAGES['ms'] = {
 };
 
 Object.assign(MESSAGES["ms"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "Dari",
+  "transfer.to": "Ke",
+  "transfer.pickup": "Pengambilan",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Penumpang",
+  "transfer.luggage": "Bagasi",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Jumlah",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Laluan",
+  "transfer.cancelText": "Pemandu akan dimaklumkan dengan segera. Syarat pembatalan pemindahan anda masih terpakai.",
+  "transfer.status.awaiting.title": "Sila sahkan pemindahan anda",
+  "transfer.status.confirmed.title": "Pemindahan anda telah disahkan",
+  "transfer.status.change.title": "Permintaan anda ada pada pemandu",
+  "transfer.status.cancelled.title": "Pemindahan anda dibatalkan",
+  "transfer.cancel.title": "Batalkan pemindahan ini?",
+  "transfer.cancel.sureText": "Tindakan ini tidak boleh dibuat asal. Untuk menempah pemindahan ini semula, anda perlu menggunakan pautan yang sama dan harganya mungkin berbeza.",
+  "transfer.reinstate.title": "Pilih masa pengambilan baharu untuk memulihkan pemindahan anda",
+  "transfer.toast.reinstated": "Pemindahan dipulihkan. Pemandu akan mengesahkannya",
+  "transfer.toast.paid": "Telah dibayar. Pemindahan disahkan",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Bagaimanakah anda mahu membayar?",
+  "transfer.pdf.file": "Pengesahan pemindahan",
   "transfer.pax": {
-    "other": "{n} passengers"
+    "other": "{n} penumpang"
   },
   "transfer.bags": {
-    "other": "{n} bags"
+    "other": "{n} beg"
   }
 });
 
 Object.assign(MESSAGES["ms"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Masa",
+  "transfer.visit.pickTime": "Pilih masa",
+  "transfer.time.morning": "Pagi",
+  "transfer.time.day": "Tengah hari",
+  "transfer.time.evening": "Malam",
+  "transfer.time.night": "Lewat malam",
+  "transfer.error.date": "Pilih tarikh.",
+  "transfer.error.time": "Pilih masa.",
+  "transfer.error.noChange": "Tukar tarikh atau masa pengambilan, atau terangkan perkara yang anda mahu ubah."
 });
 
 Object.assign(MESSAGES["ms"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Batalkan pemindahan",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Tambah penumpang",
+  "transfer.paxLess": "Kurangkan penumpang",
+  "transfer.paxMore": "Lebih ramai penumpang",
+  "transfer.paxMax": "Sehingga {count} penumpang boleh ditempah dalam talian.",
+  "transfer.bagsLess": "Kurangkan bagasi",
+  "transfer.bagsMore": "Tambah bagasi",
+  "transfer.bagsMax": "Sehingga {count} beg boleh ditempah dalam talian."
 });
 
 Object.assign(MESSAGES["ms"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Tarikh ambil",
+  "transfer.pickupTime": "Masa ambil",
+  "transfer.pickDate": "Pilih tarikh",
+  "transfer.error.pax": "Tambah bilangan penumpang.",
 });
 
 Object.assign(MESSAGES["ms"], {

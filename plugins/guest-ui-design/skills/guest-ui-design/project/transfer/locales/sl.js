@@ -38,6 +38,8 @@ MESSAGES['sl'] = {
   'pay.declined': "Vaše plačilo je bilo zavrnjeno. Poskusite z drugim načinom plačila.",
   'pay.minDeposit': "Najmanjši polog je {amount}. Znesek bo zadržan in vrnjen ob odjavi.",
   'pay.split': "Znesek presega najvišjo omejitev transakcije {amount} za ta način. Plačilo bo razdeljeno na več delov.",
+  'pay.done': "Plačilo je bilo uspešno.",
+  'pay.doneEmail': "Potrditev boste prejeli na navedeni e-poštni naslov. Za vračilo denarja ob odpovedi nam pišite ali pokličite na kontakte iz e-pošte.",
   'pay.depositLabel': "Polog",
   'table.status.awaiting.title': "Prosimo, potrdite rezervacijo mize",
   'table.status.confirmed.title': "Vaša miza je potrjena",
@@ -191,8 +193,10 @@ MESSAGES['sl'] = {
   "comment.placeholder": "Na primer, prispemo okoli 22:00",
   "error.phone": "Vnesite telefonsko številko s klicno kodo države, na primer +34 612 345 678.",
   "error.email": "Vnesite e-poštni naslov, na primer name@example.com.",
+  "error.emailChars": "Uporabite samo latinične črke, števke, pike, vezaje in podčrtaje.",
   "error.emailTypo": "Ste mislili {email}?",
   "error.name": "Uporabite samo črke, brez števk in simbolov.",
+  "error.nameOdd": "To ime je videti napačno. Preverite zapis.",
   "error.phoneLength": "Preverite številko: imeti mora od {min} do {max} števk.",
   "gate.title": "Potrdite obisk",
   "gate.text": "Hitro preverjanje, preden odpremo rezervacijo.",
@@ -252,77 +256,77 @@ MESSAGES['sl'] = {
 };
 
 Object.assign(MESSAGES["sl"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "Od",
+  "transfer.to": "Do",
+  "transfer.pickup": "Prevzem",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Potniki",
+  "transfer.luggage": "Prtljaga",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Skupaj",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Pot",
+  "transfer.cancelText": "Voznik bo takoj obveščen. Pogoji odpovedi vašega prevoza še vedno veljajo.",
+  "transfer.status.awaiting.title": "Potrdite svoj prevoz",
+  "transfer.status.confirmed.title": "Vaš prevoz je potrjen",
+  "transfer.status.change.title": "Vaša zahteva je pri vozniku",
+  "transfer.status.cancelled.title": "Vaš prevoz je preklican",
+  "transfer.cancel.title": "Želite preklicati ta prevoz?",
+  "transfer.cancel.sureText": "Tega ni mogoče razveljaviti. Za ponovno rezervacijo prevoza boste uporabili isto povezavo, cena pa je lahko drugačna.",
+  "transfer.reinstate.title": "Izberite novo uro prevzema, da obnovite prevoz",
+  "transfer.toast.reinstated": "Prevoz je obnovljen. Voznik ga bo potrdil",
+  "transfer.toast.paid": "Plačano. Prevoz je potrjen",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Kako želite plačati?",
+  "transfer.pdf.file": "Potrditev prevoza",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "two": "{n} passengers",
-    "few": "{n} passengers",
-    "other": "{n} passengers"
+    "one": "{n} potnik",
+    "two": "{n} potnika",
+    "few": "{n} potniki",
+    "other": "{n} potnikov"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "two": "{n} bags",
-    "few": "{n} bags",
-    "other": "{n} bags"
+    "one": "{n} torba",
+    "two": "{n} torbi",
+    "few": "{n} torbe",
+    "other": "{n} torb"
   }
 });
 
 Object.assign(MESSAGES["sl"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Ura",
+  "transfer.visit.pickTime": "Izberite uro",
+  "transfer.time.morning": "Jutro",
+  "transfer.time.day": "Popoldne",
+  "transfer.time.evening": "Večer",
+  "transfer.time.night": "Noč",
+  "transfer.error.date": "Izberite datum.",
+  "transfer.error.time": "Izberite uro.",
+  "transfer.error.noChange": "Spremenite datum ali uro prevzema ali opišite, kaj želite spremeniti."
 });
 
 Object.assign(MESSAGES["sl"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Prekliči prevoz",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Dodajte potnike",
+  "transfer.paxLess": "Manj potnikov",
+  "transfer.paxMore": "Več potnikov",
+  "transfer.paxMax": "Na spletu lahko rezervirate do {count} potnikov.",
+  "transfer.bagsLess": "Manj prtljage",
+  "transfer.bagsMore": "Več prtljage",
+  "transfer.bagsMax": "Na spletu lahko rezervirate do {count} kosov prtljage."
 });
 
 Object.assign(MESSAGES["sl"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Datum prevzema",
+  "transfer.pickupTime": "Ura prevzema",
+  "transfer.pickDate": "Izberite datum",
+  "transfer.error.pax": "Dodajte število potnikov.",
 });
 
 Object.assign(MESSAGES["sl"], {

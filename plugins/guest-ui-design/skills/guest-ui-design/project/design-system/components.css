@@ -138,6 +138,36 @@
 .card__title { margin-bottom: var(--s-3); font-size: var(--t-18); font-weight: 600; line-height: 1.3; }
 
 /* ==========================================================
+   Property header: photo, name, rating, address (hotel, restaurant, cruise)
+   ========================================================== */
+.photo { height: var(--h-photo); background-size: cover; background-position: center; }
+/* Barcode in the place of the photo (a flight): a ready image, never stretched or recoloured, or it stops scanning */
+.barcode img { display: block; width: 100%; height: auto; }
+
+.hotel { display: grid; gap: var(--s-2); }
+.hotel__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+  font-family: var(--f-display);
+  font-size: var(--t-40);
+  font-weight: 600;
+  line-height: 1.05;
+}
+.stars { color: var(--c-accent-2); font-family: var(--f-ui); font-size: var(--t-18); letter-spacing: 2px; }
+
+.rating { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); font-size: var(--t-14); }
+.rating__score { padding: 2px var(--s-2); border-radius: var(--r-badge); background: var(--c-ink); color: var(--c-on-dark); font-weight: 600; }
+.rating__reviews { color: var(--c-ink-2); }
+.address { color: var(--c-ink-2); font-size: var(--t-14); }
+.address .link { margin-left: var(--s-3); white-space: nowrap; color: var(--c-ink); }
+@media (max-width: 560px) {
+  :root { --h-photo: 220px; }
+  .hotel__name { font-size: var(--t-32); }
+}
+
+/* ==========================================================
    Dates of a stay; date, time and party of a visit or a transfer
    ========================================================== */
 /* Stay — one continuous line between the dates */
@@ -194,6 +224,10 @@
   font-family: var(--f-display); font-size: var(--t-56); font-weight: 600; line-height: 0.95;
   font-variant-numeric: lining-nums; white-space: nowrap;
 }
+/* A name instead of a number (a cabin type): smaller, it wraps in a narrow column; the time between takes the width it needs */
+.stay--visit:has(:is(.pick--text, .stay__day--text):not([hidden])) { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.visit__pick.pick--text:not(.pick--empty) { min-height: 44px; }
+.visit__pick.pick--text:not(.pick--empty) .pick__value, .stay--visit .stay__day.stay__day--text { font-size: var(--t-32); line-height: 1.1; white-space: normal; text-align: start; }
 .visit__pick.pick--empty {
   min-height: 44px; margin-block: var(--s-1);
   padding: var(--s-2) var(--s-3);
@@ -216,9 +250,27 @@
 .stay--visit .stay__month { color: var(--c-ink-2); font-weight: 400; font-size: var(--t-14); }
 .stay--visit .stay__date:first-child .stay__month { color: var(--c-ink); font-weight: 500; font-size: inherit; }
 
+/* Times at both ends of the line (a flight): a 12-hour clock is long, so the value is smaller */
+.stay--time .stay__day, .stay--time .visit__pick:not(.pick--empty) .pick__value { font-size: var(--t-40); white-space: nowrap; }
+.stay--time .stay__month { white-space: normal; }
+/* Planes above the line: taking off at its start, landing at its end; they take no room, so the line stays level with the times */
+.stay--time .stay__track { position: relative; }
+.stay__plane { position: absolute; bottom: 100%; inset-inline-start: 0; width: 24px; height: 24px; color: var(--c-accent); }
+.stay__plane--land { inset-inline: auto 0; }
+[dir="rtl"] .stay__plane { transform: scaleX(-1); }
+/* Without a line between them, the last value ends at the right edge and a long first one wraps */
+.stay--time:not(:has(.stay__line)) { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.stay--time > .stay__date:has(+ .stay__date--end) :is(.stay__day, .visit__pick:not(.pick--empty) .pick__value) { white-space: normal; text-align: start; }
+@media (max-width: 560px), (min-width: 901px) and (max-width: 1080px) {
+  .stay--time { grid-template-columns: auto minmax(56px, 1fr) auto; gap: var(--s-2); }
+  .stay--time .stay__nights { white-space: normal; text-align: center; }
+  .stay--time .stay__day, .stay--time .visit__pick:not(.pick--empty) .pick__value { font-size: var(--t-26); }
+}
+
 /* Narrow card: the time takes the width it needs (a 12-hour clock is long), the sides stay equal */
-@media (max-width: 1020px) {
+@media (max-width: 1080px) {
   .stay--visit { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .stay--visit .stay__month { white-space: normal; }
   /* An error wraps under the value instead of widening the column */
   .stay__date--mid .visit__error { width: 0; min-width: 100%; }
 }
@@ -226,8 +278,8 @@
 @media (min-width: 901px) and (max-width: 1020px) {
   .stay--visit .stay__day, .visit__pick:not(.pick--empty) .pick__value { font-size: var(--t-32); }
   .stay--visit .stay__month { white-space: normal; }
-  .stay--visit .m-long { display: none; }
-  .stay--visit .stay__month .m-short { display: inline; }
+  .stay .m-long { display: none; }
+  .stay .stay__month .m-short { display: inline; }
   .stay--visit { gap: var(--s-3); }
   .visit__pick.pick--empty { padding-inline: var(--s-2); }
   .visit__pick.pick--empty .pick__chevron { display: none; }
@@ -241,6 +293,15 @@
   .visit__pick.pick--empty .pick__value { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .visit__pick.pick--empty svg { width: 18px; height: 18px; }
   .visit__pick.pick--empty svg:first-child { display: block; }
+}
+
+/* Narrow card with a name to pick (a cabin type): it takes a row of its own, the time and the party share the next one */
+@media (max-width: 640px), (min-width: 901px) and (max-width: 1200px) {
+  .stay--visit:has(:is(.pick--text, .stay__day--text):not([hidden])) { grid-template-columns: auto minmax(0, 1fr); row-gap: var(--s-5); }
+  .stay--visit:has(:is(.pick--text, .stay__day--text):not([hidden])) > :first-child { grid-column: 1 / -1; }
+  .stay--visit:has(:is(.pick--text, .stay__day--text):not([hidden])) > .stay__date--mid { text-align: start; }
+  .visit__pick.pick--text.pick--empty { padding-inline: var(--s-3); gap: var(--s-2); }
+  .visit__pick.pick--text.pick--empty .pick__value { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
 }
 
 @media (max-width: 560px) {
@@ -309,6 +370,7 @@
 /* Email typo: the suggested address applies itself on click */
 .field-error__fix { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .field.field--row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+@media (max-width: 340px) { .field.field--row { flex-wrap: wrap; row-gap: var(--s-2); } } /* the smallest phones: the stepper goes under its label */
 .stepper { display: inline-flex; align-items: center; gap: var(--s-3); }
 /* design-lint-allow: font-size — − and + glyphs, icon size */
 .stepper__btn { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--c-control-line); border-radius: 50%; background: var(--c-card); color: var(--c-ink); font: 400 20px / 1 var(--f-ui); cursor: pointer; }
@@ -329,6 +391,9 @@
 /* Free stay: the deposit held until check-out — orange, informational */
 .pay-alert--note { background: var(--c-note-soft); color: var(--c-note); }
 .pay-alert--note::before { background: var(--c-note-icon); }
+/* Payment received: green, with a tick cut out of the circle */
+.pay-alert--ok { background: var(--c-ok-soft); color: var(--c-ok); }
+.pay-alert--ok::before { content: ""; background: var(--c-ok-icon); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='white'/%3E%3Cpath d='M5.3 9.3l2.6 2.6 4.9-5.4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat; }
 .total { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: var(--s-1) var(--s-4); }
 .total__label { font-weight: 500; }
 .total__value { font-size: var(--t-24); font-weight: 600; white-space: nowrap; text-align: right; }
@@ -816,7 +881,7 @@ select.input {
 .dialog[open]::backdrop { animation: fade-in 240ms ease-out; }
 .dialog--pay[open] { animation-duration: 280ms; }
 .dialog__body { display: grid; gap: var(--s-5); padding: var(--s-8) var(--s-6) var(--s-6); }
-.dialog__title { font-family: var(--f-display); font-size: var(--t-32); font-weight: 600; line-height: 1.1; }
+.dialog__title { font-family: var(--f-display); font-size: var(--t-32); font-weight: 600; line-height: 1.1; overflow-wrap: anywhere; }
 .dialog__text { color: var(--c-ink-2); }
 .dialog__actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-2); }
 /* A dialog taller than the screen scrolls; its buttons stay pinned to the bottom */
@@ -935,7 +1000,7 @@ body.paying .launcher { z-index: var(--z-pay-launcher); }
 .cal__nav:hover:not(:disabled) { background: var(--c-info); }
 .cal__nav:disabled { opacity: 0.35; cursor: default; }
 .cal__nav svg { width: 16px; height: 16px; }
-.cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px; }
+.cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px; }
 #cal-weekdays span { padding-block: var(--s-1); color: var(--c-ink-2); font-size: var(--t-12); text-align: center; }
 .cal__day {
   position: relative;
@@ -947,7 +1012,7 @@ body.paying .launcher { z-index: var(--z-pay-launcher); }
   font: 500 var(--t-14) / 1 var(--f-ui);
   cursor: pointer;
 }
-.cal__day span { position: relative; z-index: var(--z-raise); display: grid; place-items: center; width: 40px; height: 40px; margin: auto; border-radius: 50%; }
+.cal__day span { position: relative; z-index: var(--z-raise); display: grid; place-items: center; width: min(40px, 100%); aspect-ratio: 1; margin: auto; border-radius: 50%; }
 .cal__day:hover:not(:disabled) span { box-shadow: inset 0 0 0 1.5px var(--c-ink); }
 .cal__day:disabled { color: var(--c-ink-2); opacity: 0.4; cursor: default; }
 .cal__day { --band: color-mix(in srgb, var(--c-select, var(--c-accent)) 14%, var(--c-card)); }

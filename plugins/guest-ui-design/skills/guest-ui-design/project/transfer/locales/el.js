@@ -38,6 +38,8 @@ MESSAGES['el'] = {
   'pay.declined': "Η πληρωμή σας απορρίφθηκε. Δοκιμάστε άλλο τρόπο πληρωμής.",
   'pay.minDeposit': "Η ελάχιστη εγγύηση είναι {amount}. Το ποσό δεσμεύεται και επιστρέφεται κατά το check-out.",
   'pay.split': "Το ποσό υπερβαίνει το μέγιστο όριο συναλλαγής {amount} για αυτόν τον τρόπο. Η πληρωμή θα χωριστεί σε περισσότερα μέρη.",
+  'pay.done': "Η πληρωμή ολοκληρώθηκε με επιτυχία.",
+  'pay.doneEmail': "Θα λάβετε email επιβεβαίωσης στη διεύθυνση που δώσατε. Για επιστροφή χρημάτων σε περίπτωση ακύρωσης, επικοινωνήστε μαζί μας με τα στοιχεία που θα βρείτε στο email.",
   'pay.depositLabel': "Εγγύηση",
   "table.status.awaiting.title": "Παρακαλούμε επιβεβαιώστε το τραπέζι σας",
   "table.status.confirmed.title": "Το τραπέζι σας επιβεβαιώθηκε",
@@ -187,8 +189,10 @@ MESSAGES['el'] = {
   'comment.placeholder': "Για παράδειγμα, θα φτάσουμε γύρω στις 22:00",
   'error.phone': "Εισαγάγετε αριθμό τηλεφώνου με τον κωδικό χώρας, για παράδειγμα +34 612 345 678.",
   'error.email': "Εισαγάγετε μια διεύθυνση email, για παράδειγμα name@example.com.",
+  'error.emailChars': "Χρησιμοποιήστε μόνο λατινικά γράμματα, αριθμούς, τελείες, παύλες και κάτω παύλες.",
   'error.emailTypo': "Μήπως εννοείτε {email};",
   'error.name': "Χρησιμοποιήστε μόνο γράμματα, χωρίς αριθμούς ή σύμβολα.",
+  'error.nameOdd': "Το όνομα δεν φαίνεται σωστό. Ελέγξτε την ορθογραφία.",
   'error.phoneLength': "Ελέγξτε τον αριθμό: πρέπει να έχει από {min} έως {max} ψηφία.",
   'gate.title': "Επιβεβαιώστε την επίσκεψη",
   'gate.text': "Ένας γρήγορος έλεγχος πριν ανοίξουμε την κράτησή σας.",
@@ -248,73 +252,73 @@ MESSAGES['el'] = {
 };
 
 Object.assign(MESSAGES["el"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "Από",
+  "transfer.to": "Προς",
+  "transfer.pickup": "Παραλαβή",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Επιβάτες",
+  "transfer.luggage": "Αποσκευές",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Σύνολο",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Διαδρομή",
+  "transfer.cancelText": "Ο οδηγός θα ειδοποιηθεί αμέσως. Οι όροι ακύρωσης της μεταφοράς σας εξακολουθούν να ισχύουν.",
+  "transfer.status.awaiting.title": "Επιβεβαιώστε τη μεταφορά σας",
+  "transfer.status.confirmed.title": "Η μεταφορά σας επιβεβαιώθηκε",
+  "transfer.status.change.title": "Ο οδηγός έλαβε το αίτημά σας",
+  "transfer.status.cancelled.title": "Η μεταφορά σας ακυρώθηκε",
+  "transfer.cancel.title": "Να ακυρωθεί αυτή η μεταφορά;",
+  "transfer.cancel.sureText": "Αυτή η ενέργεια δεν αναιρείται. Για να κλείσετε ξανά τη μεταφορά, θα χρησιμοποιήσετε τον ίδιο σύνδεσμο και η τιμή μπορεί να διαφέρει.",
+  "transfer.reinstate.title": "Επιλέξτε νέα ώρα παραλαβής για να επαναφέρετε τη μεταφορά σας",
+  "transfer.toast.reinstated": "Η μεταφορά επαναφέρθηκε. Ο οδηγός θα την επιβεβαιώσει",
+  "transfer.toast.paid": "Πληρώθηκε. Η μεταφορά επιβεβαιώθηκε",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Πώς θέλετε να πληρώσετε;",
+  "transfer.pdf.file": "Επιβεβαίωση μεταφοράς",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "other": "{n} passengers"
+    "one": "{n} επιβάτης",
+    "other": "{n} επιβάτες"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "other": "{n} bags"
+    "one": "{n} αποσκευή",
+    "other": "{n} αποσκευές"
   }
 });
 
 Object.assign(MESSAGES["el"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Ώρα",
+  "transfer.visit.pickTime": "Επιλέξτε ώρα",
+  "transfer.time.morning": "Πρωί",
+  "transfer.time.day": "Μεσημέρι",
+  "transfer.time.evening": "Βράδυ",
+  "transfer.time.night": "Νύχτα",
+  "transfer.error.date": "Επιλέξτε ημερομηνία.",
+  "transfer.error.time": "Επιλέξτε ώρα.",
+  "transfer.error.noChange": "Αλλάξτε την ημερομηνία ή την ώρα παραλαβής ή περιγράψτε τι θέλετε να αλλάξετε."
 });
 
 Object.assign(MESSAGES["el"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Ακύρωση μεταφοράς",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Προσθήκη επιβατών",
+  "transfer.paxLess": "Λιγότεροι επιβάτες",
+  "transfer.paxMore": "Περισσότεροι επιβάτες",
+  "transfer.paxMax": "Ηλεκτρονικά μπορούν να κρατηθούν έως {count} επιβάτες.",
+  "transfer.bagsLess": "Λιγότερες αποσκευές",
+  "transfer.bagsMore": "Περισσότερες αποσκευές",
+  "transfer.bagsMax": "Ηλεκτρονικά μπορούν να κρατηθούν έως {count} αποσκευές."
 });
 
 Object.assign(MESSAGES["el"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Ημερομηνία παραλαβής",
+  "transfer.pickupTime": "Ώρα παραλαβής",
+  "transfer.pickDate": "Επιλέξτε ημερομηνία",
+  "transfer.error.pax": "Προσθέστε τον αριθμό επιβατών.",
 });
 
 Object.assign(MESSAGES["el"], {

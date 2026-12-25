@@ -14,6 +14,8 @@ let theme = pick('theme', ['gray', 'direct', 'reserve', 'platinum'], 'gray');
 const dataset = pick('data', ['full', 'limited', 'nothing'], 'full');
 const previewState = pick('state', ['awaiting', 'cancelled'], 'awaiting');
 const previewPrice = pick('price', ['paid', 'free', 'high'], 'paid');
+// Deposit typed on the start page
+const previewDeposit = /^\d{1,6}(\.\d{1,2})?$/.test(params.get('deposit') ?? '') ? Number(params.get('deposit')) : 0;
 // Table only: which of time and guests the booking came without
 const previewVisit = pick('visit', ['full', 'notime', 'noguests', 'none'], 'full');
 
@@ -298,6 +300,10 @@ const MAX_GUESTS = SETTINGS.table.maxGuests;
 
 // Everything below is filled from the row once it arrives
 let row, hotel, booking, ask, nights, nightlyRate, depositShare;
+if (previewDeposit && !LINK) SETTINGS.minDeposit = previewDeposit; // never on a real guest link
+// The guest pays the larger of the two: the price, or the minimum deposit when the price is below it (a free booking too)
+function belowDeposit(total, min = booking.payment.minDeposit) { return has(total) && has(min) && total < min; }
+
 function initData(r) {
   row = r;
   hotel = {
@@ -335,7 +341,7 @@ function initData(r) {
     comment: '',
   };
   applyGuest(); // the guest's own saved form, over the row
-  booking.payment.dueNow = booking.total === 0 ? SETTINGS.minDeposit : booking.total;
+  booking.payment.dueNow = belowDeposit(booking.total) ? booking.payment.minDeposit : booking.total;
   // Table: a time or a party size the booking came without is picked by the guest on the page
   ask = { time: KIND === 'table' && !has(booking.time), guests: KIND === 'table' && !has(booking.guests) };
   nights = unitsOf();
@@ -361,14 +367,14 @@ const DAY = 86400000;
 const nightsBetween = (a, b) => Math.round((toDate(b) - toDate(a)) / DAY);
 // Units the price is counted in: nights of a stay, or guests at a table
 const unitsOf = () => (KIND === 'table' ? booking.guests : nightsBetween(booking.checkIn, booking.checkOut));
-// What the price line shows: a free booking (promo) reads 0.00, the deposit held is in the note above it
+// The price of the booking itself; a free one (promo) reads 0.00
 const shownTotal = () => booking.total;
-// A free booking still takes the minimum deposit: the panel shows that sum, since it is what gets paid
-const depositOnly = () => booking.total === 0 && has(booking.payment.minDeposit);
+// The minimum deposit is paid instead of a lower price: the panel shows that sum, with the note above it
+const depositOnly = () => belowDeposit(booking.total);
 const panelTotal = () => (depositOnly() ? booking.payment.minDeposit : shownTotal());
-// What is paid online for a given total; a free stay still holds the minimum deposit
+// What is paid online for a given total, never less than the minimum deposit
 const dueFor = (total) =>
-  total === 0 && has(booking.payment.minDeposit) ? booking.payment.minDeposit
+  belowDeposit(total) ? booking.payment.minDeposit
     : booking.payment.method === 'full' ? total : Math.round(total * depositShare * 100) / 100;
 const dateRange = (a, b) => `${fmt(a, { day: 'numeric', month: 'short' })} – ${fmt(b, { day: 'numeric', month: 'short', year: 'numeric' })}`;
 const summaryRows = (rows) => rows.filter(([, v]) => has(v)).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
@@ -532,7 +538,7 @@ function renderProperty() {
 
   $('#total-label').textContent = depositOnly() ? t('pay.depositLabel') : t('price.total', { nights: nights > 0 ? tp(UNIT, nights) : '' });
   // Table: the deposit comes off the bill
-  if ($('#bill-note')) $('#bill-note').hidden = booking.total === 0;
+  if ($('#bill-note')) $('#bill-note').hidden = depositOnly(); // the note above says how the deposit comes back
   $('#total').textContent = has(panelTotal()) ? money(panelTotal()) : '—';
   $('#method').hidden = !has(booking.payment.method);
 
@@ -759,6 +765,10 @@ function renderCountries() {
 function fillForm() {
   const f = form();
   const b = booking.booker;
+  if (knownEmail === null) {
+    knownEmail = b.email ?? '';
+    [b.firstName, b.lastName, booking.guest?.firstName, booking.guest?.lastName].forEach((n) => has(n) && knownNames.add(n.trim()));
+  }
   f.email.value = b.email ?? '';
   f.firstName.value = b.firstName ?? '';
   f.lastName.value = b.lastName ?? '';
@@ -786,8 +796,12 @@ function syncWho() {
    What the guest may type. Fields refuse characters that can never
    be right; the rest is checked when the field is left or sent.
    ---------------------------------------------------------- */
-// A real mailbox address: no spaces, no double or edge dots, a domain with a letter TLD
-const EMAIL_LOCAL = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/;
+// A mailbox address: Latin letters, digits, . _ - only, no double or edge dots, a domain with a letter TLD.
+// The address the booking came with is kept as it is: the guest did not type it here and must not be stopped by it.
+let knownEmail = null;
+const knownNames = new Set(); // the same for names
+const EMAIL_LOCAL = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/;
+const localOk = (v, local) => local.length <= EMAIL_MAX.local && (v === knownEmail || EMAIL_LOCAL.test(local));
 const EMAIL_DOMAIN = /^(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,24}$/;
 // Mail providers guests use most; a domain one or two letters off one of them is a typo
 const MAIL_DOMAINS = ['gmail.com', 'googlemail.com', 'hotmail.com', 'outlook.com', 'live.com', 'msn.com', 'yahoo.com', 'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com', 'gmx.de', 'gmx.net', 'web.de', 't-online.de', 'mail.ru', 'yandex.ru', 'orange.fr', 'free.fr', 'libero.it', 'hotmail.co.uk', 'yahoo.co.uk', 'btinternet.com', 'qq.com', '163.com', 'naver.com'];
@@ -807,13 +821,14 @@ function editDistance(a, b) {
   return row[b.length];
 }
 
-// '' when fine, 'format' when it can't be an address, or the address the guest likely meant
+// '' when fine, 'chars' when a character is not allowed, 'format' when it can't be an address, or the address the guest likely meant
 function emailIssue(v) {
+  if (v !== knownEmail && EMAIL_STRAY.test(v)) return 'chars';
   const at = v.lastIndexOf('@');
-  if (at < 1 || v.length > 254) return 'format';
+  if (at < 1 || v.length > EMAIL_MAX.total) return 'format';
   const local = v.slice(0, at);
   const domain = v.slice(at + 1).toLowerCase();
-  if (local.length > 64 || !EMAIL_LOCAL.test(local) || !EMAIL_DOMAIN.test(domain)) return 'format';
+  if (!localOk(v, local) || !EMAIL_DOMAIN.test(domain)) return 'format';
   if (MAIL_DOMAINS.includes(domain)) return '';
   const close = MAIL_DOMAINS.find((d) => Math.abs(d.length - domain.length) <= 2 && editDistance(d, domain) <= (d.length > 6 ? 2 : 1));
   if (close) return `${local}@${close}`;
@@ -824,10 +839,8 @@ function emailIssue(v) {
 
 // Names: letters of any script, with single spaces, hyphens, apostrophes or dots between them
 const NAME_OK = /^[\p{L}\p{M}]+(?:(?:[ '’-]|\. ?)[\p{L}\p{M}]+)*\.?$/u;
-const cleanName = (v) => v.replace(/[^\p{L}\p{M} '’.-]/gu, '').replace(/ {2,}/g, ' ').replace(/^[ '’.-]+/, '');
-const cleanPhone = (v) => v.replace(/[^\d +()-]/g, '').replace(/ {2,}/g, ' ');
-// E.164: at most 15 digits with the country code
-const phoneDigits = () => ({ min: 6, max: 15 - String(ISO_DIAL[dialIso] ?? '').length });
+// 15 digits after the country code: more than any ordinary number, for the unusual ones
+const phoneDigits = () => ({ min: 6, max: 15 });
 
 // Spaces out, the domain in lower case: Name@GMAIL.com → Name@gmail.com
 const tidyEmail = (v) => {
@@ -843,7 +856,7 @@ function fieldError(input) {
   if (input.name === 'email') {
     if (!v) return noContact ? t('error.contact') : '';
     const issue = emailIssue(v);
-    return !issue ? '' : issue === 'format' ? t('error.email') : { text: t('error.emailTypo', { email: '\u0000' }), fix: issue };
+    return !issue ? '' : issue === 'chars' ? t('error.emailChars') : issue === 'format' ? t('error.email') : { text: t('error.emailTypo', { email: '\u0000' }), fix: issue };
   }
   if (input.name === 'country') return v ? '' : t('error.country');
   if (input.name === 'phone') {
@@ -855,6 +868,7 @@ function fieldError(input) {
   }
   if (input.required && !v) return t('error.required');
   if (input.hasAttribute('data-name') && v && !NAME_OK.test(v)) return t('error.name');
+  if (input.hasAttribute('data-name') && nameLooksOdd(v) && !knownNames.has(v)) return t('error.nameOdd');
   return '';
 }
 
@@ -898,7 +912,7 @@ function emailOk(v) {
   const at = v.lastIndexOf('@');
   if (at < 1) return false;
   const local = v.slice(0, at);
-  return local.length <= 64 && EMAIL_LOCAL.test(local) && EMAIL_DOMAIN.test(v.slice(at + 1));
+  return localOk(v, local) && EMAIL_DOMAIN.test(v.slice(at + 1));
 }
 
 // The whole form as the backend takes it: row fields (name/email/phone) ride edits; the rest is page state
@@ -959,14 +973,17 @@ function bindForm() {
   });
   // Clear an error as soon as the field becomes valid
   f.addEventListener('input', (e) => {
-    // Characters that can never be right don't get in
+    // What can never be right doesn't get in, and a full field takes no more (ui.js)
     const el = e.target;
-    const clean = el.name === 'email' ? el.value.replace(/\s/g, '') : el.name === 'phone' ? cleanPhone(el.value) : el.hasAttribute('data-name') ? cleanName(el.value) : el.value;
-    if (clean !== el.value) {
-      const pos = el.selectionStart - (el.value.length - clean.length);
-      el.value = clean;
-      // type=email has no caret API
-      try { el.setSelectionRange(pos, pos); } catch {}
+    const stray = guardInput(e, phoneDigits().max);
+    if (el.name === 'email') {
+      if (stray) return showError(el, t('error.emailChars'));
+      if (el.closest('.field').querySelector('.field-error').textContent === t('error.emailChars')) showError(el, '');
+    }
+    // A wrong character or a run like "fff" is marked at once, as in the email
+    if (el.hasAttribute('data-name')) {
+      if (stray) return showError(el, t('error.name'));
+      if (nameLooksOdd(el.value.trim()) && fieldError(el)) return showError(el, fieldError(el));
     }
     // Filling one contact clears the "email or phone" message on the other
     if (e.target.matches('[data-contact]')) {
@@ -994,6 +1011,7 @@ function bindForm() {
     if (!iso) return;
     setDial(iso);
     $('#menu-dial').hidePopover();
+    if (f.phone.value.trim()) showError(f.phone, fieldError(f.phone)); // another code, another length
     f.phone.focus();
     save();
   });
@@ -1235,14 +1253,18 @@ function renderPayAlert() {
   // The chosen gateway takes less than is due in one payment: it is charged in parts
   const limit = gateways?.[gateway]?.maxAmount;
   const split = has(limit) && has(dueNow) && dueNow > limit && method !== 'at_property' && !paid && ['awaiting', 'confirmed'].includes(state);
-  const deposit = !split && !depositNoteOff && booking.total === 0 && has(minDeposit) && state === 'awaiting' && !paid;
+  const deposit = !depositNoteOff && depositOnly() && state === 'awaiting' && !paid;
+  // Money received (webhook): stays until the guest cancels
+  const done = paid && !payError && state !== 'cancelled';
   const el = $('#pay-alert');
-  el.hidden = !payError && !split && !deposit;
+  el.hidden = !payError && !split && !deposit && !done;
+  el.classList.toggle('pay-alert--ok', done);
   el.classList.toggle('pay-alert--note', !payError && (split || deposit));
   // Text comes from the key each render, so a language change translates it too
   if (payError) el.textContent = t(payError);
-  else if (split) el.textContent = t('pay.split', { amount: money(limit) });
-  else if (deposit) el.textContent = t('pay.minDeposit', { amount: money(minDeposit) });
+  // Without an email there is no letter to promise
+  else if (done) el.textContent = [t('pay.done'), has(booking.booker.email) ? t('pay.doneEmail') : ''].filter(Boolean).join(' ');
+  else el.textContent = [deposit ? t('pay.minDeposit', { amount: money(minDeposit) }) : '', split ? t('pay.split', { amount: money(limit) }) : ''].filter(Boolean).join(' ');
 }
 // Scrolls so the note above the total and the Next step button are both on screen;
 // on a short screen the button wins: it is what the guest needs next
@@ -1467,14 +1489,19 @@ function bindPayment() {
       $('#dlg-pay').close();
       return;
     }
-    if (e.data.status !== 'paid') return;
-    booking.payment.paid = true;
-    payError = null;
-    $('#dlg-pay').close();
-    state = 'confirmed';
-    renderState();
-    toast('toast.paid');
+    if (e.data.status === 'paid') paymentReceived();
   });
+}
+
+// The one place that turns the page into "paid": call it when the backend reports Stripe's webhook
+function paymentReceived() {
+  booking.payment.paid = true;
+  payError = null;
+  if ($('#dlg-pay').open) $('#dlg-pay').close();
+  state = 'confirmed';
+  renderState();
+  toast('toast.paid');
+  revealActions(); // the green message is above the total, bring it into view
 }
 
 function confirmReservation() {
@@ -1824,7 +1851,7 @@ function bindCalendar() {
 function bindPreview() {
   // Development aid only: never on a real guest link (a deep URL), and off with ?clean (the owner 2026-12-20)
   if (params.has('clean') || LINK) return;
-  const q = new URLSearchParams({ page: KIND, check: previewCheck, theme, data: dataset, price: previewPrice });
+  const q = new URLSearchParams({ page: KIND, check: previewCheck, theme, data: dataset, price: previewPrice, ...(previewDeposit ? { deposit: previewDeposit } : {}) });
   $('.logo').href = `../index.html?${q}`;
 }
 

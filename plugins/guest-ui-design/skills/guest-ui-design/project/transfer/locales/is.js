@@ -38,6 +38,8 @@ MESSAGES['is'] = {
   'pay.declined': "Greiðslunni var hafnað. Prófaðu annan greiðslumáta.",
   'pay.minDeposit': "Lágmarkstrygging er {amount}. Upphæðin er tekin frá og endurgreidd við útritun.",
   'pay.split': "Upphæðin fer yfir hámark á færslu, {amount}, fyrir þessa greiðsluleið. Greiðslunni verður skipt í nokkra hluta.",
+  'pay.done': "Greiðslan tókst.",
+  'pay.doneEmail': "Þú færð staðfestingu í tölvupósti á netfangið sem þú gafst upp. Til að fá endurgreitt við afbókun skaltu hafa samband við okkur með upplýsingunum í tölvupóstinum.",
   'pay.depositLabel': "Trygging",
   'table.status.awaiting.title': "Vinsamlegast staðfestu borðbókunina",
   'table.status.confirmed.title': "Borðið þitt er staðfest",
@@ -187,8 +189,10 @@ MESSAGES['is'] = {
   "comment.placeholder": "Til dæmis: við komum um klukkan 22:00",
   "error.phone": "Sláðu inn símanúmer með landsnúmeri, til dæmis +34 612 345 678.",
   "error.email": "Sláðu inn netfang, til dæmis nafn@example.com.",
+  "error.emailChars": "Notaðu aðeins latneska bókstafi, tölustafi, punkta, bandstrik og undirstrik.",
   "error.emailTypo": "Áttirðu við {email}?",
   "error.name": "Notaðu aðeins bókstafi, án tölustafa eða tákna.",
+  "error.nameOdd": "Nafnið virðist ekki rétt. Athugaðu stafsetninguna.",
   "error.phoneLength": "Athugaðu númerið: það á að vera {min} til {max} tölustafir.",
   "gate.title": "Staðfestu heimsóknina",
   "gate.text": "Stutt athugun áður en við opnum bókunina.",
@@ -248,73 +252,73 @@ MESSAGES['is'] = {
 };
 
 Object.assign(MESSAGES["is"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "Frá",
+  "transfer.to": "Til",
+  "transfer.pickup": "Sótt",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Farþegar",
+  "transfer.luggage": "Farangur",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Samtals",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Leið",
+  "transfer.cancelText": "Bílstjórinn fær strax tilkynningu. Afbókunarskilmálar akstursins gilda áfram.",
+  "transfer.status.awaiting.title": "Staðfestu aksturinn þinn",
+  "transfer.status.confirmed.title": "Aksturinn þinn er staðfestur",
+  "transfer.status.change.title": "Beiðnin þín er hjá bílstjóranum",
+  "transfer.status.cancelled.title": "Aksturinn þinn var afbókaður",
+  "transfer.cancel.title": "Afbóka þennan akstur?",
+  "transfer.cancel.sureText": "Ekki er hægt að afturkalla þetta. Til að bóka aksturinn aftur notar þú sama tengil og verðið gæti verið annað.",
+  "transfer.reinstate.title": "Veldu nýjan tíma til að endurheimta aksturinn",
+  "transfer.toast.reinstated": "Aksturinn er endurheimtur. Bílstjórinn staðfestir hann",
+  "transfer.toast.paid": "Greitt. Akstur staðfestur",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Hvernig viltu greiða?",
+  "transfer.pdf.file": "Staðfesting á akstri",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "other": "{n} passengers"
+    "one": "{n} farþegi",
+    "other": "{n} farþegar"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "other": "{n} bags"
+    "one": "{n} taska",
+    "other": "{n} töskur"
   }
 });
 
 Object.assign(MESSAGES["is"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Tími",
+  "transfer.visit.pickTime": "Veldu tíma",
+  "transfer.time.morning": "Morgunn",
+  "transfer.time.day": "Hádegi",
+  "transfer.time.evening": "Kvöld",
+  "transfer.time.night": "Nótt",
+  "transfer.error.date": "Veldu dagsetningu.",
+  "transfer.error.time": "Veldu tíma.",
+  "transfer.error.noChange": "Breyttu degi eða tíma akstursins eða lýstu því sem þú vilt breyta."
 });
 
 Object.assign(MESSAGES["is"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Afbóka aksturinn",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Bæta við farþegum",
+  "transfer.paxLess": "Færri farþegar",
+  "transfer.paxMore": "Fleiri farþegar",
+  "transfer.paxMax": "Hægt er að bóka allt að {count} farþega á netinu.",
+  "transfer.bagsLess": "Minni farangur",
+  "transfer.bagsMore": "Meiri farangur",
+  "transfer.bagsMax": "Hægt er að bóka allt að {count} töskur á netinu."
 });
 
 Object.assign(MESSAGES["is"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Dagur akstursins",
+  "transfer.pickupTime": "Tími akstursins",
+  "transfer.pickDate": "Veldu dagsetningu",
+  "transfer.error.pax": "Tilgreindu fjölda farþega.",
 });
 
 Object.assign(MESSAGES["is"], {

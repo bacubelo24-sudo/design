@@ -56,7 +56,7 @@
     <!-- ===================== Tokens ===================== -->
     <section class="gallery__group">
       <h2 class="gallery__h">Colour tokens</h2>
-      <p class="gallery__note">Theme roles change per theme; structure and state colours are the same in all three. Only use these through var(--…).</p>
+      <p class="gallery__note">Theme roles change per theme; structure and state colours are the same in every theme. Only use these through var(--…).</p>
       <div class="swatches" id="swatches"></div>
     </section>
 
@@ -107,6 +107,7 @@
       <div class="gallery__grid">
         <p class="pay-alert" role="alert">The payment was interrupted. You can choose another method or try again.</p>
         <p class="pay-alert pay-alert--note">A deposit of €50.00 is held on your card until check-out.</p>
+        <p class="pay-alert pay-alert--ok">Your payment was successful. You’ll receive a confirmation email at the address you provided.</p>
       </div>
     </section>
 
@@ -273,6 +274,29 @@
       </div>
     </section>
 
+    <!-- ===================== Property header ===================== -->
+    <section class="gallery__group">
+      <h2 class="gallery__h">Property header</h2>
+      <p class="gallery__note">Hotel, restaurant or cruise. The photo, rating and address are hidden when they are missing.</p>
+      <article class="card">
+        <div class="photo" role="img" aria-label="Main photo"></div>
+        <div class="card__section hotel">
+          <h3 class="hotel__name">Casa Alameda <span class="stars" role="img" aria-label="4-star hotel">★★★★</span></h3>
+          <p class="address">Calle Feria 48, 41003 Seville, Spain<a class="link" href="#">Open in maps</a></p>
+          <p class="rating"><span class="rating__score">8.9</span><span class="rating__reviews">1,284 reviews</span></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== Barcode ===================== -->
+    <section class="gallery__group">
+      <h2 class="gallery__h">Barcode</h2>
+      <p class="gallery__note">Takes the place of the photo on a flight. The image comes ready from the backend; without it, and once the booking is cancelled, the block is hidden.</p>
+      <article class="card">
+        <div class="card__section barcode"><img src="../flight/barcode-sample.svg" alt="Booking barcode"></div>
+      </article>
+    </section>
+
     <!-- ===================== Date, time and party ===================== -->
     <section class="gallery__group">
       <h2 class="gallery__h">Date, time and party</h2>
@@ -292,6 +316,27 @@
             <div class="stay__date"><span class="stay__label">Date</span><span class="stay__day">14</span><span class="stay__month">January 2027</span><span class="stay__weekday">Thursday</span></div>
             <div class="stay__date stay__date--mid"><span class="stay__label">Time</span><button class="pick visit__pick pick--empty" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="pick__value">Choose a time</span><svg class="pick__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
             <div class="stay__date stay__date--end"><span class="stay__label">Passengers</span><button class="pick visit__pick pick--empty" type="button"><span class="pick__value">Add passengers</span><svg class="pick__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          </div>
+        </section>
+      </article>
+    </section>
+
+    <!-- ===================== Departure and arrival ===================== -->
+    <section class="gallery__group">
+      <h2 class="gallery__h">Departure and arrival</h2>
+      <p class="gallery__note">One leg of a flight. A missing duration leaves the line alone; a missing time reads Not provided.</p>
+      <article class="card">
+        <section class="card__section">
+          <div class="stay stay--time">
+            <div class="stay__date"><span class="stay__label">Departure</span><span class="stay__day">10:45</span><span class="stay__month">Seville</span><span class="stay__weekday">SVQ · Terminal 1</span></div>
+            <div class="stay__track"><svg class="stay__plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.07 9.64c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 1.82 3.16.77 1.33 1.6-.43 5.31-1.42 4.35-1.16L21 11.49c.81-.23 1.28-1.05 1.07-1.85z" fill="currentColor"/></svg><svg class="stay__plane stay__plane--land" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.68 13.27l4.35 1.16 5.31 1.42c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 3v8.28L5.15 9.95l-.93-2.32-1.45-.39v5.17l1.6.43 5.31 1.43z" fill="currentColor"/></svg><div class="stay__line" aria-hidden="true"></div><span class="stay__nights">2 hr 40 min</span></div>
+            <div class="stay__date stay__date--end"><span class="stay__label">Arrival</span><span class="stay__day">13:25</span><span class="stay__month">Rome</span><span class="stay__weekday">FCO · Terminal 3</span></div>
+          </div>
+        </section>
+        <section class="card__section">
+          <div class="stay stay--time">
+            <div class="stay__date"><span class="stay__label">Class</span><button class="pick visit__pick" type="button" aria-label="Class: Economy"><span class="pick__value">Economy</span><svg class="pick__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+            <div class="stay__date stay__date--end"><span class="stay__label">Passengers</span><span class="stay__day">2</span></div>
           </div>
         </section>
       </article>

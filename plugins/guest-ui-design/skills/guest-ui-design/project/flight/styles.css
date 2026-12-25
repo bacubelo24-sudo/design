@@ -1,0 +1,142 @@
+/* Flight confirmation page only. Shared tokens, base and components:
+   ../design-system/ (tokens.css, base.css, components.css) — loaded before this file. */
+
+/* ==========================================================
+   Status header
+   ========================================================== */
+/* .status and .status__title: design-system/components.css */
+
+/* ==========================================================
+   Traveller details form — prefilled from the import, guest corrects
+   ========================================================== */
+.details-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-4);
+  margin-bottom: var(--s-5);
+}
+.details-head .card__title { margin: 0; }
+.booking-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--s-1) var(--s-2);
+  margin-right: calc(-1 * var(--s-2));
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--c-ink);
+  font: 600 var(--t-14) / 1.2 var(--f-ui);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.booking-id:hover { background: var(--c-info); }
+.booking-id svg { width: 16px; height: 16px; color: var(--c-ink-2); }
+
+.guest-form { display: grid; gap: var(--s-5); }
+
+/* Status pills row */
+.status__pills { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+/* Download PDF sits on the title's baseline row, right side */
+.status { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-4); }
+.status__pills, .status__title { grid-column: 1; }
+.status__id { grid-column: 2; grid-row: 2; align-self: end; }
+/* The ID matches the page title */
+.booking-id.status__id { font-family: var(--f-display); font-size: var(--t-32); font-weight: 600; line-height: 1.05; letter-spacing: -0.01em; font-variant-numeric: lining-nums; padding: 0 var(--s-2); }
+.booking-id.status__id:hover { background: transparent; }
+.btn--pdf { min-height: var(--h-control-small); padding-inline: var(--s-3); gap: var(--s-2); font-size: var(--t-14); }
+.btn--pdf svg { width: 18px; height: 18px; flex: none; }
+@media (max-width: 560px) {
+  .status { grid-template-columns: minmax(0, 1fr); }
+  .booking-id.status__id { font-size: var(--t-26); }
+  .status__id { grid-column: 1; grid-row: auto; justify-self: start; margin: 0 0 0 calc(-1 * var(--s-2)); }
+}
+
+/* ==========================================================
+   PDF: the page's own cards, drawn off-screen at A4 width
+   ========================================================== */
+.pdf {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  display: grid;
+  gap: var(--s-5);
+  width: 794px;
+  padding: var(--s-12);
+  background: var(--c-page);
+  color: var(--c-ink);
+}
+.pdf[hidden] { display: none; }
+/* Same figures in layout and on the canvas, or the words after numbers drift */
+.pdf, .pdf * { font-variant-numeric: lining-nums !important; }
+.pdf .status { margin-bottom: var(--s-2); }
+.pdf .card { box-shadow: none; }
+/* The renderer draws inset shadows as fills: outline the pills with a border instead */
+.pdf .pill--wait, .pdf .pill--info, .pdf .pill--applied { box-shadow: none; border: 1px solid var(--c-theme-line); }
+/* No masks or pseudo-elements in the PDF: the renderer can't draw them */
+.pdf .pill--applied::before { display: none; }
+.pdf .pill--applied svg { width: 12px; height: 12px; color: var(--c-status); }
+.pdf .stay__line { display: flex; justify-content: space-between; align-items: center; }
+.pdf .stay__line::before, .pdf .stay__line::after { display: none; }
+.pdf .stay__line i { width: 10px; height: 10px; border-radius: 50%; background: var(--c-accent); }
+.pdf .booking-id { cursor: default; }
+.pdf__comment { white-space: pre-wrap; }
+.pdf__foot { color: var(--c-ink-2); font-size: var(--t-14); }
+.pdf__canvas { position: fixed; top: 0; left: -10000px; font-variant-numeric: lining-nums; }
+
+/* Same as "Awaiting confirmation"; a check in place of the dot */
+.pill--applied { border: 0; background: var(--c-card); color: var(--c-ink); box-shadow: inset 0 0 0 1px var(--c-theme-line); font-family: inherit; line-height: inherit; cursor: pointer; }
+.pill--applied:hover { box-shadow: inset 0 0 0 1px var(--c-ink-2); }
+.pill--applied::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  background: var(--c-status);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3l2.6 2.6L10 3.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3l2.6 2.6L10 3.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ==========================================================
+   Change dialog
+   ========================================================== */
+#dlg-change { width: min(460px, calc(100vw - var(--s-6))); }
+.range__price { color: var(--c-ink-2); font-size: var(--t-14); }
+.range__price strong { color: var(--c-ink); font-weight: 600; }
+
+/* ==========================================================
+   Maintenance page — an invalid link shows this plain screen, outside the theme (the owner 2026-12-20):
+   a white page with centred black text, the same in every language.
+   ========================================================== */
+.maintenance {
+  min-height: 100vh;
+  min-height: 100dvh; /* dvh avoids the mobile address-bar jump; 100vh stays as the fallback */
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff; /* design-lint-allow: raw-color — deliberately plain white, not themed */
+}
+.maintenance__box {
+  max-width: var(--w-solo);
+  margin: 0 auto;
+  padding: var(--s-8);
+  text-align: center;
+  color: #000; /* design-lint-allow: raw-color — deliberately plain black text, not themed */
+}
+.maintenance__title {
+  /* off-theme page: the plain UI font (not the branded display serif), one family with the body */
+  font-family: var(--f-ui);
+  font-size: var(--t-32);
+  font-weight: 600;
+  margin: 0 0 var(--s-5);
+}
+.maintenance__text {
+  font-family: var(--f-ui);
+  font-size: var(--t-16);
+  line-height: 1.6;
+  margin: 0;
+}

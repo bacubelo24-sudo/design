@@ -38,6 +38,8 @@ MESSAGES['vi'] = {
   'pay.declined': "Giao dịch của bạn bị từ chối. Vui lòng thử phương thức thanh toán khác.",
   'pay.minDeposit': "Tiền đặt cọc tối thiểu là {amount}. Khoản này được tạm giữ và hoàn lại khi trả phòng.",
   'pay.split': "Số tiền vượt quá hạn mức giao dịch tối đa {amount} của phương thức này. Khoản thanh toán sẽ được chia thành nhiều phần.",
+  'pay.done': "Thanh toán thành công.",
+  'pay.doneEmail': "Bạn sẽ nhận được email xác nhận tại địa chỉ đã cung cấp. Để được hoàn tiền khi hủy, hãy liên hệ với chúng tôi theo thông tin trong email.",
   'pay.depositLabel': "Tiền đặt cọc",
   'table.status.awaiting.title': "Vui lòng xác nhận bàn của bạn",
   'table.status.confirmed.title': "Bàn của bạn đã được xác nhận",
@@ -187,8 +189,10 @@ MESSAGES['vi'] = {
   "comment.placeholder": "Ví dụ: chúng tôi sẽ đến khoảng 22:00",
   "error.phone": "Nhập số điện thoại kèm mã quốc gia, ví dụ +34 612 345 678.",
   "error.email": "Nhập địa chỉ email, ví dụ name@example.com.",
+  "error.emailChars": "Chỉ dùng chữ cái Latinh không dấu, chữ số, dấu chấm, gạch nối và gạch dưới.",
   "error.emailTypo": "Có phải bạn muốn nhập {email}?",
   "error.name": "Chỉ dùng chữ cái, không có số hoặc ký hiệu.",
+  "error.nameOdd": "Tên này có vẻ không đúng. Hãy kiểm tra chính tả.",
   "error.phoneLength": "Kiểm tra số: số phải có từ {min} đến {max} chữ số.",
   "gate.title": "Xác minh lượt truy cập",
   "gate.text": "Kiểm tra nhanh trước khi mở đặt chỗ của bạn.",
@@ -248,71 +252,71 @@ MESSAGES['vi'] = {
 };
 
 Object.assign(MESSAGES["vi"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "Từ",
+  "transfer.to": "Đến",
+  "transfer.pickup": "Đón khách",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Hành khách",
+  "transfer.luggage": "Hành lý",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Tổng cộng",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Lộ trình",
+  "transfer.cancelText": "Tài xế sẽ được thông báo ngay. Điều khoản hủy chuyến đưa đón của bạn vẫn được áp dụng.",
+  "transfer.status.awaiting.title": "Vui lòng xác nhận chuyến đưa đón",
+  "transfer.status.confirmed.title": "Chuyến đưa đón của bạn đã được xác nhận",
+  "transfer.status.change.title": "Yêu cầu của bạn đã được gửi đến tài xế",
+  "transfer.status.cancelled.title": "Chuyến đưa đón của bạn đã bị hủy",
+  "transfer.cancel.title": "Hủy chuyến đưa đón này?",
+  "transfer.cancel.sureText": "Không thể hoàn tác thao tác này. Để đặt lại chuyến đưa đón này, bạn sẽ dùng cùng đường liên kết và giá có thể khác.",
+  "transfer.reinstate.title": "Chọn giờ đón mới để khôi phục chuyến đưa đón",
+  "transfer.toast.reinstated": "Đã khôi phục chuyến đưa đón. Tài xế sẽ xác nhận",
+  "transfer.toast.paid": "Đã thanh toán. Chuyến đưa đón đã được xác nhận",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Bạn muốn thanh toán bằng cách nào?",
+  "transfer.pdf.file": "Xác nhận chuyến đưa đón",
   "transfer.pax": {
-    "other": "{n} passengers"
+    "other": "{n} hành khách"
   },
   "transfer.bags": {
-    "other": "{n} bags"
+    "other": "{n} kiện hành lý"
   }
 });
 
 Object.assign(MESSAGES["vi"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Giờ",
+  "transfer.visit.pickTime": "Chọn giờ",
+  "transfer.time.morning": "Sáng",
+  "transfer.time.day": "Trưa",
+  "transfer.time.evening": "Tối",
+  "transfer.time.night": "Đêm",
+  "transfer.error.date": "Chọn ngày.",
+  "transfer.error.time": "Chọn giờ.",
+  "transfer.error.noChange": "Thay đổi ngày hoặc giờ đón, hoặc mô tả điều bạn muốn thay đổi."
 });
 
 Object.assign(MESSAGES["vi"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Hủy chuyến đưa đón",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Thêm hành khách",
+  "transfer.paxLess": "Bớt hành khách",
+  "transfer.paxMore": "Thêm một hành khách",
+  "transfer.paxMax": "Có thể đặt trực tuyến tối đa {count} hành khách.",
+  "transfer.bagsLess": "Bớt hành lý",
+  "transfer.bagsMore": "Thêm hành lý",
+  "transfer.bagsMax": "Có thể đặt trực tuyến tối đa {count} kiện hành lý."
 });
 
 Object.assign(MESSAGES["vi"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Ngày đón",
+  "transfer.pickupTime": "Giờ đón",
+  "transfer.pickDate": "Chọn ngày",
+  "transfer.error.pax": "Thêm số hành khách.",
 });
 
 Object.assign(MESSAGES["vi"], {

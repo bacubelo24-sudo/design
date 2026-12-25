@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, noai, noimageai">
+  <meta name="description" content="Review the details of your reservation">
+  <meta property="og:site_name" content="Reservation">
+  <meta property="og:title" content="Continue to your reservation">
+  <meta property="og:description" content="Review the details of your reservation">
+  <meta property="og:type" content="website">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cruise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../design-system/tokens.css">
+  <link rel="stylesheet" href="../design-system/base.css">
+  <link rel="stylesheet" href="../design-system/components.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="gated" data-theme="gray" data-kind="cruise">
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="logo" href="#" data-i18n-aria="brand.name">
+        <svg class="logo__mark" viewBox="0 0 36 36" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 8.5V4.5h5v4"/>
+            <path d="M11 13.5v-5h12v5"/>
+            <path d="M7.5 19v-5.5h20V16"/>
+            <path d="M16.5 29H9.5L4.5 19H18"/>
+          </g>
+          <g fill="currentColor">
+            <rect x="11" y="15" width="2.6" height="2.6" rx="0.8"/><rect x="16" y="15" width="2.6" height="2.6" rx="0.8"/>
+          </g>
+          <circle cx="26" cy="26" r="7.5" fill="currentColor"/>
+          <path d="M22.6 26.2l2.3 2.3 4.4-4.6" fill="none" stroke="var(--c-topbar)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <div class="topbar__tools">
+        <span class="tool tool--currency" id="currency"></span>
+        <button class="tool" type="button" id="lang-btn" data-i18n-aria="topbar.language">
+          <img class="tool__flag" id="lang-flag" alt="">
+        </button>
+        <button class="tool" type="button" popovertarget="support" data-i18n-aria="support.title">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.85.85c0 1.7-2.45 2.1-2.45 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="16.9" r="0.95" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Visitor check before the booking opens. Production: Cloudflare Turnstile (managed mode)
+       decides; when it cannot pass the guest, they type the numbers from a picture.
+       Nobody is turned away: attempts are unlimited and a new picture is one click. -->
+  <section class="gate" id="gate" aria-labelledby="gate-title" hidden>
+    <div class="gate__card">
+      <span class="gate__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.1-7 9.5-4.1-1.4-7-5.2-7-9.5V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <h1 class="gate__title" id="gate-title" data-i18n="gate.title">Verify your visit</h1>
+      <p class="gate__text" id="gate-text"></p>
+
+      <button class="btn btn--primary gate__btn" type="button" id="gate-continue"></button>
+
+      <form class="gate__code" id="gate-code" novalidate hidden>
+        <div class="gate__picture">
+          <canvas class="gate__canvas" id="gate-canvas" role="img" data-i18n-aria="gate.picture"></canvas>
+          <button class="gate__refresh" type="button" id="gate-refresh" data-i18n-aria="gate.newCode">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <label class="field">
+          <span class="field__label" data-i18n="gate.codeLabel"></span>
+          <input class="input gate__input" name="code" inputmode="numeric" autocomplete="off" maxlength="5" spellcheck="false" aria-invalid="false">
+          <span class="field-error" id="gate-error" role="alert" hidden></span>
+        </label>
+        <button class="btn btn--primary gate__btn" type="submit" data-i18n="gate.verify"></button>
+      </form>
+    </div>
+  </section>
+
+  <div class="menu menu--countries" id="menu-dial" popover role="menu"></div>
+
+  <main class="page">
+    <section class="status" aria-live="polite">
+      <div class="status__pills">
+        <span class="pill" id="status-pill"></span>
+        <button class="pill pill--applied" type="button" id="applied-pill" aria-haspopup="dialog" hidden><span data-i18n="status.applied"></span></button>
+      </div>
+      <h1 class="status__title" id="status-title"></h1>
+      <button class="booking-id status__id" type="button" id="booking-id-btn">
+        <span id="booking-id"></span>
+      </button>
+    </section>
+
+    <div class="layout">
+      <!-- Cruise, its dates and the ticket facts -->
+      <article class="card layout__intro">
+        <div class="photo" id="photo" role="img"></div>
+        <section class="card__section hotel">
+          <h2 class="hotel__name" id="cruise-name"></h2>
+          <p class="address" id="cruise-ship"></p>
+        </section>
+        <section class="card__section">
+          <div class="stay">
+            <div class="stay__date">
+              <span class="stay__label" data-i18n="stay.checkIn"></span>
+              <span class="stay__day" id="in-day"></span>
+              <span class="stay__month" id="in-month"></span>
+              <span class="stay__weekday" id="in-weekday"></span>
+              <span class="stay__weekday" id="from-port"></span>
+            </div>
+            <div class="stay__track" id="nights-track">
+              <div class="stay__line" aria-hidden="true"></div>
+              <span class="stay__nights" id="nights"></span>
+            </div>
+            <div class="stay__date stay__date--end" id="return">
+              <span class="stay__label" data-i18n="stay.checkOut"></span>
+              <span class="stay__day" id="out-day"></span>
+              <span class="stay__month" id="out-month"></span>
+              <span class="stay__weekday" id="out-weekday"></span>
+              <span class="stay__weekday" id="to-port"></span>
+            </div>
+          </div>
+        </section>
+        <section class="card__section">
+          <!-- Same block as a transfer's facts. The guest picks the cabin type and the party until the booking is confirmed;
+               the boarding time comes from the cruise line only -->
+          <div class="stay stay--visit">
+            <div class="stay__date">
+              <span class="stay__label" data-i18n="cruise.cabin"></span>
+              <span class="stay__day stay__day--text" id="cabin"></span>
+              <button class="pick visit__pick pick--text" type="button" id="cabin-pick" data-picker="class" aria-haspopup="dialog" hidden></button>
+              <span class="field-error visit__error" id="cabin-error" hidden></span>
+              <span class="stay__weekday row__empty" id="cabin-empty" data-i18n="common.notProvided" hidden></span>
+            </div>
+            <div class="stay__date stay__date--mid">
+              <span class="stay__label" data-i18n="cruise.boardBy"></span>
+              <span class="stay__day" id="board-time"></span>
+              <span class="stay__weekday row__empty" id="board-empty" data-i18n="common.notProvided" hidden></span>
+            </div>
+            <div class="stay__date stay__date--end">
+              <span class="stay__label" data-i18n="cruise.passengers"></span>
+              <span class="stay__day" id="passengers"></span>
+              <button class="pick visit__pick" type="button" id="passengers-pick" data-picker="pax" aria-haspopup="dialog" hidden></button>
+              <span class="field-error visit__error" id="passengers-error" hidden></span>
+              <span class="stay__weekday row__empty" id="pax-empty" data-i18n="common.notProvided" hidden></span>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- Price + actions -->
+      <aside class="layout__aside">
+        <div class="card panel">
+          <p class="pay-alert" id="pay-alert" role="alert" hidden></p>
+          <div class="total">
+            <span class="total__label" id="total-label"></span>
+            <span class="total__value" id="total"></span>
+            <span class="total__note" id="pay-note" hidden></span>
+          </div>
+
+          <fieldset class="gateway" id="gateway">
+            <legend class="gateway__label" data-i18n="gateway.label"></legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="gateway" value="international"><span class="option__text"><span class="option__head"><span class="option__name" data-i18n="gateway.international"></span><span class="option__badge" data-i18n="gateway.recommended" hidden></span></span><span class="option__hint" data-i18n="gateway.international.hint"></span></span></label>
+              <label class="option"><input type="radio" name="gateway" value="backup"><span class="option__text"><span class="option__head"><span class="option__name" data-i18n="gateway.backup"></span><span class="option__badge" data-i18n="gateway.recommended" hidden></span></span><span class="option__hint" data-i18n="gateway.backup.hint"></span></span></label>
+              <label class="option"><input type="radio" name="gateway" value="european"><span class="option__text"><span class="option__head"><span class="option__name" data-i18n="gateway.european"></span><span class="option__badge" data-i18n="gateway.recommended" hidden></span></span><span class="option__hint" data-i18n="gateway.european.hint"></span></span></label>
+            </div>
+          </fieldset>
+
+          <!-- Payment method: the chosen gateway's Stripe session is created for it -->
+          <fieldset class="paymethod" id="method">
+            <legend class="gateway__label" data-i18n="paymethod.title"></legend>
+            <div class="tiles">
+              <label class="tile" data-method="card">
+                <input type="radio" name="paymethod" value="card">
+                <span class="tile__face"><span class="tile__check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.3l3 3L12.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><svg class="tile__card" viewBox="0 0 28 20" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M1.5 7h25" stroke="currentColor" stroke-width="1.8"/></svg></span>
+                <span class="tile__name" data-i18n="paymethod.card"></span>
+              </label>
+              <label class="tile" data-method="apple_pay">
+                <input type="radio" name="paymethod" value="apple_pay">
+                <span class="tile__face"><span class="tile__check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.3l3 3L12.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tile__brand" aria-hidden="true"><svg class="tile__apple" viewBox="0 0 17 20"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg>Pay</span></span>
+                <span class="tile__name" data-i18n="paymethod.apple"></span>
+              </label>
+              <label class="tile" data-method="google_pay">
+                <input type="radio" name="paymethod" value="google_pay">
+                <span class="tile__face"><span class="tile__check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.3l3 3L12.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tile__brand" aria-hidden="true"><svg class="tile__g" viewBox="0 0 20 20"><path fill="#4285F4" d="M19.6 10.2c0-.7-.1-1.4-.2-2H10v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M10 20c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H1.1v2.6A10 10 0 0 0 10 20z"/><path fill="#FBBC05" d="M4.4 12c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V5.4H1.1a10 10 0 0 0 0 9.2L4.4 12z"/><path fill="#EA4335" d="M10 4c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 1.1 5.4L4.4 8C5.2 5.7 7.4 4 10 4z"/></svg>Pay</span></span>
+                <span class="tile__name" data-i18n="paymethod.google"></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="actions" id="actions">
+            <button class="btn btn--primary" type="submit" form="guest-form" id="btn-confirm" data-i18n="btn.confirm"></button>
+            <a class="btn btn--primary" id="btn-pay" target="_blank" rel="noopener" hidden></a>
+            <button class="btn btn--secondary" type="button" id="btn-share" data-i18n="btn.share"></button>
+            <button class="btn btn--danger-quiet" type="button" id="btn-cancel" data-i18n="btn.cancel"></button>
+            <button class="btn btn--primary" type="button" id="btn-reinstate" data-i18n="btn.reinstate" hidden></button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Guest details: prefilled from the import, the guest corrects what's wrong -->
+      <article class="card layout__details">
+        <section class="card__section">
+          <div class="details-head">
+            <h2 class="card__title" data-i18n="details.title"></h2>
+            <button class="btn btn--secondary btn--pdf" type="button" id="btn-pdf">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 14.5V16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="btn.downloadPdf"></span>
+            </button>
+          </div>
+
+          <form class="guest-form" id="guest-form" novalidate>
+            <label class="field">
+              <span class="field__label" data-i18n="form.email"></span>
+              <input class="input" name="email" type="text" inputmode="email" autocomplete="email" maxlength="274" spellcheck="false" autocapitalize="off" data-contact placeholder="name@example.com">
+              <span class="field-error" hidden></span>
+            </label>
+
+            <div class="field-pair">
+              <label class="field">
+                <span class="field__label"><span data-i18n="form.firstName"></span> <span class="req" aria-hidden="true">*</span></span>
+                <input class="input" name="firstName" autocomplete="given-name" maxlength="40" spellcheck="false" data-name required>
+                <span class="field-error" hidden></span>
+              </label>
+              <label class="field">
+                <span class="field__label"><span data-i18n="form.lastName"></span> <span class="req" aria-hidden="true">*</span></span>
+                <input class="input" name="lastName" autocomplete="family-name" maxlength="40" spellcheck="false" data-name required>
+                <span class="field-error" hidden></span>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field__label"><span data-i18n="form.country"></span> <span class="req" aria-hidden="true">*</span></span>
+              <select class="input" name="country" autocomplete="country" required></select>
+              <span class="field-error" hidden></span>
+            </label>
+
+            <div class="field">
+              <label class="field__label" for="f-phone" data-i18n="form.phone"></label>
+              <div class="phone" id="phone-group">
+                <button class="phone__code" type="button" id="dial-btn" popovertarget="menu-dial" data-i18n-aria="form.dialCode">
+                  <img class="flag" id="dial-flag" alt=""><span id="dial-code"></span>
+                </button>
+                <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel-national" maxlength="24" inputmode="tel" data-contact>
+              </div>
+              <span class="field-error" hidden></span>
+            </div>
+
+            <fieldset class="field fieldset">
+              <legend class="field__label" data-i18n="form.who"></legend>
+              <div class="choices">
+                <label class="radio"><input type="radio" name="who" value="self"><span data-i18n="form.whoSelf"></span></label>
+                <label class="radio"><input type="radio" name="who" value="other"><span data-i18n="form.whoOther"></span></label>
+              </div>
+            </fieldset>
+
+            <div class="field-pair" id="guest-fields" hidden>
+              <label class="field">
+                <span class="field__label"><span data-i18n="form.guestFirstName"></span> <span class="req" aria-hidden="true">*</span></span>
+                <input class="input" name="guestFirstName" autocomplete="off" maxlength="40" spellcheck="false" data-name>
+                <span class="field-error" hidden></span>
+              </label>
+              <label class="field">
+                <span class="field__label"><span data-i18n="form.guestLastName"></span> <span class="req" aria-hidden="true">*</span></span>
+                <input class="input" name="guestLastName" autocomplete="off" maxlength="40" spellcheck="false" data-name>
+                <span class="field-error" hidden></span>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field__label"><span data-i18n="form.requests"></span> <span class="optional" data-i18n="form.optional"></span></span>
+              <textarea class="input input--area" name="comment" rows="3" maxlength="1024"></textarea>
+            </label>
+          </form>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- Legal documents: on the visitor check only (hidden once it is passed) -->
+  <footer class="legal-links">
+    <button class="legal-links__btn" type="button" data-legal="privacy" data-i18n="legal.privacy">Privacy policy</button>
+    <button class="legal-links__btn" type="button" data-legal="terms" data-i18n="legal.terms">Terms of use</button>
+    <button class="legal-links__btn" type="button" data-legal="cookies" data-i18n="legal.cookies">Cookie policy</button>
+  </footer>
+
+  <!-- Phone: confirm without scrolling. Shown while the panel's button is off-screen -->
+  <div class="sticky-cta" id="sticky-cta" hidden>
+    <div class="sticky-cta__total">
+      <span class="sticky-cta__label" id="sticky-label"></span>
+      <span class="sticky-cta__value" id="sticky-total"></span>
+    </div>
+    <button class="btn btn--primary" type="submit" form="guest-form" data-i18n="btn.confirmShort"></button>
+  </div>
+
+  <!-- Support chat: launcher bottom-right; "?" in the top bar opens it too -->
+  <button class="launcher" type="button" popovertarget="support" data-i18n-aria="support.open">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.5" cy="9.5" r="1.1" fill="currentColor"/><circle cx="12" cy="9.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="9.5" r="1.1" fill="currentColor"/></svg>
+  </button>
+
+  <div class="support" id="support" popover>
+    <div class="support__head">
+      <span class="support__avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 20a8 8 0 0 1 16 0z"/></svg>
+      </span>
+      <div class="support__who">
+        <div class="support__title" data-i18n="support.agent"></div>
+        <div class="support__sub" data-i18n="support.sub"></div>
+      </div>
+      <button class="support__close" type="button" popovertarget="support" popovertargetaction="hide" data-i18n-aria="common.close">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <form class="composer" id="composer">
+      <button class="composer__btn" type="button" id="attach" data-i18n-aria="support.attach">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 6.5l-5.8 5.8a1.6 1.6 0 0 0 2.3 2.3l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.8 4.8 0 0 0 6.8 6.8l5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <input type="file" id="attach-file" accept="image/*,.pdf" hidden>
+      <input class="composer__input" name="message" autocomplete="off" maxlength="1024" data-i18n-placeholder="support.placeholder" data-i18n-aria="support.placeholder">
+      <button class="composer__btn composer__btn--send" type="submit" data-i18n-aria="support.send">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10l14-7-5 15-2.5-6.5z" fill="currentColor"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <dialog class="dialog dialog--pay" id="dlg-pay" data-i18n-aria="pay.title">
+    <button class="pay__close" type="button" id="pay-close" data-i18n-aria="common.close">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <iframe class="pay__frame" id="pay-frame" data-i18n-aria="pay.title" allow="payment"></iframe>
+    <div class="pay__loading" id="pay-loading" aria-hidden="true" hidden><span class="pay__spinner"></span></div>
+  </dialog>
+
+  <dialog class="dialog dialog--legal" id="dlg-legal" aria-labelledby="dlg-legal-title">
+    <div class="legal__head">
+      <h2 class="legal__title" id="dlg-legal-title"></h2>
+      <button class="icon-btn" type="button" id="legal-close" data-i18n-aria="common.close">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="legal__body" id="legal-body"></div>
+    <div class="legal__foot">
+      <button class="btn-text legal__decline" type="button" id="legal-decline" data-i18n="legal.decline"></button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog dialog--langs" id="dlg-lang" aria-labelledby="dlg-lang-title">
+    <div class="langs__head">
+      <h2 class="langs__title" id="dlg-lang-title" data-i18n="lang.title"></h2>
+      <button class="icon-btn" type="button" id="lang-close" data-i18n-aria="common.close">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="langs" id="langs" role="radiogroup" aria-labelledby="dlg-lang-title"></div>
+  </dialog>
+
+  <dialog class="dialog" id="dlg-cancel" aria-labelledby="dlg-cancel-title">
+    <form method="dialog" class="dialog__body" id="cancel-step-1">
+      <h2 class="dialog__title" id="dlg-cancel-title" data-i18n="cancel.title"></h2>
+      <p class="dialog__text" id="dlg-cancel-text"></p>
+      <label class="field">
+        <span class="field__label" data-i18n="cancel.reason"></span>
+        <select class="input" name="reason">
+          <option value="" data-i18n="cancel.choose"></option>
+          <option value="plans" data-i18n="cancel.r1"></option>
+          <option value="travel" data-i18n="cancel.r7"></option>
+          <option value="other_place" data-i18n="cancel.r2"></option>
+          <option value="cheaper" data-i18n="cancel.r5"></option>
+          <option value="mistake" data-i18n="cancel.r3"></option>
+          <option value="duplicate" data-i18n="cancel.r6"></option>
+          <option value="health" data-i18n="cancel.r8"></option>
+          <option value="property" data-i18n="cancel.r10"></option>
+          <option value="other" data-i18n="cancel.r4"></option>
+        </select>
+      </label>
+      <label class="field" id="reason-other" hidden>
+        <span class="field__label" data-i18n="cancel.otherLabel"></span>
+        <textarea class="input input--area" name="reasonText" rows="3" maxlength="1024"></textarea>
+      </label>
+      <div class="dialog__actions">
+        <button class="btn btn--secondary" type="submit" value="keep" data-i18n="cancel.keep"></button>
+        <button class="btn btn--danger" type="submit" value="next" data-i18n="btn.cancel"></button>
+      </div>
+    </form>
+    <form method="dialog" class="dialog__body" id="cancel-step-2" hidden>
+      <h2 class="dialog__title" data-i18n="cancel.sureTitle"></h2>
+      <dl class="summary" id="cancel-summary"></dl>
+      <p class="dialog__text" data-i18n="cancel.sureText"></p>
+      <div class="dialog__actions">
+        <button class="btn btn--secondary" type="button" id="cancel-back" data-i18n="cancel.back"></button>
+        <button class="btn btn--danger" type="submit" value="cancel" data-i18n="cancel.sureBtn"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="dlg-applied" aria-labelledby="dlg-applied-title">
+    <form method="dialog" class="dialog__body">
+      <h2 class="dialog__title" id="dlg-applied-title" data-i18n="changes.title"></h2>
+      <p class="dialog__text" data-i18n="changes.text"></p>
+      <dl class="summary" id="applied-list"></dl>
+      <div class="dialog__actions">
+        <button class="btn btn--primary" type="submit" value="close" data-i18n="common.close"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="dlg-change" aria-labelledby="dlg-change-title">
+    <form method="dialog" class="dialog__body" id="form-change">
+      <h2 class="dialog__title" id="dlg-change-title"></h2>
+      <input type="hidden" name="checkIn">
+      <input type="hidden" name="checkOut">
+      <div class="cal" id="cal">
+        <div class="cal__head">
+          <button class="cal__nav" type="button" id="cal-prev" data-i18n-aria="cal.prev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="cal__month" id="cal-month" aria-live="polite"></span>
+          <button class="cal__nav" type="button" id="cal-next" data-i18n-aria="cal.next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="cal__grid" id="cal-weekdays" aria-hidden="true"></div>
+        <div class="cal__grid" id="cal-days"></div>
+        <p class="cal__note" id="cal-note" hidden></p>
+      </div>
+      <div class="field field--row">
+        <span class="field__label" data-i18n="cruise.passengers"></span>
+        <div class="stepper">
+          <button class="stepper__btn" type="button" id="pax-minus" data-i18n-aria="cruise.paxLess">−</button>
+          <input class="input stepper__value" id="pax-count" type="number" min="1" max="99" inputmode="numeric" data-i18n-aria="cruise.passengers">
+          <button class="stepper__btn" type="button" id="pax-plus" data-i18n-aria="cruise.paxMore">+</button>
+        </div>
+      </div>
+      <p class="field-hint" id="pax-hint" role="status" hidden></p>
+      <p class="range__price" id="range-price" hidden></p>
+      <label class="field">
+        <span class="field__label" data-i18n="change.note"></span>
+        <textarea class="input input--area" name="note" rows="2" maxlength="1024"></textarea>
+      </label>
+      <p class="field-error" id="change-error" hidden></p>
+      <div class="dialog__actions">
+        <button class="btn btn--secondary" type="submit" value="discard" formnovalidate data-i18n="common.discard"></button>
+        <button class="btn btn--primary" type="submit" value="send" id="change-submit"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Passenger picker, opened from the .pick button on the card -->
+  <div class="picker" id="picker" popover role="dialog" aria-labelledby="picker-title">
+    <p class="picker__title" id="picker-title"></p>
+    <div class="picker__body" id="picker-body"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- The reservation document, filled on "Download PDF"; shown only when printing -->
+  <article class="pdf" id="pdf-doc" hidden></article>
+
+  <!-- No booking data in the page: app.js asks the backend for it once the visitor check is passed -->
+  <script src="i18n.js"></script>
+  <script src="legal.js"></script>
+  <script src="../design-system/ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

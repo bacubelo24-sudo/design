@@ -38,6 +38,8 @@ MESSAGES['fil'] = {
   'pay.declined': "Tinanggihan ang bayad mo. Subukan ang ibang paraan ng pagbabayad.",
   'pay.minDeposit': "Ang minimum na deposito ay {amount}. Iho-hold ang halagang ito at ibabalik sa check-out.",
   'pay.split': "Lumampas ang halaga sa maximum na limit na {amount} bawat transaksyon para sa paraang ito. Hahatiin ang bayad sa ilang bahagi.",
+  'pay.done': "Matagumpay ang bayad.",
+  'pay.doneEmail': "Makakatanggap ka ng email ng kumpirmasyon sa address na ibinigay mo. Para sa refund kung magkakansela ka, makipag-ugnayan sa amin gamit ang mga detalye sa email.",
   'pay.depositLabel': "Deposito",
   'table.status.awaiting.title': "Pakikumpirma ang iyong table reservation",
   'table.status.confirmed.title': "Kumpirmado na ang iyong mesa",
@@ -187,8 +189,10 @@ MESSAGES['fil'] = {
   "comment.placeholder": "Halimbawa, darating kami bandang 22:00",
   "error.phone": "Maglagay ng numero ng telepono kasama ang country code, halimbawa +34 612 345 678.",
   "error.email": "Maglagay ng email address, halimbawa name@example.com.",
+  "error.emailChars": "Mga titik na Latin, numero, tuldok, gitling at underscore lang ang gamitin.",
   "error.emailTypo": "Ang ibig mo bang sabihin ay {email}?",
   "error.name": "Mga titik lang ang gamitin, walang numero o simbolo.",
+  "error.nameOdd": "Mukhang mali ang pangalang ito. Suriin ang baybay.",
   "error.phoneLength": "Suriin ang numero: dapat may {min} hanggang {max} digit ito.",
   "gate.title": "I-verify ang pagbisita",
   "gate.text": "Mabilis na pagsusuri bago namin buksan ang booking mo.",
@@ -248,73 +252,73 @@ MESSAGES['fil'] = {
 };
 
 Object.assign(MESSAGES["fil"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "Mula sa",
+  "transfer.to": "Papunta sa",
+  "transfer.pickup": "Pagsundo",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Mga pasahero",
+  "transfer.luggage": "Bagahe",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Kabuuan",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Ruta",
+  "transfer.cancelText": "Aabisuhan agad ang driver. Nalalapat pa rin ang mga tuntunin sa pagkansela ng iyong transfer.",
+  "transfer.status.awaiting.title": "Pakikumpirma ang iyong transfer",
+  "transfer.status.confirmed.title": "Kumpirmado na ang iyong transfer",
+  "transfer.status.change.title": "Nasa driver na ang iyong kahilingan",
+  "transfer.status.cancelled.title": "Nakansela ang iyong transfer",
+  "transfer.cancel.title": "Kanselahin ang transfer na ito?",
+  "transfer.cancel.sureText": "Hindi na ito mababawi. Para i-book ulit ang transfer na ito, gagamitin mo ang parehong link, at maaaring mag-iba ang presyo.",
+  "transfer.reinstate.title": "Pumili ng bagong oras ng pagsundo para maibalik ang iyong transfer",
+  "transfer.toast.reinstated": "Naibalik na ang transfer. Kukumpirmahin ito ng driver",
+  "transfer.toast.paid": "Bayad na. Kumpirmado na ang transfer",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Paano mo gustong magbayad?",
+  "transfer.pdf.file": "Kumpirmasyon ng transfer",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "other": "{n} passengers"
+    "one": "{n} pasahero",
+    "other": "{n} na pasahero"
   },
   "transfer.bags": {
     "one": "{n} bag",
-    "other": "{n} bags"
+    "other": "{n} na bag"
   }
 });
 
 Object.assign(MESSAGES["fil"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Oras",
+  "transfer.visit.pickTime": "Pumili ng oras",
+  "transfer.time.morning": "Umaga",
+  "transfer.time.day": "Tanghali",
+  "transfer.time.evening": "Gabi",
+  "transfer.time.night": "Hatinggabi",
+  "transfer.error.date": "Pumili ng petsa.",
+  "transfer.error.time": "Pumili ng oras.",
+  "transfer.error.noChange": "Baguhin ang petsa o oras ng pagsundo, o ilarawan kung ano ang gusto mong baguhin."
 });
 
 Object.assign(MESSAGES["fil"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Kanselahin ang transfer",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Magdagdag ng pasahero",
+  "transfer.paxLess": "Bawasan ang pasahero",
+  "transfer.paxMore": "Dagdagan ang pasahero",
+  "transfer.paxMax": "Hanggang {count} pasahero ang maaaring i-book online.",
+  "transfer.bagsLess": "Mas kaunting bagahe",
+  "transfer.bagsMore": "Mas maraming bagahe",
+  "transfer.bagsMax": "Hanggang {count} bag ang maaaring i-book online."
 });
 
 Object.assign(MESSAGES["fil"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Petsa ng pagsundo",
+  "transfer.pickupTime": "Oras ng pagsundo",
+  "transfer.pickDate": "Pumili ng petsa",
+  "transfer.error.pax": "Ilagay ang bilang ng pasahero.",
 });
 
 Object.assign(MESSAGES["fil"], {

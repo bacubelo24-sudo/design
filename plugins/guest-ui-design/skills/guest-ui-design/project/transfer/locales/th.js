@@ -38,6 +38,8 @@ MESSAGES['th'] = {
   'pay.declined': "การชำระเงินของคุณถูกปฏิเสธ โปรดลองใช้วิธีชำระเงินอื่น",
   'pay.minDeposit': "เงินมัดจำขั้นต่ำคือ {amount} จำนวนนี้จะถูกกันไว้และคืนให้เมื่อเช็กเอาต์",
   'pay.split': "ยอดชำระเกินวงเงินสูงสุดต่อรายการ {amount} ของวิธีนี้ การชำระเงินจะถูกแบ่งเป็นหลายงวด",
+  'pay.done': "ชำระเงินสำเร็จแล้ว",
+  'pay.doneEmail': "คุณจะได้รับอีเมลยืนยันตามที่อยู่อีเมลที่ให้ไว้ หากยกเลิกและต้องการเงินคืน โปรดติดต่อเราตามข้อมูลในอีเมล",
   'pay.depositLabel': "เงินมัดจำ",
   'table.status.awaiting.title': "กรุณายืนยันโต๊ะของคุณ",
   'table.status.confirmed.title': "ยืนยันโต๊ะของคุณแล้ว",
@@ -187,8 +189,10 @@ MESSAGES['th'] = {
   'comment.placeholder': 'เช่น เราจะมาถึงประมาณ 22:00 น.',
   'error.phone': 'กรอกเบอร์โทรศัพท์พร้อมรหัสประเทศ เช่น +34 612 345 678',
   'error.email': 'กรอกที่อยู่อีเมล เช่น name@example.com',
+  'error.emailChars': "ใช้ได้เฉพาะตัวอักษรละติน ตัวเลข จุด ขีดกลาง และขีดล่าง",
   'error.emailTypo': "คุณหมายถึง {email} ใช่ไหม",
   'error.name': "กรุณาใช้ตัวอักษรเท่านั้น ไม่มีตัวเลขหรือสัญลักษณ์",
+  'error.nameOdd': "ชื่อนี้ดูเหมือนไม่ถูกต้อง โปรดตรวจสอบตัวสะกด",
   'error.phoneLength': "ตรวจสอบหมายเลข: ต้องมี {min} ถึง {max} หลัก",
   'gate.title': "ยืนยันการเข้าชม",
   'gate.text': "ตรวจสอบสั้นๆ ก่อนเปิดการจองของคุณ",
@@ -248,71 +252,71 @@ MESSAGES['th'] = {
 };
 
 Object.assign(MESSAGES["th"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "จาก",
+  "transfer.to": "ถึง",
+  "transfer.pickup": "จุดนัดรับ",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "ผู้โดยสาร",
+  "transfer.luggage": "สัมภาระ",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "ยอดรวม",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "เส้นทาง",
+  "transfer.cancelText": "เราจะแจ้งคนขับทันที เงื่อนไขการยกเลิกรถรับส่งของคุณยังคงมีผล",
+  "transfer.status.awaiting.title": "โปรดยืนยันรถรับส่งของคุณ",
+  "transfer.status.confirmed.title": "รถรับส่งของคุณได้รับการยืนยันแล้ว",
+  "transfer.status.change.title": "ส่งคำขอของคุณให้คนขับแล้ว",
+  "transfer.status.cancelled.title": "รถรับส่งของคุณถูกยกเลิกแล้ว",
+  "transfer.cancel.title": "ยกเลิกรถรับส่งนี้ไหม",
+  "transfer.cancel.sureText": "การดำเนินการนี้ย้อนกลับไม่ได้ หากต้องการจองรถรับส่งนี้อีกครั้ง ให้ใช้ลิงก์เดิม และราคาอาจเปลี่ยนไป",
+  "transfer.reinstate.title": "เลือกเวลารับใหม่เพื่อกู้คืนรถรับส่งของคุณ",
+  "transfer.toast.reinstated": "กู้คืนรถรับส่งแล้ว คนขับจะยืนยันให้",
+  "transfer.toast.paid": "ชำระเงินแล้ว ยืนยันรถรับส่งเรียบร้อย",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "คุณต้องการชำระเงินอย่างไร",
+  "transfer.pdf.file": "ใบยืนยันรถรับส่ง",
   "transfer.pax": {
-    "other": "{n} passengers"
+    "other": "ผู้โดยสาร {n} คน"
   },
   "transfer.bags": {
-    "other": "{n} bags"
+    "other": "สัมภาระ {n} ใบ"
   }
 });
 
 Object.assign(MESSAGES["th"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "เวลา",
+  "transfer.visit.pickTime": "เลือกเวลา",
+  "transfer.time.morning": "เช้า",
+  "transfer.time.day": "กลางวัน",
+  "transfer.time.evening": "เย็น",
+  "transfer.time.night": "ดึก",
+  "transfer.error.date": "เลือกวันที่",
+  "transfer.error.time": "เลือกเวลา",
+  "transfer.error.noChange": "เปลี่ยนวันที่หรือเวลารับ หรืออธิบายสิ่งที่คุณต้องการเปลี่ยน"
 });
 
 Object.assign(MESSAGES["th"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "ยกเลิกรถรับส่ง",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "เพิ่มผู้โดยสาร",
+  "transfer.paxLess": "ลดผู้โดยสาร",
+  "transfer.paxMore": "เพิ่มจำนวนผู้โดยสาร",
+  "transfer.paxMax": "จองออนไลน์ได้สูงสุด {count} คน",
+  "transfer.bagsLess": "ลดสัมภาระ",
+  "transfer.bagsMore": "เพิ่มสัมภาระ",
+  "transfer.bagsMax": "จองออนไลน์ได้สูงสุด {count} ใบ"
 });
 
 Object.assign(MESSAGES["th"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "วันที่รับ",
+  "transfer.pickupTime": "เวลารับ",
+  "transfer.pickDate": "เลือกวันที่",
+  "transfer.error.pax": "ระบุจำนวนผู้โดยสาร",
 });
 
 Object.assign(MESSAGES["th"], {

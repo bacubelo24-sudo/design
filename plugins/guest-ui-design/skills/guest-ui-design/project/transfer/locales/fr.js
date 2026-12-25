@@ -38,6 +38,8 @@ MESSAGES['fr'] = {
   'pay.declined': "Votre paiement a été refusé. Essayez un autre moyen de paiement.",
   'pay.minDeposit': "Le dépôt minimum est de {amount}. Ce montant est bloqué et vous sera restitué au départ.",
   'pay.split': "Le montant dépasse la limite maximale de {amount} par transaction pour ce moyen. Le paiement sera divisé en plusieurs parties.",
+  'pay.done': "Votre paiement a bien été effectué.",
+  'pay.doneEmail': "Vous recevrez un e-mail de confirmation à l’adresse indiquée. Pour un remboursement en cas d’annulation, contactez-nous aux coordonnées figurant dans cet e-mail.",
   'pay.depositLabel': "Dépôt",
   "table.status.awaiting.title": "Veuillez confirmer votre table",
   "table.status.confirmed.title": "Votre table est confirmée",
@@ -193,8 +195,10 @@ MESSAGES['fr'] = {
   'comment.placeholder': 'Par exemple : nous arriverons vers 22 h',
   'error.phone': 'Saisissez un numéro de téléphone avec l’indicatif du pays, par exemple +34 612 345 678.',
   'error.email': 'Saisissez une adresse e-mail, par exemple nom@exemple.fr.',
+  'error.emailChars': "Utilisez uniquement des lettres latines, chiffres, points, tirets et tirets bas.",
   'error.emailTypo': "Vouliez-vous dire {email} ?",
   'error.name': "Utilisez uniquement des lettres, sans chiffres ni symboles.",
+  'error.nameOdd': "Ce nom semble incorrect. Vérifiez l’orthographe.",
   'error.phoneLength': "Vérifiez le numéro : il doit comporter de {min} à {max} chiffres.",
   'gate.title': "Vérifiez votre visite",
   'gate.text': "Une vérification rapide avant d’ouvrir votre réservation.",
@@ -254,12 +258,12 @@ MESSAGES['fr'] = {
 };
 
 Object.assign(MESSAGES["fr"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "De",
+  "transfer.to": "À",
+  "transfer.pickup": "Prise en charge",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Passagers",
+  "transfer.luggage": "Bagages",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
@@ -268,61 +272,61 @@ Object.assign(MESSAGES["fr"], {
   "transfer.priceLabel": "Total",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Trajet",
+  "transfer.cancelText": "Le chauffeur sera prévenu immédiatement. Les conditions d’annulation de votre transfert restent applicables.",
+  "transfer.status.awaiting.title": "Veuillez confirmer votre transfert",
+  "transfer.status.confirmed.title": "Votre transfert est confirmé",
+  "transfer.status.change.title": "Votre demande a été transmise au chauffeur",
+  "transfer.status.cancelled.title": "Votre transfert est annulé",
+  "transfer.cancel.title": "Annuler ce transfert ?",
+  "transfer.cancel.sureText": "Cette action est irréversible. Pour réserver à nouveau ce transfert, vous utiliserez le même lien, et le prix peut être différent.",
+  "transfer.reinstate.title": "Choisissez une nouvelle heure de prise en charge pour rétablir votre transfert",
+  "transfer.toast.reinstated": "Transfert rétabli. Le chauffeur le confirmera",
+  "transfer.toast.paid": "Payé. Transfert confirmé",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Comment souhaitez-vous payer ?",
+  "transfer.pdf.file": "Confirmation de transfert",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "many": "{n} passengers",
-    "other": "{n} passengers"
+    "one": "{n} passager",
+    "many": "{n} de passagers",
+    "other": "{n} passagers"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "many": "{n} bags",
-    "other": "{n} bags"
+    "one": "{n} bagage",
+    "many": "{n} de bagages",
+    "other": "{n} bagages"
   }
 });
 
 Object.assign(MESSAGES["fr"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Heure",
+  "transfer.visit.pickTime": "Choisir une heure",
+  "transfer.time.morning": "Matin",
+  "transfer.time.day": "Après-midi",
+  "transfer.time.evening": "Soir",
+  "transfer.time.night": "Nuit",
+  "transfer.error.date": "Choisissez une date.",
+  "transfer.error.time": "Choisissez une heure.",
+  "transfer.error.noChange": "Modifiez la date ou l’heure de prise en charge, ou décrivez ce que vous souhaitez changer."
 });
 
 Object.assign(MESSAGES["fr"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Annuler le transfert",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Ajouter des passagers",
+  "transfer.paxLess": "Moins de passagers",
+  "transfer.paxMore": "Plus de passagers",
+  "transfer.paxMax": "Jusqu’à {count} passagers peuvent être réservés en ligne.",
+  "transfer.bagsLess": "Moins de bagages",
+  "transfer.bagsMore": "Plus de bagages",
+  "transfer.bagsMax": "Jusqu’à {count} bagages peuvent être réservés en ligne."
 });
 
 Object.assign(MESSAGES["fr"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Date de départ",
+  "transfer.pickupTime": "Heure de départ",
+  "transfer.pickDate": "Choisir une date",
+  "transfer.error.pax": "Indiquez le nombre de passagers.",
 });
 
 Object.assign(MESSAGES["fr"], {

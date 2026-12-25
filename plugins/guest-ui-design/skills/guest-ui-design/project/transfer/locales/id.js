@@ -38,6 +38,8 @@ MESSAGES['id'] = {
   'pay.declined': "Pembayaran Anda ditolak. Silakan coba metode pembayaran lain.",
   'pay.minDeposit': "Deposit minimum adalah {amount}. Jumlah ini ditahan dan dikembalikan saat check-out.",
   'pay.split': "Jumlah pembayaran melebihi batas maksimum transaksi {amount} untuk metode ini. Pembayaran akan dibagi menjadi beberapa bagian.",
+  'pay.done': "Pembayaran Anda berhasil.",
+  'pay.doneEmail': "Anda akan menerima email konfirmasi di alamat yang Anda berikan. Untuk pengembalian dana jika membatalkan, hubungi kami melalui kontak di email tersebut.",
   'pay.depositLabel': "Deposit",
   'table.status.awaiting.title': "Mohon konfirmasi meja Anda",
   'table.status.confirmed.title': "Meja Anda sudah dikonfirmasi",
@@ -187,8 +189,10 @@ MESSAGES['id'] = {
   "comment.placeholder": "Misalnya, kami tiba sekitar pukul 22.00",
   "error.phone": "Masukkan nomor telepon beserta kode negara, misalnya +34 612 345 678.",
   "error.email": "Masukkan alamat email, misalnya nama@contoh.com.",
+  "error.emailChars": "Gunakan hanya huruf Latin, angka, titik, tanda hubung, dan garis bawah.",
   "error.emailTypo": "Maksud Anda {email}?",
   "error.name": "Gunakan huruf saja, tanpa angka atau simbol.",
+  "error.nameOdd": "Nama ini tampaknya salah. Periksa ejaannya.",
   "error.phoneLength": "Periksa nomor: harus terdiri dari {min} hingga {max} digit.",
   "gate.title": "Verifikasi kunjungan Anda",
   "gate.text": "Pemeriksaan singkat sebelum kami membuka pemesanan Anda.",
@@ -248,12 +252,12 @@ MESSAGES['id'] = {
 };
 
 Object.assign(MESSAGES["id"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "Dari",
+  "transfer.to": "Ke",
+  "transfer.pickup": "Penjemputan",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Penumpang",
+  "transfer.luggage": "Bagasi",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
@@ -262,57 +266,57 @@ Object.assign(MESSAGES["id"], {
   "transfer.priceLabel": "Total",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Rute",
+  "transfer.cancelText": "Pengemudi akan segera diberi tahu. Ketentuan pembatalan transfer Anda tetap berlaku.",
+  "transfer.status.awaiting.title": "Konfirmasikan transfer Anda",
+  "transfer.status.confirmed.title": "Transfer Anda telah dikonfirmasi",
+  "transfer.status.change.title": "Permintaan Anda sudah ada pada pengemudi",
+  "transfer.status.cancelled.title": "Transfer Anda dibatalkan",
+  "transfer.cancel.title": "Batalkan transfer ini?",
+  "transfer.cancel.sureText": "Tindakan ini tidak dapat diurungkan. Untuk memesan transfer ini lagi, Anda perlu memakai tautan yang sama, dan harganya mungkin berbeda.",
+  "transfer.reinstate.title": "Pilih waktu penjemputan baru untuk memulihkan transfer Anda",
+  "transfer.toast.reinstated": "Transfer dipulihkan. Pengemudi akan mengonfirmasinya",
+  "transfer.toast.paid": "Sudah dibayar. Transfer dikonfirmasi",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Bagaimana Anda ingin membayar?",
+  "transfer.pdf.file": "Konfirmasi transfer",
   "transfer.pax": {
-    "other": "{n} passengers"
+    "other": "{n} penumpang"
   },
   "transfer.bags": {
-    "other": "{n} bags"
+    "other": "{n} tas"
   }
 });
 
 Object.assign(MESSAGES["id"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Jam",
+  "transfer.visit.pickTime": "Pilih jam",
+  "transfer.time.morning": "Pagi",
+  "transfer.time.day": "Siang",
+  "transfer.time.evening": "Malam",
+  "transfer.time.night": "Larut malam",
+  "transfer.error.date": "Pilih tanggal.",
+  "transfer.error.time": "Pilih jam.",
+  "transfer.error.noChange": "Ubah tanggal atau waktu penjemputan, atau jelaskan apa yang ingin Anda ubah."
 });
 
 Object.assign(MESSAGES["id"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Batalkan transfer",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Tambahkan penumpang",
+  "transfer.paxLess": "Kurangi penumpang",
+  "transfer.paxMore": "Tambah penumpang",
+  "transfer.paxMax": "Hingga {count} penumpang dapat dipesan online.",
+  "transfer.bagsLess": "Kurangi bagasi",
+  "transfer.bagsMore": "Tambah bagasi",
+  "transfer.bagsMax": "Hingga {count} tas dapat dipesan online."
 });
 
 Object.assign(MESSAGES["id"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Tanggal jemput",
+  "transfer.pickupTime": "Waktu jemput",
+  "transfer.pickDate": "Pilih tanggal",
+  "transfer.error.pax": "Tambahkan jumlah penumpang.",
 });
 
 Object.assign(MESSAGES["id"], {

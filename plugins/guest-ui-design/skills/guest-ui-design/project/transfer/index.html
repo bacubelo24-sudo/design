@@ -24,12 +24,13 @@
       <a class="logo" href="#" data-i18n-aria="brand.name">
         <svg class="logo__mark" viewBox="0 0 36 36" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18.5 29H8.5A3.5 3.5 0 0 1 5 25.5v-15A3.5 3.5 0 0 1 8.5 7h17A3.5 3.5 0 0 1 29 10.5V17"/>
-            <path d="M5 13.5h24M11 4.5v5M23 4.5v5"/>
+            <path d="M13 8V4.5h8V8"/>
+            <path d="M6.5 16.5l2.4-6.6A3 3 0 0 1 11.7 8h10.6a3 3 0 0 1 2.8 1.9l2.1 5.6"/>
+            <path d="M16.5 26H4V19a2.5 2.5 0 0 1 2.5-2.5h12"/>
+            <path d="M7.5 26v3.5"/>
           </g>
           <g fill="currentColor">
-            <rect x="9" y="17" width="3" height="3" rx="0.8"/><rect x="15" y="17" width="3" height="3" rx="0.8"/>
-            <rect x="9" y="22.5" width="3" height="3" rx="0.8"/><rect x="15" y="22.5" width="3" height="3" rx="0.8"/>
+            <rect x="8" y="19.7" width="3" height="3" rx="0.8"/><rect x="14" y="19.7" width="3" height="3" rx="0.8"/>
           </g>
           <circle cx="26" cy="26" r="7.5" fill="currentColor"/>
           <path d="M22.6 26.2l2.3 2.3 4.4-4.6" fill="none" stroke="var(--c-topbar)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -205,19 +206,19 @@
           <form class="guest-form" id="guest-form" novalidate>
             <label class="field">
               <span class="field__label" data-i18n="form.email"></span>
-              <input class="input" name="email" type="email" autocomplete="email" maxlength="254" spellcheck="false" autocapitalize="off" data-contact placeholder="name@example.com">
+              <input class="input" name="email" type="text" inputmode="email" autocomplete="email" maxlength="274" spellcheck="false" autocapitalize="off" data-contact placeholder="name@example.com">
               <span class="field-error" hidden></span>
             </label>
 
             <div class="field-pair">
               <label class="field">
                 <span class="field__label"><span data-i18n="form.firstName"></span> <span class="req" aria-hidden="true">*</span></span>
-                <input class="input" name="firstName" autocomplete="given-name" maxlength="50" data-name required>
+                <input class="input" name="firstName" autocomplete="given-name" maxlength="40" spellcheck="false" data-name required>
                 <span class="field-error" hidden></span>
               </label>
               <label class="field">
                 <span class="field__label"><span data-i18n="form.lastName"></span> <span class="req" aria-hidden="true">*</span></span>
-                <input class="input" name="lastName" autocomplete="family-name" maxlength="50" data-name required>
+                <input class="input" name="lastName" autocomplete="family-name" maxlength="40" spellcheck="false" data-name required>
                 <span class="field-error" hidden></span>
               </label>
             </div>
@@ -234,7 +235,7 @@
                 <button class="phone__code" type="button" id="dial-btn" popovertarget="menu-dial" data-i18n-aria="form.dialCode">
                   <img class="flag" id="dial-flag" alt=""><span id="dial-code"></span>
                 </button>
-                <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel-national" maxlength="20" inputmode="tel" data-contact>
+                <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel-national" maxlength="24" inputmode="tel" data-contact>
               </div>
               <span class="field-error" hidden></span>
             </div>
@@ -250,19 +251,19 @@
             <div class="field-pair" id="guest-fields" hidden>
               <label class="field">
                 <span class="field__label"><span data-i18n="form.guestFirstName"></span> <span class="req" aria-hidden="true">*</span></span>
-                <input class="input" name="guestFirstName" autocomplete="off" maxlength="50" data-name>
+                <input class="input" name="guestFirstName" autocomplete="off" maxlength="40" spellcheck="false" data-name>
                 <span class="field-error" hidden></span>
               </label>
               <label class="field">
                 <span class="field__label"><span data-i18n="form.guestLastName"></span> <span class="req" aria-hidden="true">*</span></span>
-                <input class="input" name="guestLastName" autocomplete="off" maxlength="50" data-name>
+                <input class="input" name="guestLastName" autocomplete="off" maxlength="40" spellcheck="false" data-name>
                 <span class="field-error" hidden></span>
               </label>
             </div>
 
             <label class="field">
               <span class="field__label"><span data-i18n="form.requests"></span> <span class="optional" data-i18n="form.optional"></span></span>
-              <textarea class="input input--area" name="comment" rows="3" maxlength="500"></textarea>
+              <textarea class="input input--area" name="comment" rows="3" maxlength="1024"></textarea>
             </label>
           </form>
         </section>
@@ -310,7 +311,7 @@
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 6.5l-5.8 5.8a1.6 1.6 0 0 0 2.3 2.3l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.8 4.8 0 0 0 6.8 6.8l5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
       <input type="file" id="attach-file" accept="image/*,.pdf" hidden>
-      <input class="composer__input" name="message" autocomplete="off" maxlength="1000" data-i18n-placeholder="support.placeholder" data-i18n-aria="support.placeholder">
+      <input class="composer__input" name="message" autocomplete="off" maxlength="1024" data-i18n-placeholder="support.placeholder" data-i18n-aria="support.placeholder">
       <button class="composer__btn composer__btn--send" type="submit" data-i18n-aria="support.send">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10l14-7-5 15-2.5-6.5z" fill="currentColor"/></svg>
       </button>
@@ -370,7 +371,7 @@
       </label>
       <label class="field" id="reason-other" hidden>
         <span class="field__label" data-i18n="cancel.otherLabel"></span>
-        <textarea class="input input--area" name="reasonText" rows="3" maxlength="500"></textarea>
+        <textarea class="input input--area" name="reasonText" rows="3" maxlength="1024"></textarea>
       </label>
       <div class="dialog__actions">
         <button class="btn btn--secondary" type="submit" value="keep" data-i18n="cancel.keep"></button>
@@ -427,19 +428,10 @@
         </div>
       </div>
       <p class="field-hint" id="pax-hint" role="status" hidden></p>
-      <div class="field field--row">
-        <span class="field__label" data-i18n="transfer.luggage"></span>
-        <div class="stepper">
-          <button class="stepper__btn" type="button" id="bags-minus" data-i18n-aria="transfer.bagsLess">−</button>
-          <input class="input stepper__value" id="bags-count" type="number" min="0" max="99" inputmode="numeric" data-i18n-aria="transfer.luggage">
-          <button class="stepper__btn" type="button" id="bags-plus" data-i18n-aria="transfer.bagsMore">+</button>
-        </div>
-      </div>
-      <p class="field-hint" id="bags-hint" role="status" hidden></p>
       <p class="range__price" id="range-price" hidden></p>
       <label class="field">
         <span class="field__label" data-i18n="change.note"></span>
-        <textarea class="input input--area" name="note" rows="2" maxlength="500"></textarea>
+        <textarea class="input input--area" name="note" rows="2" maxlength="1024"></textarea>
       </label>
       <p class="field-error" id="change-error" hidden></p>
       <div class="dialog__actions">

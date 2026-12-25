@@ -38,6 +38,8 @@ MESSAGES['he'] = {
   'pay.declined': "התשלום נדחה. נסו אמצעי תשלום אחר.",
   'pay.minDeposit': "הפיקדון המינימלי הוא {amount}. הסכום נתפס ויוחזר ביציאה.",
   'pay.split': "הסכום חורג ממגבלת העסקה המרבית של {amount} לאמצעי זה. התשלום יחולק לכמה חלקים.",
+  'pay.done': "התשלום בוצע בהצלחה.",
+  'pay.doneEmail': "אימייל אישור יישלח לכתובת שמסרתם. לקבלת החזר במקרה של ביטול, פנו אלינו דרך פרטי הקשר שבאימייל.",
   'pay.depositLabel': "פיקדון",
   'table.status.awaiting.title': "נא לאשר את השולחן שלכם",
   'table.status.confirmed.title': "השולחן שלכם אושר",
@@ -193,8 +195,10 @@ MESSAGES['he'] = {
   "comment.placeholder": "לדוגמה, נגיע בסביבות 22:00",
   "error.phone": "הזינו מספר טלפון עם קידומת מדינה, לדוגמה +34 612 345 678.",
   "error.email": "הזינו כתובת אימייל, לדוגמה name@example.com.",
+  "error.emailChars": "השתמשו רק באותיות לטיניות, ספרות, נקודות, מקפים וקווים תחתונים.",
   "error.emailTypo": "האם התכוונתם ל-{email}?",
   "error.name": "השתמשו באותיות בלבד, ללא ספרות או סמלים.",
+  "error.nameOdd": "השם נראה שגוי. בדקו את האיות.",
   "error.phoneLength": "בדקו את המספר: הוא צריך להכיל {min} עד {max} ספרות.",
   "gate.title": "אימות הביקור",
   "gate.text": "בדיקה קצרה לפני שנפתח את ההזמנה.",
@@ -254,75 +258,75 @@ MESSAGES['he'] = {
 };
 
 Object.assign(MESSAGES["he"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "מוצא",
+  "transfer.to": "יעד",
+  "transfer.pickup": "איסוף",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "נוסעים",
+  "transfer.luggage": "מזוודות",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "סה״כ",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "מסלול",
+  "transfer.cancelText": "הנהג יקבל הודעה מיד. תנאי הביטול של ההסעה ממשיכים לחול.",
+  "transfer.status.awaiting.title": "נא לאשר את ההסעה",
+  "transfer.status.confirmed.title": "ההסעה שלך אושרה",
+  "transfer.status.change.title": "הבקשה שלך אצל הנהג",
+  "transfer.status.cancelled.title": "ההסעה שלך בוטלה",
+  "transfer.cancel.title": "לבטל את ההסעה?",
+  "transfer.cancel.sureText": "אי אפשר לבטל פעולה זו. כדי להזמין שוב את ההסעה יש להשתמש באותו קישור, והמחיר עשוי להיות שונה.",
+  "transfer.reinstate.title": "בחרו שעת איסוף חדשה כדי לשחזר את ההסעה",
+  "transfer.toast.reinstated": "ההסעה שוחזרה. הנהג יאשר אותה",
+  "transfer.toast.paid": "שולם. ההסעה אושרה",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "איך תרצו לשלם?",
+  "transfer.pdf.file": "אישור הסעה",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "two": "{n} passengers",
-    "other": "{n} passengers"
+    "one": "{n} נוסע",
+    "two": "{n} נוסעים",
+    "other": "{n} נוסעים"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "two": "{n} bags",
-    "other": "{n} bags"
+    "one": "{n} מזוודה",
+    "two": "{n} מזוודות",
+    "other": "{n} מזוודות"
   }
 });
 
 Object.assign(MESSAGES["he"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "שעה",
+  "transfer.visit.pickTime": "בחרו שעה",
+  "transfer.time.morning": "בוקר",
+  "transfer.time.day": "צהריים",
+  "transfer.time.evening": "ערב",
+  "transfer.time.night": "לילה",
+  "transfer.error.date": "בחרו תאריך.",
+  "transfer.error.time": "בחרו שעה.",
+  "transfer.error.noChange": "שנו את תאריך האיסוף או את השעה, או תארו מה תרצו לשנות."
 });
 
 Object.assign(MESSAGES["he"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "ביטול ההסעה",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "הוספת נוסעים",
+  "transfer.paxLess": "פחות נוסעים",
+  "transfer.paxMore": "יותר נוסעים",
+  "transfer.paxMax": "אפשר להזמין באינטרנט עד {count} נוסעים.",
+  "transfer.bagsLess": "פחות מזוודות",
+  "transfer.bagsMore": "יותר מזוודות",
+  "transfer.bagsMax": "אפשר להזמין באינטרנט עד {count} מזוודות."
 });
 
 Object.assign(MESSAGES["he"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "תאריך איסוף",
+  "transfer.pickupTime": "שעת איסוף",
+  "transfer.pickDate": "בחרו תאריך",
+  "transfer.error.pax": "יש להוסיף את מספר הנוסעים.",
 });
 
 Object.assign(MESSAGES["he"], {

@@ -16,10 +16,12 @@ let theme = pick('theme', ['gray', 'direct', 'reserve', 'platinum'], 'gray');
 const dataset = pick('data', ['full', 'limited', 'nothing'], 'full');
 const previewState = pick('state', ['awaiting', 'cancelled'], 'awaiting');
 const previewPrice = pick('price', ['paid', 'free', 'high'], 'paid');
+// Deposit typed on the start page
+const previewDeposit = /^\d{1,6}(\.\d{1,2})?$/.test(params.get('deposit') ?? '') ? Number(params.get('deposit')) : 0;
 // Table only: which of time and guests the booking came without
 const previewVisit = pick('visit', ['full', 'notime', 'noguests', 'none'], 'full');
 // Transfer only: which of the trip facts the booking came without (empty-data previews)
-const previewFields = pick('fields', ['full', 'notime', 'nopax', 'nobags', 'noaddr', 'none'], 'full');
+const previewFields = pick('fields', ['full', 'notime', 'nopax', 'noaddr', 'none'], 'full');
 
 /* ==========================================================
    Booking data. The page itself holds none: until the visitor check is
@@ -32,7 +34,7 @@ const previewFields = pick('fields', ['full', 'notime', 'nopax', 'nobags', 'noad
    (ISO "2027-01-14" is read too). Any field but id and checkin may be
    empty — render must cope with null everywhere.
    ========================================================== */
-const ROW_FIELDS = ['id', 'name', 'checkin', 'checkout', 'price', 'email', 'phone', 'title', 'address', 'image', 'guests_count', 'auth_key', 'hotel_id', 'stars', 'reviews', 'hotel_rating', 'hotel_country', 'booking_url', 'from_place', 'from_sub', 'to_place', 'to_sub', 'flight', 'luggage', 'distance_km', 'duration_min', 'vehicle'];
+const ROW_FIELDS = ['id', 'name', 'checkin', 'checkout', 'price', 'email', 'phone', 'title', 'address', 'image', 'guests_count', 'auth_key', 'hotel_id', 'stars', 'reviews', 'hotel_rating', 'hotel_country', 'booking_url', 'from_place', 'from_sub', 'to_place', 'to_sub', 'flight', 'distance_km', 'duration_min', 'vehicle'];
 
 // Missing fields and a {{field}} left as it is count as empty
 function readRow(raw = {}) {
@@ -69,7 +71,6 @@ const PREVIEW_ROWS = {
     guests_count: '3', auth_key: 'demo',
     from_place: 'Seville Airport', from_sub: 'SVQ · Terminal 1, arrivals',
     to_place: 'Casa Alameda', to_sub: 'Calle Feria 48, 41003 Seville',
-    luggage: '2',
   },
 };
 
@@ -80,7 +81,7 @@ function previewRow() {
   if (dataset !== 'full' && KIND === 'transfer') Object.assign(row, { from_sub: '', to_sub: '' });
   // Only the name (a transfer: the two endpoints), the date and the guest's own details
   if (dataset === 'nothing') {
-    Object.assign(row, { guests_count: '', luggage: '' });
+    Object.assign(row, { guests_count: '' });
     if (TABLEISH) row.checkin = row.checkin.split(' ')[0];
   }
   // A free booking (promo code): the backend's minimum deposit is held instead
@@ -94,7 +95,6 @@ function previewRow() {
     const f = previewFields;
     if (['notime', 'none'].includes(f)) row.checkin = (row.checkin || '').split(' ')[0];
     if (['nopax', 'none'].includes(f)) row.guests_count = '';
-    if (['nobags', 'none'].includes(f)) row.luggage = '';
     if (['noaddr', 'none'].includes(f)) Object.assign(row, { from_sub: '', to_sub: '' });
   }
   return row;
@@ -113,10 +113,9 @@ const SETTINGS = {
     // The largest party bookable online; a bigger group contacts the restaurant
     maxGuests: 50,
   },
-  // Transfer: the largest party and luggage bookable online; the price is fixed by the operator
+  // Transfer: the largest party bookable online; the price is fixed by the operator
   transfer: {
     maxPax: 8,
-    maxBags: 16,
   },
   // How far ahead and how long a booking can be
   bookUntil: '2027-12-31',
@@ -278,10 +277,13 @@ async function fetchRow() {
 const SLOTS = SETTINGS.table.slots;
 const MAX_GUESTS = SETTINGS.table.maxGuests;
 const MAX_PAX = SETTINGS.transfer.maxPax;
-const MAX_BAGS = SETTINGS.transfer.maxBags;
 
 // Everything below is filled from the row once it arrives
 let row, hotel, booking, ask, nights, nightlyRate, depositShare, trip;
+if (previewDeposit && !LINK) SETTINGS.minDeposit = previewDeposit; // never on a real guest link
+// The guest pays the larger of the two: the price, or the minimum deposit when the price is below it (a free booking too)
+function belowDeposit(total, min = booking.payment.minDeposit) { return has(total) && has(min) && total < min; }
+
 function initData(r) {
   if (KIND === 'transfer') return initTransfer(r);
   row = r;
@@ -320,7 +322,7 @@ function initData(r) {
     comment: '',
   };
   applyGuest(); // the guest's own saved form, over the row
-  booking.payment.dueNow = booking.total === 0 ? SETTINGS.minDeposit : booking.total;
+  booking.payment.dueNow = belowDeposit(booking.total) ? booking.payment.minDeposit : booking.total;
   // Table: a time or a party size the booking came without is picked by the guest on the page
   ask = { time: KIND === 'table' && !has(booking.time), guests: KIND === 'table' && !has(booking.guests) };
   nights = unitsOf();
@@ -329,7 +331,7 @@ function initData(r) {
   depositShare = booking.total ? booking.payment.dueNow / booking.total : 0;
 }
 
-/* Transfer: a route (two points), one pickup moment, passengers and luggage, and a vehicle class that
+/* Transfer: a route (two points), one pickup moment, passengers, and a vehicle class that
    sets the fixed price. The guest changes only the pickup date and time; the price follows the class. */
 function initTransfer(r) {
   row = r;
@@ -349,7 +351,6 @@ function initTransfer(r) {
     checkOut: null,
     time: when.time,
     guests: count(row.guests_count), // passengers
-    luggage: num(row.luggage), // bags
     durationMin: null,
     currency: SETTINGS.currency,
     total: num(row.price) ?? 0,
@@ -360,7 +361,7 @@ function initTransfer(r) {
     comment: '',
   };
   applyGuest();
-  booking.payment.dueNow = booking.total === 0 ? SETTINGS.minDeposit : booking.total;
+  booking.payment.dueNow = belowDeposit(booking.total) ? booking.payment.minDeposit : booking.total;
   // A date, time or party size the booking came without: the guest sets it on the page
   ask = { when: !has(booking.checkIn), time: !has(booking.time), pax: !has(booking.guests) };
   nights = 0;
@@ -385,14 +386,14 @@ const DAY = 86400000;
 const nightsBetween = (a, b) => Math.round((toDate(b) - toDate(a)) / DAY);
 // Units the price is counted in: nights of a stay, or guests at a table (a transfer keeps a fixed price)
 const unitsOf = () => (KIND === 'stay' ? nightsBetween(booking.checkIn, booking.checkOut) : booking.guests);
-// What the price line shows: a free booking (promo) reads 0.00, the deposit held is in the note above it
+// The price of the booking itself; a free one (promo) reads 0.00
 const shownTotal = () => booking.total;
-// A free booking still takes the minimum deposit: the panel shows that sum, since it is what gets paid
-const depositOnly = () => booking.total === 0 && has(booking.payment.minDeposit);
+// The minimum deposit is paid instead of a lower price: the panel shows that sum, with the note above it
+const depositOnly = () => belowDeposit(booking.total);
 const panelTotal = () => (depositOnly() ? booking.payment.minDeposit : shownTotal());
-// What is paid online for a given total; a free stay still holds the minimum deposit
+// What is paid online for a given total, never less than the minimum deposit
 const dueFor = (total) =>
-  total === 0 && has(booking.payment.minDeposit) ? booking.payment.minDeposit
+  belowDeposit(total) ? booking.payment.minDeposit
     : booking.payment.method === 'full' ? total : Math.round(total * depositShare * 100) / 100;
 const dateRange = (a, b) => `${fmt(a, { day: 'numeric', month: 'short' })} – ${fmt(b, { day: 'numeric', month: 'short', year: 'numeric' })}`;
 const summaryRows = (rows) => rows.filter(([, v]) => has(v)).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
@@ -562,7 +563,7 @@ function renderProperty() {
 
   $('#total-label').textContent = depositOnly() ? t('pay.depositLabel') : t('price.total', { nights: nights > 0 ? tp(UNIT, nights) : '' });
   // Table: the deposit comes off the bill
-  if ($('#bill-note')) $('#bill-note').hidden = booking.total === 0;
+  if ($('#bill-note')) $('#bill-note').hidden = depositOnly();
   $('#total').textContent = has(panelTotal()) ? money(panelTotal()) : '—';
   $('#method').hidden = !has(booking.payment.method);
 
@@ -599,7 +600,7 @@ function renderRoute() {
   renderFacts();
 }
 
-// Date, time and passengers; luggage lives in the change dialog only. A value the booking carried shows as text; a missing
+// Date, time and passengers. A value the booking carried shows as text; a missing
 // one (ask.*) becomes an editable pick that asks the guest for it — like the restaurant.
 function renderFacts() {
   factDate();
@@ -892,6 +893,10 @@ function renderCountries() {
 function fillForm() {
   const f = form();
   const b = booking.booker;
+  if (knownEmail === null) {
+    knownEmail = b.email ?? '';
+    [b.firstName, b.lastName, booking.guest?.firstName, booking.guest?.lastName].forEach((n) => has(n) && knownNames.add(n.trim()));
+  }
   f.email.value = b.email ?? '';
   f.firstName.value = b.firstName ?? '';
   f.lastName.value = b.lastName ?? '';
@@ -919,8 +924,12 @@ function syncWho() {
    What the guest may type. Fields refuse characters that can never
    be right; the rest is checked when the field is left or sent.
    ---------------------------------------------------------- */
-// A real mailbox address: no spaces, no double or edge dots, a domain with a letter TLD
-const EMAIL_LOCAL = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/;
+// A mailbox address: Latin letters, digits, . _ - only, no double or edge dots, a domain with a letter TLD.
+// The address the booking came with is kept as it is: the guest did not type it here and must not be stopped by it.
+let knownEmail = null;
+const knownNames = new Set(); // the same for names
+const EMAIL_LOCAL = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/;
+const localOk = (v, local) => local.length <= EMAIL_MAX.local && (v === knownEmail || EMAIL_LOCAL.test(local));
 const EMAIL_DOMAIN = /^(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,24}$/;
 // Mail providers guests use most; a domain one or two letters off one of them is a typo
 const MAIL_DOMAINS = ['gmail.com', 'googlemail.com', 'hotmail.com', 'outlook.com', 'live.com', 'msn.com', 'yahoo.com', 'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com', 'gmx.de', 'gmx.net', 'web.de', 't-online.de', 'mail.ru', 'yandex.ru', 'orange.fr', 'free.fr', 'libero.it', 'hotmail.co.uk', 'yahoo.co.uk', 'btinternet.com', 'qq.com', '163.com', 'naver.com'];
@@ -940,13 +949,14 @@ function editDistance(a, b) {
   return row[b.length];
 }
 
-// '' when fine, 'format' when it can't be an address, or the address the guest likely meant
+// '' when fine, 'chars' when a character is not allowed, 'format' when it can't be an address, or the address the guest likely meant
 function emailIssue(v) {
+  if (v !== knownEmail && EMAIL_STRAY.test(v)) return 'chars';
   const at = v.lastIndexOf('@');
-  if (at < 1 || v.length > 254) return 'format';
+  if (at < 1 || v.length > EMAIL_MAX.total) return 'format';
   const local = v.slice(0, at);
   const domain = v.slice(at + 1).toLowerCase();
-  if (local.length > 64 || !EMAIL_LOCAL.test(local) || !EMAIL_DOMAIN.test(domain)) return 'format';
+  if (!localOk(v, local) || !EMAIL_DOMAIN.test(domain)) return 'format';
   if (MAIL_DOMAINS.includes(domain)) return '';
   const close = MAIL_DOMAINS.find((d) => Math.abs(d.length - domain.length) <= 2 && editDistance(d, domain) <= (d.length > 6 ? 2 : 1));
   if (close) return `${local}@${close}`;
@@ -957,10 +967,8 @@ function emailIssue(v) {
 
 // Names: letters of any script, with single spaces, hyphens, apostrophes or dots between them
 const NAME_OK = /^[\p{L}\p{M}]+(?:(?:[ '’-]|\. ?)[\p{L}\p{M}]+)*\.?$/u;
-const cleanName = (v) => v.replace(/[^\p{L}\p{M} '’.-]/gu, '').replace(/ {2,}/g, ' ').replace(/^[ '’.-]+/, '');
-const cleanPhone = (v) => v.replace(/[^\d +()-]/g, '').replace(/ {2,}/g, ' ');
-// E.164: at most 15 digits with the country code
-const phoneDigits = () => ({ min: 6, max: 15 - String(ISO_DIAL[dialIso] ?? '').length });
+// 15 digits after the country code: more than any ordinary number, for the unusual ones
+const phoneDigits = () => ({ min: 6, max: 15 });
 
 // Spaces out, the domain in lower case: Name@GMAIL.com → Name@gmail.com
 const tidyEmail = (v) => {
@@ -976,7 +984,7 @@ function fieldError(input) {
   if (input.name === 'email') {
     if (!v) return noContact ? t('error.contact') : '';
     const issue = emailIssue(v);
-    return !issue ? '' : issue === 'format' ? t('error.email') : { text: t('error.emailTypo', { email: '\u0000' }), fix: issue };
+    return !issue ? '' : issue === 'chars' ? t('error.emailChars') : issue === 'format' ? t('error.email') : { text: t('error.emailTypo', { email: '\u0000' }), fix: issue };
   }
   if (input.name === 'country') return v ? '' : t('error.country');
   if (input.name === 'phone') {
@@ -988,6 +996,7 @@ function fieldError(input) {
   }
   if (input.required && !v) return t('error.required');
   if (input.hasAttribute('data-name') && v && !NAME_OK.test(v)) return t('error.name');
+  if (input.hasAttribute('data-name') && nameLooksOdd(v) && !knownNames.has(v)) return t('error.nameOdd');
   return '';
 }
 
@@ -1031,7 +1040,7 @@ function emailOk(v) {
   const at = v.lastIndexOf('@');
   if (at < 1) return false;
   const local = v.slice(0, at);
-  return local.length <= 64 && EMAIL_LOCAL.test(local) && EMAIL_DOMAIN.test(v.slice(at + 1));
+  return localOk(v, local) && EMAIL_DOMAIN.test(v.slice(at + 1));
 }
 
 // The whole form as the backend takes it: row fields (name/email/phone) ride edits; the rest is page state
@@ -1092,14 +1101,17 @@ function bindForm() {
   });
   // Clear an error as soon as the field becomes valid
   f.addEventListener('input', (e) => {
-    // Characters that can never be right don't get in
+    // What can never be right doesn't get in, and a full field takes no more (ui.js)
     const el = e.target;
-    const clean = el.name === 'email' ? el.value.replace(/\s/g, '') : el.name === 'phone' ? cleanPhone(el.value) : el.hasAttribute('data-name') ? cleanName(el.value) : el.value;
-    if (clean !== el.value) {
-      const pos = el.selectionStart - (el.value.length - clean.length);
-      el.value = clean;
-      // type=email has no caret API
-      try { el.setSelectionRange(pos, pos); } catch {}
+    const stray = guardInput(e, phoneDigits().max);
+    if (el.name === 'email') {
+      if (stray) return showError(el, t('error.emailChars'));
+      if (el.closest('.field').querySelector('.field-error').textContent === t('error.emailChars')) showError(el, '');
+    }
+    // A wrong character or a run like "fff" is marked at once, as in the email
+    if (el.hasAttribute('data-name')) {
+      if (stray) return showError(el, t('error.name'));
+      if (nameLooksOdd(el.value.trim()) && fieldError(el)) return showError(el, fieldError(el));
     }
     // Filling one contact clears the "email or phone" message on the other
     if (e.target.matches('[data-contact]')) {
@@ -1127,6 +1139,7 @@ function bindForm() {
     if (!iso) return;
     setDial(iso);
     $('#menu-dial').hidePopover();
+    if (f.phone.value.trim()) showError(f.phone, fieldError(f.phone)); // another code, another length
     f.phone.focus();
     save();
   });
@@ -1306,14 +1319,18 @@ function renderPayAlert() {
   // The chosen gateway takes less than is due in one payment: it is charged in parts
   const limit = gateways?.[gateway]?.maxAmount;
   const split = has(limit) && has(dueNow) && dueNow > limit && method !== 'at_property' && !paid && ['awaiting', 'confirmed'].includes(state);
-  const deposit = !split && !depositNoteOff && booking.total === 0 && has(minDeposit) && state === 'awaiting' && !paid;
+  const deposit = !depositNoteOff && depositOnly() && state === 'awaiting' && !paid;
+  // Money received (webhook): stays until the guest cancels
+  const done = paid && !payError && state !== 'cancelled';
   const el = $('#pay-alert');
-  el.hidden = !payError && !split && !deposit;
+  el.hidden = !payError && !split && !deposit && !done;
+  el.classList.toggle('pay-alert--ok', done);
   el.classList.toggle('pay-alert--note', !payError && (split || deposit));
   // Text comes from the key each render, so a language change translates it too
   if (payError) el.textContent = t(payError);
-  else if (split) el.textContent = t('pay.split', { amount: money(limit) });
-  else if (deposit) el.textContent = t('pay.minDeposit', { amount: money(minDeposit) });
+  // Without an email there is no letter to promise
+  else if (done) el.textContent = [t('pay.done'), has(booking.booker.email) ? t('pay.doneEmail') : ''].filter(Boolean).join(' ');
+  else el.textContent = [deposit ? t('pay.minDeposit', { amount: money(minDeposit) }) : '', split ? t('pay.split', { amount: money(limit) }) : ''].filter(Boolean).join(' ');
 }
 // Scrolls so the note above the total and the Next step button are both on screen;
 // on a short screen the button wins: it is what the guest needs next
@@ -1546,14 +1563,19 @@ function bindPayment() {
       $('#dlg-pay').close();
       return;
     }
-    if (e.data.status !== 'paid') return;
-    booking.payment.paid = true;
-    payError = null;
-    $('#dlg-pay').close();
-    state = 'confirmed';
-    renderState();
-    toast('toast.paid');
+    if (e.data.status === 'paid') paymentReceived();
   });
+}
+
+// The one place that turns the page into "paid": call it when the backend reports Stripe's webhook
+function paymentReceived() {
+  booking.payment.paid = true;
+  payError = null;
+  if ($('#dlg-pay').open) $('#dlg-pay').close();
+  state = 'confirmed';
+  renderState();
+  toast('toast.paid');
+  revealActions(); // the green message is above the total, bring it into view
 }
 
 function confirmReservation() {
@@ -1628,7 +1650,6 @@ function bind() {
       [t('transfer.routeLabel'), routeText()],
       [t('transfer.pickup'), whenText()],
       [t('transfer.passengers'), has(booking.guests) ? tp('transfer.pax', booking.guests) : ''],
-      [t('transfer.luggage'), has(booking.luggage) ? tp('transfer.bags', booking.luggage) : ''],
       [t('pdf.total'), has(shownTotal()) ? money(shownTotal()) : ''],
     ] : [
       [t('row.id'), booking.id],
@@ -1667,11 +1688,9 @@ function bind() {
     const long = (iso) => fmt(iso, { day: 'numeric', month: 'long', year: 'numeric' });
     const whenLong = (b) => [has(b.checkIn) ? long(b.checkIn) : '', has(b.time) ? clock(b.time) : ''].filter(Boolean).join(', ');
     const paxText = (n) => (has(n) ? tp('transfer.pax', n) : '—');
-    const bagsText = (n) => (has(n) ? tp('transfer.bags', n) : '—');
     const rows = KIND === 'transfer' ? [
       [t('transfer.pickup'), pair(whenLong(was), whenLong(booking))],
       [t('transfer.passengers'), pair(paxText(was.guests), paxText(booking.guests))],
-      [t('transfer.luggage'), pair(bagsText(was.luggage), bagsText(booking.luggage))],
     ] : KIND === 'table' ? [
       [t('visit.date'), pair(long(was.checkIn), long(booking.checkIn))],
       [t('visit.time'), pair(clock(was.time), clock(booking.time))],
@@ -1695,7 +1714,6 @@ function bind() {
     $('#change-submit').textContent = t(restore ? 'btn.reinstate' : 'change.apply');
     cal.time = booking.time;
     cal.guests = booking.guests ?? 2;
-    cal.bags = booking.luggage ?? 0;
     openCalendar(booking.checkIn ?? todayIso(), KIND === 'stay' ? booking.checkOut : null);
     change.note.value = restore ? '' : booking.changeNote ?? '';
     $('#change-error').hidden = true;
@@ -1711,7 +1729,7 @@ function bind() {
       ? { checkIn: checkIn.value, checkOut: checkOut.value }
       : KIND === 'table'
         ? { checkIn: checkIn.value, time: cal.time, guests: cal.guests }
-        : { checkIn: checkIn.value, time: cal.time, guests: cal.guests, luggage: has(booking.luggage) || cal.bags ? cal.bags : booking.luggage }; // unknown luggage stays unknown until set
+        : { checkIn: checkIn.value, time: cal.time, guests: cal.guests };
     const same = Object.entries(next).every(([k, v]) => v === booking[k]);
     let msg = '';
     if (TABLEISH && !checkIn.value) msg = t('error.date');
@@ -1771,8 +1789,8 @@ function reinstate(fields, note) {
 
 function applyChange(fields, note) {
   // Keep the reservation as it was before the first change, to show what changed
-  const { checkIn, checkOut, time, guests, luggage, total } = booking;
-  booking.original ??= { checkIn, checkOut, time, guests, luggage, nights, total };
+  const { checkIn, checkOut, time, guests, total } = booking;
+  booking.original ??= { checkIn, checkOut, time, guests, nights, total };
   setBooking(fields, note);
   saveChange();
   if (!booking.payment.paid) booking.payment.dueNow = dueFor(booking.total);
@@ -1787,7 +1805,7 @@ function applyChange(fields, note) {
 /* ==========================================================
    Date range picker: first click = check-in, second = check-out
    ========================================================== */
-const cal = { month: null, start: null, end: null, time: null, guests: null, bags: null };
+const cal = { month: null, start: null, end: null, time: null, guests: null };
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const todayIso = () => iso(new Date());
 
@@ -1860,12 +1878,11 @@ function renderCalendar() {
   $('#cal-days').innerHTML = html;
 }
 
-// Under the calendar: time, and steppers — a table's party size, or a transfer's passengers and luggage.
+// Under the calendar: time, and steppers — a table's party size, or a transfer's passengers.
 function renderVisitPicker() {
   renderPick($('#time-select'), cal.time);
   stepperRow('guests', cal.guests, MAX_GUESTS, 1, 'guests.max');
   stepperRow('pax', cal.guests, MAX_PAX, 1, 'transfer.paxMax');
-  stepperRow('bags', cal.bags, MAX_BAGS, 0, 'transfer.bagsMax');
 }
 
 // Show one stepper's current value, button states and the "most that can be booked" hint
@@ -1905,7 +1922,6 @@ function bindStepper(id, max, min, get, set) {
 function bindCalendar() {
   bindStepper('guests', MAX_GUESTS, 1, () => cal.guests, (v) => (cal.guests = v));
   bindStepper('pax', MAX_PAX, 1, () => cal.guests, (v) => (cal.guests = v));
-  bindStepper('bags', MAX_BAGS, 0, () => cal.bags, (v) => (cal.bags = v));
   $('#cal-prev').addEventListener('click', () => {
     cal.month = new Date(cal.month.getFullYear(), cal.month.getMonth() - 1, 1);
     renderCalendar();
@@ -1937,7 +1953,7 @@ function bindCalendar() {
 function bindPreview() {
   // Development aid only: never on a real guest link (a deep URL), and off with ?clean (the owner 2026-12-20)
   if (params.has('clean') || LINK) return;
-  const q = new URLSearchParams({ page: KIND, check: previewCheck, theme, data: dataset, price: previewPrice });
+  const q = new URLSearchParams({ page: KIND, check: previewCheck, theme, data: dataset, price: previewPrice, ...(previewDeposit ? { deposit: previewDeposit } : {}) });
   $('.logo').href = `../index.html?${q}`;
 }
 

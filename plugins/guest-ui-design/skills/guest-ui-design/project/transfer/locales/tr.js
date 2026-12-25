@@ -38,6 +38,8 @@ MESSAGES['tr'] = {
   'pay.declined': "Ödemeniz reddedildi. Lütfen başka bir ödeme yöntemi deneyin.",
   'pay.minDeposit': "Asgari depozito tutarı {amount}. Bu tutar bloke edilir ve çıkışta iade edilir.",
   'pay.split': "Tutar, bu yöntemin {amount} olan işlem başına üst sınırını aşıyor. Ödeme birkaç parçaya bölünecek.",
+  'pay.done': "Ödemeniz başarıyla alındı.",
+  'pay.doneEmail': "Belirttiğiniz adrese bir onay e-postası gönderilecek. İptal durumunda para iadesi için e-postadaki iletişim bilgilerinden bize ulaşın.",
   'pay.depositLabel': "Depozito",
   "table.status.awaiting.title": "Lütfen masanızı onaylayın",
   "table.status.confirmed.title": "Masanız onaylandı",
@@ -187,8 +189,10 @@ MESSAGES['tr'] = {
   'comment.placeholder': "Örneğin, saat 22:00 civarında geleceğiz",
   'error.phone': "Telefon numarasını ülke koduyla girin, örneğin +34 612 345 678.",
   'error.email': "Bir e-posta adresi girin, örneğin ad@example.com.",
+  'error.emailChars': "Yalnızca Latin harfleri, rakam, nokta, tire ve alt çizgi kullanın.",
   'error.emailTypo': "Bunu mu demek istediniz: {email}?",
   'error.name': "Yalnızca harf kullanın, rakam veya simge olmadan.",
+  'error.nameOdd': "Bu ad hatalı görünüyor. Yazımını kontrol edin.",
   'error.phoneLength': "Numarayı kontrol edin: {min} ile {max} rakam arasında olmalı.",
   'gate.title': "Ziyaretinizi doğrulayın",
   'gate.text': "Rezervasyonunuzu açmadan önce kısa bir kontrol.",
@@ -248,73 +252,73 @@ MESSAGES['tr'] = {
 };
 
 Object.assign(MESSAGES["tr"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "Nereden",
+  "transfer.to": "Nereye",
+  "transfer.pickup": "Alınış",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "Yolcular",
+  "transfer.luggage": "Bagaj",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "Toplam",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "Güzergâh",
+  "transfer.cancelText": "Sürücüye hemen haber verilecek. Transferinizin iptal koşulları geçerliliğini korur.",
+  "transfer.status.awaiting.title": "Lütfen transferinizi onaylayın",
+  "transfer.status.confirmed.title": "Transferiniz onaylandı",
+  "transfer.status.change.title": "Talebiniz sürücüde",
+  "transfer.status.cancelled.title": "Transferiniz iptal edildi",
+  "transfer.cancel.title": "Bu transfer iptal edilsin mi?",
+  "transfer.cancel.sureText": "Bu işlem geri alınamaz. Bu transferi yeniden ayırtmak için aynı bağlantıyı kullanmanız gerekir ve fiyat farklı olabilir.",
+  "transfer.reinstate.title": "Transferinizi geri yüklemek için yeni bir alınış saati seçin",
+  "transfer.toast.reinstated": "Transfer geri yüklendi. Sürücü onaylayacak",
+  "transfer.toast.paid": "Ödendi. Transfer onaylandı",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "Nasıl ödemek istersiniz?",
+  "transfer.pdf.file": "Transfer onayı",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "other": "{n} passengers"
+    "one": "{n} yolcu",
+    "other": "{n} yolcu"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "other": "{n} bags"
+    "one": "{n} bagaj",
+    "other": "{n} bagaj"
   }
 });
 
 Object.assign(MESSAGES["tr"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "Saat",
+  "transfer.visit.pickTime": "Saat seçin",
+  "transfer.time.morning": "Sabah",
+  "transfer.time.day": "Öğlen",
+  "transfer.time.evening": "Akşam",
+  "transfer.time.night": "Gece",
+  "transfer.error.date": "Bir tarih seçin.",
+  "transfer.error.time": "Bir saat seçin.",
+  "transfer.error.noChange": "Alınış tarihini veya saatini değiştirin ya da neyi değiştirmek istediğinizi yazın."
 });
 
 Object.assign(MESSAGES["tr"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "Transferi iptal et",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "Yolcu ekleyin",
+  "transfer.paxLess": "Daha az yolcu",
+  "transfer.paxMore": "Daha çok yolcu",
+  "transfer.paxMax": "Çevrimiçi en fazla {count} yolcu için rezervasyon yapılabilir.",
+  "transfer.bagsLess": "Daha az bagaj",
+  "transfer.bagsMore": "Daha çok bagaj",
+  "transfer.bagsMax": "Çevrimiçi en fazla {count} bagaj için rezervasyon yapılabilir."
 });
 
 Object.assign(MESSAGES["tr"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "Alınış tarihi",
+  "transfer.pickupTime": "Alınış saati",
+  "transfer.pickDate": "Tarih seçin",
+  "transfer.error.pax": "Yolcu sayısını ekleyin.",
 });
 
 Object.assign(MESSAGES["tr"], {

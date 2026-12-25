@@ -38,6 +38,8 @@ MESSAGES['ko'] = {
   'pay.declined': "결제가 거절되었습니다. 다른 결제 수단을 이용해 주세요.",
   'pay.minDeposit': "최소 보증금은 {amount}입니다. 이 금액은 보류되며 체크아웃 시 반환됩니다.",
   'pay.split': "결제 금액이 이 결제 수단의 1회 최대 한도 {amount}을(를) 초과합니다. 결제는 여러 번에 나누어 진행됩니다.",
+  'pay.done': "결제가 완료되었습니다.",
+  'pay.doneEmail': "입력하신 이메일 주소로 확인 메일을 보내 드립니다. 취소 시 환불을 받으려면 메일에 있는 연락처로 문의해 주세요.",
   'pay.depositLabel': "보증금",
   "table.status.awaiting.title": "테이블 예약을 확인해 주세요",
   "table.status.confirmed.title": "테이블 예약이 확정되었습니다",
@@ -185,8 +187,10 @@ MESSAGES['ko'] = {
   'comment.placeholder': '예: 밤 10시쯤 도착합니다',
   'error.phone': '국가 번호를 포함한 전화번호를 입력해 주세요. 예: +34 612 345 678',
   'error.email': '이메일 주소를 입력해 주세요. 예: name@example.com',
+  'error.emailChars': "영문자, 숫자, 마침표, 하이픈, 밑줄만 사용해 주세요.",
   'error.emailTypo': "{email}을(를) 입력하려고 하셨나요?",
   'error.name': "숫자나 기호 없이 문자만 입력해 주세요.",
+  'error.nameOdd': "이름이 올바르지 않은 것 같습니다. 철자를 확인해 주세요.",
   'error.phoneLength': "번호를 확인해 주세요. {min}~{max}자리여야 합니다.",
   'gate.title': "방문 확인",
   'gate.text': "예약을 열기 전에 간단히 확인합니다.",
@@ -246,71 +250,71 @@ MESSAGES['ko'] = {
 };
 
 Object.assign(MESSAGES["ko"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "출발지",
+  "transfer.to": "도착지",
+  "transfer.pickup": "픽업",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "승객",
+  "transfer.luggage": "수하물",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "합계",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "경로",
+  "transfer.cancelText": "기사에게 바로 알림이 전송됩니다. 이동 서비스의 취소 조건은 계속 적용됩니다.",
+  "transfer.status.awaiting.title": "이동 서비스를 확인해 주세요",
+  "transfer.status.confirmed.title": "이동 서비스가 확정되었습니다",
+  "transfer.status.change.title": "요청이 기사에게 전달되었습니다",
+  "transfer.status.cancelled.title": "이동 서비스가 취소되었습니다",
+  "transfer.cancel.title": "이 이동 서비스를 취소할까요?",
+  "transfer.cancel.sureText": "이 작업은 되돌릴 수 없습니다. 다시 예약하려면 같은 링크를 이용해야 하며 요금이 달라질 수 있습니다.",
+  "transfer.reinstate.title": "이동 서비스를 복원하려면 새 픽업 시간을 선택해 주세요",
+  "transfer.toast.reinstated": "이동 서비스가 복원되었습니다. 기사가 확인할 예정입니다",
+  "transfer.toast.paid": "결제되어 이동 서비스가 확정되었습니다",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "어떻게 결제하시겠어요?",
+  "transfer.pdf.file": "이동 서비스 확인서",
   "transfer.pax": {
-    "other": "{n} passengers"
+    "other": "승객 {n}명"
   },
   "transfer.bags": {
-    "other": "{n} bags"
+    "other": "수하물 {n}개"
   }
 });
 
 Object.assign(MESSAGES["ko"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "시간",
+  "transfer.visit.pickTime": "시간 선택",
+  "transfer.time.morning": "아침",
+  "transfer.time.day": "점심",
+  "transfer.time.evening": "저녁",
+  "transfer.time.night": "심야",
+  "transfer.error.date": "날짜를 선택해 주세요.",
+  "transfer.error.time": "시간을 선택해 주세요.",
+  "transfer.error.noChange": "픽업 날짜나 시간을 변경하거나 변경할 내용을 적어 주세요."
 });
 
 Object.assign(MESSAGES["ko"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "이동 서비스 취소",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "승객 추가",
+  "transfer.paxLess": "승객 줄이기",
+  "transfer.paxMore": "승객 늘리기",
+  "transfer.paxMax": "온라인으로 최대 {count}명까지 예약할 수 있습니다.",
+  "transfer.bagsLess": "수하물 줄이기",
+  "transfer.bagsMore": "수하물 늘리기",
+  "transfer.bagsMax": "온라인으로 수하물을 최대 {count}개까지 예약할 수 있습니다."
 });
 
 Object.assign(MESSAGES["ko"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "픽업 날짜",
+  "transfer.pickupTime": "픽업 시간",
+  "transfer.pickDate": "날짜 선택",
+  "transfer.error.pax": "승객 수를 입력하세요.",
 });
 
 Object.assign(MESSAGES["ko"], {

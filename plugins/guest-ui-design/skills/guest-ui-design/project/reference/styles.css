@@ -9,27 +9,7 @@
 /* ==========================================================
    Property card
    ========================================================== */
-.photo { height: var(--h-photo); background-size: cover; background-position: center; }
-
-.hotel { display: grid; gap: var(--s-2); }
-.hotel__name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--s-1) var(--s-3);
-  font-family: var(--f-display);
-  font-size: var(--t-40);
-  font-weight: 600;
-  line-height: 1.05;
-}
-.stars { color: var(--c-accent-2); font-family: var(--f-ui); font-size: var(--t-18); letter-spacing: 2px; }
-
-.rating { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); font-size: var(--t-14); }
-.rating__score { padding: 2px var(--s-2); border-radius: var(--r-badge); background: var(--c-ink); color: var(--c-on-dark); font-weight: 600; }
-.rating__reviews { color: var(--c-ink-2); }
-.address { color: var(--c-ink-2); font-size: var(--t-14); }
-.address .link { margin-left: var(--s-3); white-space: nowrap; color: var(--c-ink); }
-
+/* .photo, .hotel, .stars, .rating, .address: design-system/components.css */
 /* Dates, visit and picks (.stay, .pick, .visit__*): design-system/components.css */
 
 /* ==========================================================
@@ -67,8 +47,6 @@
    Booking pages: responsive
    ========================================================== */
 @media (max-width: 560px) {
-  :root { --h-photo: 220px; }
-  .hotel__name { font-size: var(--t-32); }
 }
 
 /* Status pills row */

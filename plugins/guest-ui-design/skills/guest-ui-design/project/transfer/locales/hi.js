@@ -38,6 +38,8 @@ MESSAGES['hi'] = {
   'pay.declined': "आपका भुगतान अस्वीकार हो गया। कृपया कोई दूसरा भुगतान तरीका आज़माएँ।",
   'pay.minDeposit': "न्यूनतम जमा राशि {amount} है। यह राशि रोकी जाएगी और चेक-आउट पर लौटा दी जाएगी।",
   'pay.split': "भुगतान राशि इस तरीके की अधिकतम लेन-देन सीमा {amount} से अधिक है। भुगतान कई हिस्सों में बाँटा जाएगा।",
+  'pay.done': "आपका भुगतान सफल रहा।",
+  'pay.doneEmail': "आपके दिए गए पते पर पुष्टि का ईमेल भेजा जाएगा। रद्द करने पर रिफ़ंड पाने के लिए, ईमेल में दी गई जानकारी से हमसे संपर्क करें।",
   'pay.depositLabel': "जमा राशि",
   'table.status.awaiting.title': "कृपया अपनी टेबल की पुष्टि करें",
   'table.status.confirmed.title': "आपकी टेबल कन्फ़र्म है",
@@ -190,8 +192,10 @@ MESSAGES['hi'] = {
   "comment.placeholder": "उदाहरण: हम रात 22:00 बजे के आसपास पहुँचेंगे",
   "error.phone": "देश कोड के साथ फ़ोन नंबर दर्ज करें, जैसे +34 612 345 678।",
   "error.email": "ईमेल पता दर्ज करें, जैसे name@example.com।",
+  "error.emailChars": "केवल लैटिन अक्षर, अंक, बिंदु, हाइफ़न और अंडरस्कोर का उपयोग करें।",
   "error.emailTypo": "क्या आपका मतलब {email} था?",
   "error.name": "केवल अक्षरों का उपयोग करें, अंकों या चिह्नों के बिना।",
+  "error.nameOdd": "यह नाम सही नहीं लगता। वर्तनी जाँचें।",
   "error.phoneLength": "नंबर जाँचें: इसमें {min} से {max} अंक होने चाहिए।",
   "gate.title": "अपनी विज़िट सत्यापित करें",
   "gate.text": "आपकी बुकिंग खोलने से पहले एक छोटी जाँच।",
@@ -251,73 +255,73 @@ MESSAGES['hi'] = {
 };
 
 Object.assign(MESSAGES["hi"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "कहाँ से",
+  "transfer.to": "कहाँ तक",
+  "transfer.pickup": "पिकअप",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "यात्री",
+  "transfer.luggage": "सामान",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "कुल",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "रूट",
+  "transfer.cancelText": "ड्राइवर को तुरंत सूचना दी जाएगी। आपके ट्रांसफ़र की रद्द करने की शर्तें लागू रहेंगी।",
+  "transfer.status.awaiting.title": "कृपया अपने ट्रांसफ़र की पुष्टि करें",
+  "transfer.status.confirmed.title": "आपका ट्रांसफ़र कन्फ़र्म हो गया है",
+  "transfer.status.change.title": "आपका अनुरोध ड्राइवर के पास है",
+  "transfer.status.cancelled.title": "आपका ट्रांसफ़र रद्द हो गया है",
+  "transfer.cancel.title": "यह ट्रांसफ़र रद्द करें?",
+  "transfer.cancel.sureText": "इसे वापस नहीं लिया जा सकता। यह ट्रांसफ़र फिर से बुक करने के लिए आपको यही लिंक इस्तेमाल करना होगा, और कीमत अलग हो सकती है।",
+  "transfer.reinstate.title": "ट्रांसफ़र बहाल करने के लिए पिकअप का नया समय चुनें",
+  "transfer.toast.reinstated": "ट्रांसफ़र बहाल हो गया। ड्राइवर इसकी पुष्टि करेगा",
+  "transfer.toast.paid": "भुगतान हो गया। ट्रांसफ़र कन्फ़र्म हुआ",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "आप कैसे भुगतान करना चाहते हैं?",
+  "transfer.pdf.file": "ट्रांसफ़र की पुष्टि",
   "transfer.pax": {
-    "one": "{n} passenger",
-    "other": "{n} passengers"
+    "one": "{n} यात्री",
+    "other": "{n} यात्री"
   },
   "transfer.bags": {
-    "one": "{n} bag",
-    "other": "{n} bags"
+    "one": "{n} बैग",
+    "other": "{n} बैग"
   }
 });
 
 Object.assign(MESSAGES["hi"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "समय",
+  "transfer.visit.pickTime": "समय चुनें",
+  "transfer.time.morning": "सुबह",
+  "transfer.time.day": "दोपहर",
+  "transfer.time.evening": "शाम",
+  "transfer.time.night": "रात",
+  "transfer.error.date": "तारीख चुनें।",
+  "transfer.error.time": "समय चुनें।",
+  "transfer.error.noChange": "पिकअप की तारीख या समय बदलें, या बताएँ कि आप क्या बदलना चाहते हैं।"
 });
 
 Object.assign(MESSAGES["hi"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "ट्रांसफ़र रद्द करें",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "यात्री जोड़ें",
+  "transfer.paxLess": "कम यात्री",
+  "transfer.paxMore": "अधिक यात्री",
+  "transfer.paxMax": "ऑनलाइन अधिकतम {count} यात्री बुक किए जा सकते हैं।",
+  "transfer.bagsLess": "सामान घटाएँ",
+  "transfer.bagsMore": "सामान बढ़ाएँ",
+  "transfer.bagsMax": "ऑनलाइन अधिकतम {count} बैग बुक किए जा सकते हैं।"
 });
 
 Object.assign(MESSAGES["hi"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "पिकअप की तारीख",
+  "transfer.pickupTime": "पिकअप का समय",
+  "transfer.pickDate": "तारीख चुनें",
+  "transfer.error.pax": "यात्रियों की संख्या जोड़ें।",
 });
 
 Object.assign(MESSAGES["hi"], {

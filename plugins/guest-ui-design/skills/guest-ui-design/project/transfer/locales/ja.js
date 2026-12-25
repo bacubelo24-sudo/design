@@ -38,6 +38,8 @@ MESSAGES['ja'] = {
   'pay.declined': "お支払いが承認されませんでした。別のお支払い方法をお試しください。",
   'pay.minDeposit': "最低デポジットは{amount}です。この金額は仮押さえされ、チェックアウト時に返金されます。",
   'pay.split': "お支払い金額がこの方法の1回あたりの上限 {amount} を超えています。お支払いは複数回に分けて行われます。",
+  'pay.done': "お支払いが完了しました。",
+  'pay.doneEmail': "ご入力のメールアドレスに確認メールをお送りします。キャンセル時の返金については、メールに記載の連絡先までお問い合わせください。",
   'pay.depositLabel': "デポジット",
   "table.status.awaiting.title": "お席のご確認をお願いします",
   "table.status.confirmed.title": "お席が確定しました",
@@ -185,8 +187,10 @@ MESSAGES['ja'] = {
   'comment.placeholder': '例：22時ごろに到着します',
   'error.phone': '国番号を含む電話番号を入力してください（例：+34 612 345 678）。',
   'error.email': 'メールアドレスを入力してください（例：name@example.com）。',
+  'error.emailChars': "半角の英数字、ドット、ハイフン、アンダースコアのみ使えます。",
   'error.emailTypo': "{email} のお間違いではありませんか？",
   'error.name': "数字や記号を使わず、文字のみで入力してください。",
+  'error.nameOdd': "お名前が正しくないようです。つづりをご確認ください。",
   'error.phoneLength': "番号をご確認ください。{min}〜{max}桁で入力してください。",
   'gate.title': "アクセスの確認",
   'gate.text': "ご予約を開く前に簡単な確認を行います。",
@@ -246,71 +250,71 @@ MESSAGES['ja'] = {
 };
 
 Object.assign(MESSAGES["ja"], {
-  "transfer.from": "From",
-  "transfer.to": "To",
-  "transfer.pickup": "Pickup",
+  "transfer.from": "出発地",
+  "transfer.to": "目的地",
+  "transfer.pickup": "お迎え",
   "transfer.flight": "Flight",
-  "transfer.passengers": "Passengers",
-  "transfer.luggage": "Luggage",
+  "transfer.passengers": "乗客",
+  "transfer.luggage": "荷物",
   "transfer.vehicle": "Vehicle class",
   "transfer.economy": "Economy",
   "transfer.comfort": "Comfort",
   "transfer.minivan": "Minivan",
   "transfer.recommended": "Recommended",
-  "transfer.priceLabel": "Total",
+  "transfer.priceLabel": "合計",
   "transfer.capacity": "Up to {seats} passengers, {bags} bags",
   "transfer.km": "{n} km",
-  "transfer.routeLabel": "Route",
-  "transfer.cancelText": "The driver will be notified right away. The cancellation terms of your transfer still apply.",
-  "transfer.status.awaiting.title": "Please confirm your transfer",
-  "transfer.status.confirmed.title": "Your transfer is confirmed",
-  "transfer.status.change.title": "Your request is with the driver",
-  "transfer.status.cancelled.title": "Your transfer is cancelled",
-  "transfer.cancel.title": "Cancel this transfer?",
-  "transfer.cancel.sureText": "This can’t be undone. To book this transfer again, you’d use the same link, and the price may be different.",
-  "transfer.reinstate.title": "Choose a new pickup time to restore your transfer",
-  "transfer.toast.reinstated": "Transfer restored. The driver will confirm it",
-  "transfer.toast.paid": "Paid. Transfer confirmed",
+  "transfer.routeLabel": "ルート",
+  "transfer.cancelText": "ドライバーにすぐに通知されます。送迎のキャンセル条件は引き続き適用されます。",
+  "transfer.status.awaiting.title": "送迎をご確認ください",
+  "transfer.status.confirmed.title": "送迎が確定しました",
+  "transfer.status.change.title": "リクエストをドライバーに送りました",
+  "transfer.status.cancelled.title": "送迎はキャンセルされました",
+  "transfer.cancel.title": "この送迎をキャンセルしますか？",
+  "transfer.cancel.sureText": "この操作は取り消せません。もう一度予約するには同じリンクをご利用ください。料金が変わる場合があります。",
+  "transfer.reinstate.title": "送迎を元に戻すには新しいお迎え時間を選んでください",
+  "transfer.toast.reinstated": "送迎を元に戻しました。ドライバーが確認します",
+  "transfer.toast.paid": "お支払いが完了し、送迎が確定しました",
   "transfer.support.demo": "Your driver will meet you in the arrivals hall with a name sign.",
-  "transfer.paymethod.title": "How do you want to pay?",
-  "transfer.pdf.file": "Transfer confirmation",
+  "transfer.paymethod.title": "お支払い方法を選んでください",
+  "transfer.pdf.file": "送迎の予約確認書",
   "transfer.pax": {
-    "other": "{n} passengers"
+    "other": "{n}名"
   },
   "transfer.bags": {
-    "other": "{n} bags"
+    "other": "{n}個"
   }
 });
 
 Object.assign(MESSAGES["ja"], {
-  "transfer.visit.time": "Time",
-  "transfer.visit.pickTime": "Choose a time",
-  "transfer.time.morning": "Morning",
-  "transfer.time.day": "Afternoon",
-  "transfer.time.evening": "Evening",
-  "transfer.time.night": "Night",
-  "transfer.error.date": "Choose a date.",
-  "transfer.error.time": "Choose a time.",
-  "transfer.error.noChange": "Change the pickup date or time, or describe what you’d like to change."
+  "transfer.visit.time": "時間",
+  "transfer.visit.pickTime": "時間を選択",
+  "transfer.time.morning": "朝",
+  "transfer.time.day": "昼",
+  "transfer.time.evening": "夜",
+  "transfer.time.night": "深夜",
+  "transfer.error.date": "日付を選んでください。",
+  "transfer.error.time": "時間を選んでください。",
+  "transfer.error.noChange": "お迎えの日付または時間を変更するか、変更したい内容をご記入ください。"
 });
 
 Object.assign(MESSAGES["ja"], {
-  "transfer.btn.cancel": "Cancel transfer",
+  "transfer.btn.cancel": "送迎をキャンセル",
   "transfer.pickWhen": "Choose pickup",
-  "transfer.pickPax": "Add passengers",
-  "transfer.paxLess": "Fewer passengers",
-  "transfer.paxMore": "More passengers",
-  "transfer.paxMax": "Up to {count} passengers can be booked online.",
-  "transfer.bagsLess": "Less luggage",
-  "transfer.bagsMore": "More luggage",
-  "transfer.bagsMax": "Up to {count} bags can be booked online."
+  "transfer.pickPax": "乗客数を追加",
+  "transfer.paxLess": "乗客を減らす",
+  "transfer.paxMore": "乗客を増やす",
+  "transfer.paxMax": "オンラインでは最大{count}名まで予約できます。",
+  "transfer.bagsLess": "荷物を減らす",
+  "transfer.bagsMore": "荷物を増やす",
+  "transfer.bagsMax": "オンラインでは荷物を最大{count}個まで予約できます。"
 });
 
 Object.assign(MESSAGES["ja"], {
-  "transfer.pickupDate": "Pickup date",
-  "transfer.pickupTime": "Pickup time",
-  "transfer.pickDate": "Choose a date",
-  "transfer.error.pax": "Add the number of passengers.",
+  "transfer.pickupDate": "お迎え日",
+  "transfer.pickupTime": "お迎え時間",
+  "transfer.pickDate": "日付を選択",
+  "transfer.error.pax": "乗客数を入力してください。",
 });
 
 Object.assign(MESSAGES["ja"], {

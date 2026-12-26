@@ -218,6 +218,7 @@ MESSAGES['tr'] = {
 Object.assign(MESSAGES["tr"], {
   "cruise.stay.checkIn": "Kalkış",
   "cruise.stay.checkOut": "Dönüş",
+  "cruise.barcode": "Rezervasyon barkodu",
   "cruise.boardBy": "Son biniş",
   "cruise.cabin": "Kabin",
   "cruise.passengers": "Yolcular",

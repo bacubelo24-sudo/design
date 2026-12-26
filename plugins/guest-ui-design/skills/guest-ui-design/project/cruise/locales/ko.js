@@ -216,6 +216,7 @@ MESSAGES['ko'] = {
 Object.assign(MESSAGES["ko"], {
   "cruise.stay.checkIn": "출발",
   "cruise.stay.checkOut": "귀항",
+  "cruise.barcode": "예약 바코드",
   "cruise.boardBy": "승선 마감",
   "cruise.cabin": "객실",
   "cruise.passengers": "승객",

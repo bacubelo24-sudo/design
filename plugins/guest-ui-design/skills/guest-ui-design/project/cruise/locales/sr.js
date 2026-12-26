@@ -220,6 +220,7 @@ MESSAGES['sr'] = {
 Object.assign(MESSAGES["sr"], {
   "cruise.stay.checkIn": "Polazak",
   "cruise.stay.checkOut": "Povratak",
+  "cruise.barcode": "Bar-kod rezervacije",
   "cruise.boardBy": "Ukrcavanje do",
   "cruise.cabin": "Kabina",
   "cruise.passengers": "Putnici",

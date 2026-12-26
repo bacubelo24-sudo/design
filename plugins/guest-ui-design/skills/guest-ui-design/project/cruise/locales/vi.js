@@ -216,6 +216,7 @@ MESSAGES['vi'] = {
 Object.assign(MESSAGES["vi"], {
   "cruise.stay.checkIn": "Khởi hành",
   "cruise.stay.checkOut": "Trở về",
+  "cruise.barcode": "Mã vạch đặt chỗ",
   "cruise.boardBy": "Lên tàu trước",
   "cruise.cabin": "Phòng",
   "cruise.passengers": "Hành khách",

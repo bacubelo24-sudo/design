@@ -220,6 +220,7 @@ MESSAGES['ro'] = {
 Object.assign(MESSAGES["ro"], {
   "cruise.stay.checkIn": "Plecare",
   "cruise.stay.checkOut": "Întoarcere",
+  "cruise.barcode": "Codul de bare al rezervării",
   "cruise.boardBy": "Îmbarcare până la",
   "cruise.cabin": "Cabină",
   "cruise.passengers": "Pasageri",

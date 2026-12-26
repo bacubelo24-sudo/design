@@ -90,10 +90,12 @@
     <div class="layout">
       <!-- The flight, then the class and passengers the guest chooses -->
       <article class="card layout__intro">
+        <!-- Backend: barcode -->
         <div class="card__section barcode" id="barcode" hidden><img id="barcode-img" alt=""></div>
         <section class="card__section" id="out-leg">
           <div class="details-head">
             <h2 class="card__title" id="out-date"></h2>
+            <!-- Backend: title -->
             <p class="address" id="out-flight"></p>
           </div>
           <div class="stay stay--time">
@@ -101,6 +103,7 @@
               <span class="stay__label" data-i18n="stay.checkIn"></span>
               <span class="stay__day" id="out-dep"></span>
               <span class="stay__weekday row__empty" id="out-dep-empty" data-i18n="common.notProvided" hidden></span>
+              <!-- Backend: departure, the place it leaves from (both lines) -->
               <span class="stay__month" id="out-from"></span>
               <span class="stay__weekday" id="out-from-sub"></span>
             </div>
@@ -114,6 +117,7 @@
               <span class="stay__label" data-i18n="stay.checkOut"></span>
               <span class="stay__day" id="out-arr"></span>
               <span class="stay__weekday row__empty" id="out-arr-empty" data-i18n="common.notProvided" hidden></span>
+              <!-- Backend: arrival, the place it goes to (both lines) -->
               <span class="stay__month" id="out-to"></span>
               <span class="stay__weekday" id="out-to-sub"></span>
               <span class="stay__weekday" id="out-arr-date"></span>
@@ -124,6 +128,7 @@
           <div class="stay stay--time">
             <!-- Picks while the booking awaits confirmation, plain values after it -->
             <div class="stay__date">
+              <!-- Backend: class -->
               <span class="stay__label" data-i18n="flight.class"></span>
               <span class="stay__day" id="cabin-class"></span>
               <span class="stay__weekday row__empty" id="class-empty" data-i18n="common.notProvided" hidden></span>

@@ -216,6 +216,7 @@ MESSAGES['th'] = {
 Object.assign(MESSAGES["th"], {
   "cruise.stay.checkIn": "ออกเดินทาง",
   "cruise.stay.checkOut": "กลับ",
+  "cruise.barcode": "บาร์โค้ดการจอง",
   "cruise.boardBy": "ขึ้นเรือก่อน",
   "cruise.cabin": "ห้องพัก",
   "cruise.passengers": "ผู้โดยสาร",

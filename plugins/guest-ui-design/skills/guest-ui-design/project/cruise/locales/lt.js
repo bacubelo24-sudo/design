@@ -222,6 +222,7 @@ MESSAGES['lt'] = {
 Object.assign(MESSAGES["lt"], {
   "cruise.stay.checkIn": "Išvykimas",
   "cruise.stay.checkOut": "Grįžimas",
+  "cruise.barcode": "Rezervacijos brūkšninis kodas",
   "cruise.boardBy": "Įlaipinimas iki",
   "cruise.cabin": "Kajutė",
   "cruise.passengers": "Keleiviai",

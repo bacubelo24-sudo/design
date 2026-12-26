@@ -222,6 +222,7 @@ MESSAGES['cs'] = {
 Object.assign(MESSAGES["cs"], {
   "cruise.stay.checkIn": "Vyplutí",
   "cruise.stay.checkOut": "Návrat",
+  "cruise.barcode": "Čárový kód rezervace",
   "cruise.boardBy": "Nástup do",
   "cruise.cabin": "Kajuta",
   "cruise.passengers": "Cestující",

@@ -35,8 +35,15 @@ const previewFields = pick('fields', ['full', 'notime', 'nopax', 'nobags', 'noad
    checkin: "14.01.2027" for a stay, "11.12.2026 18:30" for a table
    (ISO "2027-01-14" is read too). Any field but id and checkin may be
    empty — render must cope with null everywhere.
+   Fields of this page:
+   title        the cruise's name, cabin number included; empty: no heading
+   checkin      departure day and the time boarding closes; checkout: return day
+   departure    the place it leaves from: a city, port or address
+   arrival      the place it goes to: a city, port or address
+   class        the cabin type: inside | ocean | balcony | suite
+   barcode      URL of the ready barcode image; empty: no barcode block
    ========================================================== */
-const ROW_FIELDS = ['id', 'name', 'checkin', 'checkout', 'price', 'email', 'phone', 'title', 'address', 'image', 'guests_count', 'auth_key', 'hotel_id', 'stars', 'reviews', 'hotel_rating', 'hotel_country', 'booking_url', 'from_place', 'from_sub', 'to_place', 'to_sub', 'flight', 'luggage', 'distance_km', 'duration_min', 'vehicle', 'ship', 'cruise_line', 'cabin_class', 'shared'];
+const ROW_FIELDS = ['id', 'name', 'checkin', 'checkout', 'price', 'email', 'phone', 'title', 'address', 'image', 'guests_count', 'auth_key', 'hotel_id', 'stars', 'reviews', 'hotel_rating', 'hotel_country', 'booking_url', 'departure', 'arrival', 'class', 'barcode', 'luggage', 'distance_km', 'duration_min', 'vehicle', 'shared'];
 
 // Missing fields and a {{field}} left as it is count as empty
 function readRow(raw = {}) {
@@ -75,13 +82,13 @@ const PREVIEW_ROWS = {
     to_place: 'Casa Alameda', to_sub: 'Calle Feria 48, 41003 Seville',
     luggage: '2',
   },
-  // checkin carries the time boarding closes; from_place / to_place are the ports of departure and return
+  // checkin carries the time boarding closes
   cruise: {
     id: '6180427735', name: 'Elena Marquez', checkin: '14.01.2027 15:30', checkout: '21.01.2027', price: '1960.00',
     email: 'elena.marquez@example.com', phone: '+34 612 345 678', title: 'Western Mediterranean, cabin 9124',
-    image: 'linear-gradient(180deg, #B9D3DF 0%, #7FAEC6 54%, #1D4F6E 55%, #0E2A40 100%)', // real data: a photo URL
-    guests_count: '2', auth_key: 'demo', ship: 'Stella Azzurra', cruise_line: 'Azzurra Cruises',
-    from_place: 'Barcelona', to_place: 'Barcelona', cabin_class: 'balcony',
+    guests_count: '2', auth_key: 'demo',
+    departure: 'Barcelona', arrival: 'Barcelona', class: 'balcony',
+    barcode: 'barcode-sample.svg', // a sample; real data: the URL of the image the backend makes
   },
 };
 
@@ -90,15 +97,15 @@ function previewRow() {
   // No photo, address or rating came through the import
   if (dataset !== 'full') Object.assign(row, { address: '', image: '', stars: '', reviews: '', hotel_rating: '' });
   if (dataset !== 'full' && KIND === 'transfer') Object.assign(row, { from_sub: '', to_sub: '' });
-  if (dataset !== 'full' && KIND === 'cruise') Object.assign(row, { title: 'Western Mediterranean', cruise_line: '', cabin_class: '' });
+  if (dataset !== 'full' && KIND === 'cruise') Object.assign(row, { title: 'Western Mediterranean', class: '' });
   // Only the name (a transfer: the two endpoints), the date and the guest's own details
   if (dataset === 'nothing') {
     Object.assign(row, { guests_count: '', luggage: '' });
     if (TABLEISH || KIND === 'cruise') row.checkin = row.checkin.split(' ')[0];
-    if (KIND === 'cruise') Object.assign(row, { ship: '', from_place: '', to_place: '' });
+    if (KIND === 'cruise') Object.assign(row, { barcode: '', departure: '', arrival: '' });
   }
   // Someone else's booking of the same cruise: no guest, cabin or party yet; the price is one passenger's in an inside cabin
-  if (previewShared && KIND === 'cruise') return Object.assign(row, { id: String(6e9 + Math.floor(Math.random() * 1e9)), name: '', email: '', phone: '', guests_count: '', title: 'Western Mediterranean', cabin_class: '', price: '700.00', shared: '1' });
+  if (previewShared && KIND === 'cruise') return Object.assign(row, { id: String(6e9 + Math.floor(Math.random() * 1e9)), name: '', email: '', phone: '', guests_count: '', title: 'Western Mediterranean', class: '', barcode: '', price: '700.00', shared: '1' });
   // A free booking (promo code): the backend's minimum deposit is held instead
   if (previewPrice === 'free') row.price = '0';
   // Above the €1,000 a payment the International and Backup gateways take
@@ -397,9 +404,10 @@ const CABINS = ['inside', 'ocean', 'balcony', 'suite'];
 const cabinName = (id) => t(`cruise.class.${id}`);
 function initCruise(r) {
   row = r;
-  hotel = { id: row.hotel_id || null, name: row.title || null, stars: null, address: null, rating: null, ratingScale: 10, reviews: null, photo: row.image || null, country: row.hotel_country || null };
+  hotel = { id: row.hotel_id || null, name: row.title || null, stars: null, address: null, rating: null, ratingScale: 10, reviews: null, photo: null, country: row.hotel_country || null };
   trip = {
-    ship: row.ship || null, line: row.cruise_line || null, from: row.from_place || null, to: row.to_place || null,
+    from: row.departure || null, to: row.arrival || null,
+    barcode: row.barcode || null, // image URL
     shared: row.shared === '1',
   };
   const when = parseWhen(row.checkin);
@@ -412,7 +420,7 @@ function initCruise(r) {
     checkOut: parseWhen(row.checkout).date,
     time: when.time, // boarding closes
     guests: count(row.guests_count), // passengers
-    cabinClass: CABINS.includes(row.cabin_class) ? row.cabin_class : null, // the type; the cabin's number comes in the title
+    cabinClass: CABINS.find((c) => row.class.toLowerCase().startsWith(c)) ?? null, // the type; the cabin's number comes in the title
     durationMin: null,
     currency: SETTINGS.currency,
     total: num(row.price),
@@ -670,16 +678,22 @@ function renderTransferProperty() {
 /* ==========================================================
    Cruise: the sailing, its dates and the ticket facts
    ========================================================== */
+// The barcode image comes ready from the backend. None, one that fails to load, or a cancelled booking: no block
+function renderBarcode() {
+  const img = $('#barcode-img');
+  const box = $('#barcode');
+  box.hidden = !has(trip.barcode) || state === 'cancelled';
+  if (box.hidden) return;
+  img.alt = t('cruise.barcode');
+  img.onerror = () => { trip.barcode = null; box.hidden = true; };
+  if (img.getAttribute('src') !== trip.barcode) img.src = trip.barcode;
+}
+
 function renderCruiseProperty() {
   const put = (id, v) => { $(id).textContent = has(v) ? v : ''; $(id).hidden = !has(v); };
-  $('#photo').hidden = !has(hotel.photo);
-  if (has(hotel.photo)) {
-    // design-lint-allow: inline-style-js — the photo URL is data, not style
-    $('#photo').style.backgroundImage = /gradient\(/.test(hotel.photo) ? hotel.photo : `url("${hotel.photo}")`;
-    $('#photo').setAttribute('aria-label', t('hotel.photo', { name: hotelName() }));
-  }
+  renderBarcode();
   put('#cruise-name', hotel.name);
-  put('#cruise-ship', [trip.ship, trip.line].filter(Boolean).join(' · '));
+  $('#cruise-head').hidden = !has(hotel.name);
 
   renderDay(booking.checkIn, 'in');
   const back = has(booking.checkOut);
@@ -1976,7 +1990,7 @@ function saveChange(extra) {
   if (!LINK) return;
   const change = KIND === 'stay'
     ? { checkin: booking.checkIn, checkout: booking.checkOut }
-    : KIND === 'cruise' ? { checkin: booking.time ? `${booking.checkIn} ${booking.time}` : booking.checkIn, checkout: booking.checkOut, guests: booking.guests, cabin_class: booking.cabinClass }
+    : KIND === 'cruise' ? { checkin: booking.time ? `${booking.checkIn} ${booking.time}` : booking.checkIn, checkout: booking.checkOut, guests: booking.guests, class: booking.cabinClass }
     : { checkin: booking.time ? `${booking.checkIn} ${booking.time}` : booking.checkIn, guests: booking.guests };
   postBooking('/booking/change', { change: { ...change, ...extra } }).catch(() => {});
 }

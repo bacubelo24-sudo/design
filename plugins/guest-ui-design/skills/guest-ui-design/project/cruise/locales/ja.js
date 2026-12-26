@@ -216,6 +216,7 @@ MESSAGES['ja'] = {
 Object.assign(MESSAGES["ja"], {
   "cruise.stay.checkIn": "出発",
   "cruise.stay.checkOut": "帰港",
+  "cruise.barcode": "予約のバーコード",
   "cruise.boardBy": "乗船締切",
   "cruise.cabin": "客室",
   "cruise.passengers": "乗客",

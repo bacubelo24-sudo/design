@@ -218,6 +218,7 @@ MESSAGES['is'] = {
 Object.assign(MESSAGES["is"], {
   "cruise.stay.checkIn": "Brottför",
   "cruise.stay.checkOut": "Heimkoma",
+  "cruise.barcode": "Strikamerki bókunar",
   "cruise.boardBy": "Um borð fyrir",
   "cruise.cabin": "Káeta",
   "cruise.passengers": "Farþegar",

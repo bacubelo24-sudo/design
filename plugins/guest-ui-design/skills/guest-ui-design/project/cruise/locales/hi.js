@@ -218,6 +218,7 @@ MESSAGES['hi'] = {
 Object.assign(MESSAGES["hi"], {
   "cruise.stay.checkIn": "प्रस्थान",
   "cruise.stay.checkOut": "वापसी",
+  "cruise.barcode": "बुकिंग का बारकोड",
   "cruise.boardBy": "इससे पहले सवार हों",
   "cruise.cabin": "केबिन",
   "cruise.passengers": "यात्री",

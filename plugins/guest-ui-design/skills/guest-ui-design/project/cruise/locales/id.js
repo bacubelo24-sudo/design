@@ -216,6 +216,7 @@ MESSAGES['id'] = {
 Object.assign(MESSAGES["id"], {
   "cruise.stay.checkIn": "Keberangkatan",
   "cruise.stay.checkOut": "Kembali",
+  "cruise.barcode": "Kode batang pemesanan",
   "cruise.boardBy": "Naik sebelum",
   "cruise.cabin": "Kabin",
   "cruise.passengers": "Penumpang",

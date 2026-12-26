@@ -218,6 +218,7 @@ MESSAGES['fi'] = {
 Object.assign(MESSAGES["fi"], {
   "cruise.stay.checkIn": "Lähtö",
   "cruise.stay.checkOut": "Paluu",
+  "cruise.barcode": "Varauksen viivakoodi",
   "cruise.boardBy": "Laivaan ennen",
   "cruise.cabin": "Hytti",
   "cruise.passengers": "Matkustajat",

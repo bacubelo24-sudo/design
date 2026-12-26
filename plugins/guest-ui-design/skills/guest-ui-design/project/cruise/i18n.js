@@ -229,6 +229,7 @@ const MESSAGES = {
   // Cruise tickets page
   'cruise.stay.checkIn': "Departure",
   'cruise.stay.checkOut': "Return",
+  'cruise.barcode': "Booking barcode",
   'cruise.boardBy': "Board by",
   'cruise.cabin': "Cabin",
   'cruise.passengers': "Passengers",

@@ -218,6 +218,7 @@ MESSAGES['fil'] = {
 Object.assign(MESSAGES["fil"], {
   "cruise.stay.checkIn": "Alis",
   "cruise.stay.checkOut": "Balik",
+  "cruise.barcode": "Barcode ng booking",
   "cruise.boardBy": "Sumakay bago ang",
   "cruise.cabin": "Cabin",
   "cruise.passengers": "Mga pasahero",

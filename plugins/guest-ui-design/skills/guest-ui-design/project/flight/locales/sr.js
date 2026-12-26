@@ -215,7 +215,7 @@ Object.assign(MESSAGES["sr"], {
   "flight.stay.checkIn": "Poletanje",
   "flight.stay.checkOut": "Sletanje",
   "flight.class": "Klasa",
-  "flight.barcode": "Бар-код резервације",
+  "flight.barcode": "Bar-kod rezervacije",
   "flight.economy": "Ekonomska",
   "flight.premium": "Premium ekonomska",
   "flight.business": "Biznis",

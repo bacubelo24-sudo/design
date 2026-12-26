@@ -35,8 +35,15 @@ const previewFields = pick('fields', ['full', 'notime', 'nopax', 'nobags', 'noad
    checkin: "14.01.2027" for a stay, "11.12.2026 18:30" for a table
    (ISO "2027-01-14" is read too). Any field but id and checkin may be
    empty — render must cope with null everywhere.
+   Fields of this page:
+   title        the flight's name; empty: nothing in its place
+   checkin      departure date and time; checkout: arrival date and time
+   departure    the place it leaves from: the city, then after a comma the airport or address
+   arrival      the place it goes to, written the same way
+   class        economy | premium | business | first
+   barcode      URL of the ready barcode image; empty: no barcode block
    ========================================================== */
-const ROW_FIELDS = ['id', 'name', 'checkin', 'checkout', 'price', 'email', 'phone', 'title', 'address', 'image', 'guests_count', 'auth_key', 'hotel_id', 'stars', 'reviews', 'hotel_rating', 'hotel_country', 'booking_url', 'from_place', 'from_sub', 'to_place', 'to_sub', 'flight', 'luggage', 'distance_km', 'duration_min', 'vehicle', 'arrive', 'airline', 'cabin_class', 'barcode', 'shared'];
+const ROW_FIELDS = ['id', 'name', 'checkin', 'checkout', 'price', 'email', 'phone', 'title', 'address', 'image', 'guests_count', 'auth_key', 'hotel_id', 'stars', 'reviews', 'hotel_rating', 'hotel_country', 'booking_url', 'departure', 'arrival', 'class', 'barcode', 'luggage', 'distance_km', 'duration_min', 'vehicle', 'shared'];
 
 // Missing fields and a {{field}} left as it is count as empty
 function readRow(raw = {}) {
@@ -75,13 +82,12 @@ const PREVIEW_ROWS = {
     to_place: 'Casa Alameda', to_sub: 'Calle Feria 48, 41003 Seville',
     luggage: '2',
   },
-  // checkin: departure, arrive: landing, both local time.
+  // checkin: departure, checkout: landing, both local time.
   flight: {
-    id: '7049316528', name: 'Elena Marquez', checkin: '14.01.2027 10:45', checkout: '', price: '400.00',
+    id: '7049316528', name: 'Elena Marquez', checkin: '14.01.2027 10:45', checkout: '14.01.2027 13:25', price: '400.00',
     email: 'elena.marquez@example.com', phone: '+34 612 345 678', guests_count: '2', auth_key: 'demo',
-    from_place: 'Seville', from_sub: 'SVQ · Terminal 1', to_place: 'Rome', to_sub: 'FCO · Terminal 3',
-    airline: 'Aurora Air', flight: 'XA 3154', arrive: '14.01.2027 13:25', duration_min: '160',
-    cabin_class: 'Economy',
+    title: 'Aurora Air XA 3154', departure: 'Seville, SVQ · Terminal 1', arrival: 'Rome, FCO · Terminal 3',
+    duration_min: '160', class: 'economy',
     barcode: 'barcode-sample.svg', // a sample; real data: the URL of the image the backend makes
   },
 };
@@ -91,15 +97,15 @@ function previewRow() {
   // No photo, address or rating came through the import
   if (dataset !== 'full') Object.assign(row, { address: '', image: '', stars: '', reviews: '', hotel_rating: '' });
   if (dataset !== 'full' && KIND === 'transfer') Object.assign(row, { from_sub: '', to_sub: '' });
-  if (dataset !== 'full' && KIND === 'flight') Object.assign(row, { airline: '', from_sub: '', to_sub: '', duration_min: '' });
+  if (dataset !== 'full' && KIND === 'flight') Object.assign(row, { departure: 'Seville', arrival: 'Rome', duration_min: '' });
   // Only the name (a transfer: the two endpoints), the date and the guest's own details
   if (dataset === 'nothing') {
     Object.assign(row, { guests_count: '', luggage: '' });
     if (TABLEISH || KIND === 'flight') row.checkin = row.checkin.split(' ')[0];
-    if (KIND === 'flight') Object.assign(row, { flight: '', arrive: '', cabin_class: '', barcode: '', from_place: '', to_place: '' });
+    if (KIND === 'flight') Object.assign(row, { title: '', checkout: '', class: '', barcode: '', departure: '', arrival: '' });
   }
   // Someone else's booking of the same flight: no guest, class or party yet; the price is one economy passenger's
-  if (previewShared && KIND === 'flight') return Object.assign(row, { id: String(7e9 + Math.floor(Math.random() * 1e9)), name: '', email: '', phone: '', guests_count: '', cabin_class: '', barcode: '', price: '200.00', shared: '1' });
+  if (previewShared && KIND === 'flight') return Object.assign(row, { id: String(7e9 + Math.floor(Math.random() * 1e9)), name: '', email: '', phone: '', guests_count: '', class: '', barcode: '', price: '200.00', shared: '1' });
   // A free booking (promo code): the backend's minimum deposit is held instead
   if (previewPrice === 'free') row.price = '0';
   // Above the €1,000 a payment the International and Backup gateways take
@@ -398,21 +404,25 @@ const className = (id) => (CLASSES.includes(id) ? t(`flight.${id}`) : id);
 // A class we do not know has no rate, so there is nothing to switch it to
 const classesOnSale = () => (has(trip.booked) && !CLASSES.includes(trip.booked) ? [trip.booked] : CLASSES);
 const classRate = (c) => SETTINGS.flight.classRate[c] ?? 1; // unknown yet: counted as economy
+// One field holds the whole place: "Rome, FCO · Terminal 3" → the city large, the rest in the small line under it
+const placeParts = (v) => {
+  const [place, ...rest] = v.split(/[,\n]/).map((s) => s.trim()).filter(Boolean);
+  return { place: place ?? null, sub: rest.join(', ') || null };
+};
 function initFlight(r) {
   row = r;
   const when = parseWhen(row.checkin);
   // Landing: its local time and how many days after departure it is, so a changed date moves it too
   const landing = (v, day) => { const a = parseWhen(v); return { time: a.time, days: a.date && day ? nightsBetween(day, a.date) : 0 }; };
-  const from = { place: row.from_place || null, sub: row.from_sub || null };
-  const to = { place: row.to_place || null, sub: row.to_sub || null };
+  const from = placeParts(row.departure);
+  const to = placeParts(row.arrival);
   trip = {
-    airline: row.airline || null,
     barcode: row.barcode || null, // image URL
-    booked: classId(row.cabin_class), // the class the booking came with
+    booked: classId(row.class), // the class the booking came with
     price: num(row.price),
     pax: count(row.guests_count),
     shared: row.shared === '1',
-    out: { from, to, dep: when.time, arr: landing(row.arrive, when.date), flight: row.flight || null, min: count(row.duration_min) },
+    out: { from, to, dep: when.time, arr: landing(row.checkout, when.date), title: row.title || null, min: count(row.duration_min) },
   };
   // hotel stands in for the "property": the route names the PDF and the cancel summary
   hotel = { id: row.hotel_id || null, name: [from.place, to.place].filter(Boolean).join(' – ') || null, stars: null, address: null, rating: null, ratingScale: 10, reviews: null, photo: null, country: row.hotel_country || null };
@@ -423,7 +433,7 @@ function initFlight(r) {
     url: row.booking_url || null,
     checkIn: when.date,
     checkOut: null,
-    cabin: classId(row.cabin_class),
+    cabin: classId(row.class),
     time: when.time,
     guests: count(row.guests_count), // passengers
     durationMin: null,
@@ -684,7 +694,7 @@ const flightTime = (min) => [[Math.floor(min / 60), 'hour'], [min % 60, 'minute'
 
 function renderLeg(id, leg, date) {
   $(`#${id}-date`).textContent = dateOnly(date);
-  put(`#${id}-flight`, [trip.airline, leg.flight].filter(Boolean).join(' '));
+  put(`#${id}-flight`, leg.title);
   put(`#${id}-dep`, has(leg.dep) ? clock(leg.dep) : '');
   put(`#${id}-arr`, has(leg.arr.time) ? clock(leg.arr.time) : '');
   $(`#${id}-dep-empty`).hidden = has(leg.dep);
@@ -2009,7 +2019,7 @@ function saveChange(extra) {
   if (!LINK) return;
   const change = KIND === 'stay'
     ? { checkin: booking.checkIn, checkout: booking.checkOut }
-    : KIND === 'flight' ? { checkin: booking.time ? `${booking.checkIn} ${booking.time}` : booking.checkIn, arrive: landing(), cabin_class: booking.cabin, guests: booking.guests }
+    : KIND === 'flight' ? { checkin: booking.time ? `${booking.checkIn} ${booking.time}` : booking.checkIn, checkout: landing(), class: booking.cabin, guests: booking.guests }
     : { checkin: booking.time ? `${booking.checkIn} ${booking.time}` : booking.checkIn, guests: booking.guests };
   postBooking('/booking/change', { change: { ...change, ...extra } }).catch(() => {});
 }

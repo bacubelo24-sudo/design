@@ -218,6 +218,7 @@ MESSAGES['bg'] = {
 Object.assign(MESSAGES["bg"], {
   "cruise.stay.checkIn": "Отплаване",
   "cruise.stay.checkOut": "Връщане",
+  "cruise.barcode": "Баркод на резервацията",
   "cruise.boardBy": "Качване до",
   "cruise.cabin": "Каюта",
   "cruise.passengers": "Пътници",

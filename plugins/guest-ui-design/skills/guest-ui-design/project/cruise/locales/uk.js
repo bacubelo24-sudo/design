@@ -222,6 +222,7 @@ MESSAGES['uk'] = {
 Object.assign(MESSAGES["uk"], {
   "cruise.stay.checkIn": "Відправлення",
   "cruise.stay.checkOut": "Повернення",
+  "cruise.barcode": "Штрихкод бронювання",
   "cruise.boardBy": "Посадка до",
   "cruise.cabin": "Каюта",
   "cruise.passengers": "Пасажири",

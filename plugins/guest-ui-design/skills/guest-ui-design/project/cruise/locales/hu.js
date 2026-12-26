@@ -218,6 +218,7 @@ MESSAGES['hu'] = {
 Object.assign(MESSAGES["hu"], {
   "cruise.stay.checkIn": "Indulás",
   "cruise.stay.checkOut": "Visszaérkezés",
+  "cruise.barcode": "A foglalás vonalkódja",
   "cruise.boardBy": "Beszállás eddig",
   "cruise.cabin": "Kabin",
   "cruise.passengers": "Utasok",

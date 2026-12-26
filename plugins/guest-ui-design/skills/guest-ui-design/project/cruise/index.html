@@ -96,10 +96,11 @@
     <div class="layout">
       <!-- Cruise, its dates and the ticket facts -->
       <article class="card layout__intro">
-        <div class="photo" id="photo" role="img"></div>
-        <section class="card__section hotel">
+        <!-- Backend: barcode -->
+        <div class="card__section barcode" id="barcode" hidden><img id="barcode-img" alt=""></div>
+        <!-- Backend: title -->
+        <section class="card__section hotel" id="cruise-head">
           <h2 class="hotel__name" id="cruise-name"></h2>
-          <p class="address" id="cruise-ship"></p>
         </section>
         <section class="card__section">
           <div class="stay">
@@ -108,6 +109,7 @@
               <span class="stay__day" id="in-day"></span>
               <span class="stay__month" id="in-month"></span>
               <span class="stay__weekday" id="in-weekday"></span>
+              <!-- Backend: departure, the place it leaves from -->
               <span class="stay__weekday" id="from-port"></span>
             </div>
             <div class="stay__track" id="nights-track">
@@ -119,6 +121,7 @@
               <span class="stay__day" id="out-day"></span>
               <span class="stay__month" id="out-month"></span>
               <span class="stay__weekday" id="out-weekday"></span>
+              <!-- Backend: arrival, the place it goes to -->
               <span class="stay__weekday" id="to-port"></span>
             </div>
           </div>
@@ -128,6 +131,7 @@
                the boarding time comes from the cruise line only -->
           <div class="stay stay--visit">
             <div class="stay__date">
+              <!-- Backend: class -->
               <span class="stay__label" data-i18n="cruise.cabin"></span>
               <span class="stay__day stay__day--text" id="cabin"></span>
               <button class="pick visit__pick pick--text" type="button" id="cabin-pick" data-picker="class" aria-haspopup="dialog" hidden></button>

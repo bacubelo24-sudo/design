@@ -218,6 +218,7 @@ MESSAGES['el'] = {
 Object.assign(MESSAGES["el"], {
   "cruise.stay.checkIn": "Αναχώρηση",
   "cruise.stay.checkOut": "Επιστροφή",
+  "cruise.barcode": "Γραμμωτός κώδικας κράτησης",
   "cruise.boardBy": "Επιβίβαση έως",
   "cruise.cabin": "Καμπίνα",
   "cruise.passengers": "Επιβάτες",

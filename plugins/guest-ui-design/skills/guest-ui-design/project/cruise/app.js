@@ -78,8 +78,8 @@ const PREVIEW_ROWS = {
     email: 'elena.marquez@example.com', phone: '+34 612 345 678',
     image: 'linear-gradient(160deg, #3C4A66 0%, #28324A 55%, #161C2B 100%)', // real data: a photo URL
     guests_count: '3', auth_key: 'demo',
-    from_place: 'Seville Airport', from_sub: 'SVQ · Terminal 1, arrivals',
-    to_place: 'Casa Alameda', to_sub: 'Calle Feria 48, 41003 Seville',
+    departure: 'Seville Airport, SVQ · Terminal 1, arrivals',
+    arrival: 'Casa Alameda, Calle Feria 48, 41003 Seville',
     luggage: '2',
   },
   // checkin carries the time boarding closes
@@ -96,7 +96,7 @@ function previewRow() {
   const row = { ...PREVIEW_ROWS[KIND] };
   // No photo, address or rating came through the import
   if (dataset !== 'full') Object.assign(row, { address: '', image: '', stars: '', reviews: '', hotel_rating: '' });
-  if (dataset !== 'full' && KIND === 'transfer') Object.assign(row, { from_sub: '', to_sub: '' });
+  if (dataset !== 'full' && KIND === 'transfer') Object.assign(row, { departure: 'Seville Airport', arrival: 'Casa Alameda' });
   if (dataset !== 'full' && KIND === 'cruise') Object.assign(row, { title: 'Western Mediterranean', class: '' });
   // Only the name (a transfer: the two endpoints), the date and the guest's own details
   if (dataset === 'nothing') {
@@ -118,7 +118,7 @@ function previewRow() {
     if (['notime', 'none'].includes(f)) row.checkin = (row.checkin || '').split(' ')[0];
     if (['nopax', 'none'].includes(f)) row.guests_count = '';
     if (['nobags', 'none'].includes(f)) row.luggage = '';
-    if (['noaddr', 'none'].includes(f)) Object.assign(row, { from_sub: '', to_sub: '' });
+    if (['noaddr', 'none'].includes(f)) Object.assign(row, { departure: 'Seville Airport', arrival: 'Casa Alameda' });
   }
   return row;
 }
@@ -359,6 +359,12 @@ function initData(r) {
   depositShare = booking.total ? booking.payment.dueNow / booking.total : 0;
 }
 
+// One field holds the whole place: "Rome, FCO · Terminal 3" → the name large, the rest in the small line under it
+const placeParts = (v) => {
+  const [place, ...rest] = v.split(/[,\n]/).map((s) => s.trim()).filter(Boolean);
+  return { place: place ?? null, sub: rest.join(', ') || null };
+};
+
 /* Transfer: a route (two points), one pickup moment, passengers and luggage, and a vehicle class that
    sets the fixed price. The guest changes only the pickup date and time; the price follows the class. */
 function initTransfer(r) {
@@ -366,8 +372,8 @@ function initTransfer(r) {
   // hotel stands in for the "property": a transfer has none, so only the photo and country are kept
   hotel = { id: null, name: null, stars: null, address: null, rating: null, ratingScale: 10, reviews: null, photo: row.image || null, country: row.hotel_country || null };
   trip = {
-    from: { place: row.from_place || null, sub: row.from_sub || null },
-    to: { place: row.to_place || null, sub: row.to_sub || null },
+    from: placeParts(row.departure),
+    to: placeParts(row.arrival),
   };
   const when = parseWhen(row.checkin);
   const [firstName = '', ...lastName] = row.name.split(/\s+/).filter(Boolean);

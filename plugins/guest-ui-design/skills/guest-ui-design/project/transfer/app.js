@@ -33,8 +33,12 @@ const previewFields = pick('fields', ['full', 'notime', 'nopax', 'noaddr', 'none
    checkin: "14.01.2027" for a stay, "11.12.2026 18:30" for a table
    (ISO "2027-01-14" is read too). Any field but id and checkin may be
    empty — render must cope with null everywhere.
+   Fields of this page:
+   checkin      pickup date and time
+   departure    the place it leaves from: its name, then after a comma the address or terminal
+   arrival      the place it goes to, written the same way
    ========================================================== */
-const ROW_FIELDS = ['id', 'name', 'checkin', 'checkout', 'price', 'email', 'phone', 'title', 'address', 'image', 'guests_count', 'auth_key', 'hotel_id', 'stars', 'reviews', 'hotel_rating', 'hotel_country', 'booking_url', 'from_place', 'from_sub', 'to_place', 'to_sub', 'flight', 'distance_km', 'duration_min', 'vehicle'];
+const ROW_FIELDS = ['id', 'name', 'checkin', 'checkout', 'price', 'email', 'phone', 'title', 'address', 'image', 'guests_count', 'auth_key', 'hotel_id', 'stars', 'reviews', 'hotel_rating', 'hotel_country', 'booking_url', 'departure', 'arrival', 'flight', 'distance_km', 'duration_min', 'vehicle'];
 
 // Missing fields and a {{field}} left as it is count as empty
 function readRow(raw = {}) {
@@ -69,8 +73,8 @@ const PREVIEW_ROWS = {
     email: 'elena.marquez@example.com', phone: '+34 612 345 678',
     image: 'linear-gradient(160deg, #3C4A66 0%, #28324A 55%, #161C2B 100%)', // real data: a photo URL
     guests_count: '3', auth_key: 'demo',
-    from_place: 'Seville Airport', from_sub: 'SVQ · Terminal 1, arrivals',
-    to_place: 'Casa Alameda', to_sub: 'Calle Feria 48, 41003 Seville',
+    departure: 'Seville Airport, SVQ · Terminal 1, arrivals',
+    arrival: 'Casa Alameda, Calle Feria 48, 41003 Seville',
   },
 };
 
@@ -78,7 +82,7 @@ function previewRow() {
   const row = { ...PREVIEW_ROWS[KIND] };
   // No photo, address or rating came through the import
   if (dataset !== 'full') Object.assign(row, { address: '', image: '', stars: '', reviews: '', hotel_rating: '' });
-  if (dataset !== 'full' && KIND === 'transfer') Object.assign(row, { from_sub: '', to_sub: '' });
+  if (dataset !== 'full' && KIND === 'transfer') Object.assign(row, { departure: 'Seville Airport', arrival: 'Casa Alameda' });
   // Only the name (a transfer: the two endpoints), the date and the guest's own details
   if (dataset === 'nothing') {
     Object.assign(row, { guests_count: '' });
@@ -95,7 +99,7 @@ function previewRow() {
     const f = previewFields;
     if (['notime', 'none'].includes(f)) row.checkin = (row.checkin || '').split(' ')[0];
     if (['nopax', 'none'].includes(f)) row.guests_count = '';
-    if (['noaddr', 'none'].includes(f)) Object.assign(row, { from_sub: '', to_sub: '' });
+    if (['noaddr', 'none'].includes(f)) Object.assign(row, { departure: 'Seville Airport', arrival: 'Casa Alameda' });
   }
   return row;
 }
@@ -331,6 +335,12 @@ function initData(r) {
   depositShare = booking.total ? booking.payment.dueNow / booking.total : 0;
 }
 
+// One field holds the whole place: "Rome, FCO · Terminal 3" → the name large, the rest in the small line under it
+const placeParts = (v) => {
+  const [place, ...rest] = v.split(/[,\n]/).map((s) => s.trim()).filter(Boolean);
+  return { place: place ?? null, sub: rest.join(', ') || null };
+};
+
 /* Transfer: a route (two points), one pickup moment, passengers, and a vehicle class that
    sets the fixed price. The guest changes only the pickup date and time; the price follows the class. */
 function initTransfer(r) {
@@ -338,8 +348,8 @@ function initTransfer(r) {
   // hotel stands in for the "property": a transfer has none, so only the photo and country are kept
   hotel = { id: null, name: null, stars: null, address: null, rating: null, ratingScale: 10, reviews: null, photo: row.image || null, country: row.hotel_country || null };
   trip = {
-    from: { place: row.from_place || null, sub: row.from_sub || null },
-    to: { place: row.to_place || null, sub: row.to_sub || null },
+    from: placeParts(row.departure),
+    to: placeParts(row.arrival),
   };
   const when = parseWhen(row.checkin);
   const [firstName = '', ...lastName] = row.name.split(/\s+/).filter(Boolean);
